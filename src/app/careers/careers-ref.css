@@ -1324,7 +1324,7 @@
    still leaves the whole chamber in view on a 768px-high laptop */
 @media (min-width:1181px){
   .hxc .gn-intro .gn-invite{max-width:none}
-  /* each span is a set line on desktop: one sentence to a line */
+  /* the invitation is a set line on desktop: it never wraps */
   .hxc .gn-intro .gn-invite .ln{display:block;white-space:nowrap}
   .hxc .gn-intro .gn-invite .ln + .ln::before{content:none}
   .hxc .gn-grid{row-gap:clamp(24px,4.4vh,88px)}

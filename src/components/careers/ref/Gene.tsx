@@ -5,7 +5,7 @@ import { HUMAN, specimen, XS, YEAR_NAMES, YEARS } from './genome'
 import { Helix, type Anchor, type Pick } from './helix'
 import { Arrow } from './Arrow'
 import ApplyDrawer from './ApplyDrawer'
-import { onScrollFrame, ramp, smooth, motionOn } from './scroll'
+import { goToScene, onScrollFrame, ramp, smooth, motionOn } from './scroll'
 
 /* The mutant gene, in a darker chamber that opens out of the graphite the principles ended on. The
    specimen stands in the middle with a strand's traits on either side of it; hovering a trait turns
@@ -26,6 +26,9 @@ const HINTS = [
   'How long you’ve been putting real work into the world. One band.',
 ] as const
 const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches
+/* the application drawer (ApplyDrawer.tsx) stays off until its submissions are wired to a backend: it
+   would otherwise thank applicants and keep nothing. Off, the call to action goes on to the openings */
+const APPLY_DRAWER = false
 
 /* a value that resolves out of noise when it changes, as the careers site's labels do */
 const NOISE = 'HUMX0123456789'
@@ -248,13 +251,16 @@ export default function Gene() {
   }, [complete, spec.name, spec.id, spec.role, spec.sequence])
 
   /* the call to action: once the specimen is complete it opens the application drawer, which carries
-     the specimen with it */
+     the specimen with it; while the drawer is off it goes on to the openings, landing where the list
+     stands open rather than on its first edge */
   const [applying, setApplying] = useState(false)
   const closeApply = useCallback(() => setApplying(false), [])
   const toApply = (e: MouseEvent) => {
     e.preventDefault()
     e.stopPropagation()
-    if (complete) setApplying(true)
+    if (!complete) return
+    if (APPLY_DRAWER) setApplying(true)
+    else goToScene(e, 'roles', 'or-pin', 0.9)
   }
 
   /* one trait in the cloud: a pill to pick (and pick again to take out); "Other" opens a field */
@@ -368,9 +374,8 @@ export default function Gene() {
                   the title, and first-time visitors didn't know what the section was for) */}
               <p className="gn-invite">
                 <span className="ln">
-                  <b>Find yours in three picks:</b> your human edge, your X strand and your years shipping.
+                  <b>Find yours in three picks,</b> then we’ll match you to a role.
                 </span>
-                <span className="ln">We’ll sequence the mutant you are and match you to the right role.</span>
               </p>
             </div>
 
@@ -470,16 +475,23 @@ export default function Gene() {
               </dl>
 
               <div className="gn-act">
-                <button type="button" className="gn-cta" onClick={toApply} aria-disabled={!complete} aria-haspopup="dialog" tabIndex={complete ? 0 : -1}>
+                <a
+                  className="gn-cta"
+                  href="#roles"
+                  onClick={toApply}
+                  aria-disabled={!complete}
+                  aria-haspopup={APPLY_DRAWER ? 'dialog' : undefined}
+                  tabIndex={complete ? 0 : -1}
+                >
                   Bring your X to HumanX <span className="arr"><Arrow up /></span>
-                </button>
+                </a>
                 {!complete && <p className="gn-note mono">Keep picking to complete the record.</p>}
               </div>
             </aside>
           </div>
         </div>
       </div>
-      {complete && (
+      {APPLY_DRAWER && complete && (
         <ApplyDrawer
           open={applying}
           onClose={closeApply}

@@ -131,8 +131,10 @@ function Dna3D({ spliced, open }: { spliced: number; open: boolean }) {
     const ro = new ResizeObserver(size)
     ro.observe(cv)
     size()
-    /* the axis rises up and to the right and leans toward the eye; u and v span the plane it turns in */
-    const dir = unit([0.42, -0.86, -0.28]), up: V = [0, 0, 1]
+    /* the axis rises up and to the right and leans toward the eye; u and v span the plane it turns in.
+       Its top is pinned where the steeper axis (top) put it; the axis is tilted further from there, so
+       its foot runs out between the key hint and the button */
+    const top = unit([0.42, -0.86, -0.28]), dir = unit([0.52, -0.82, -0.28]), up: V = [0, 0, 1]
     const u = unit(cross(dir, up)), v = cross(dir, u)
     const frame = (now: number) => {
       const dt = Math.min(0.05, (now - last) / 1000)
@@ -140,18 +142,18 @@ function Dna3D({ spliced, open }: { spliced: number; open: boolean }) {
       if (!still) t += dt
       glow += (warm.current - glow) * (1 - Math.exp(-dt * 2))
       ctx.clearRect(0, 0, w, h)
-      const S = Math.min(w * 1.1, h), len = S * 1.3, R = S * 0.1, tube = S * 0.011, focal = S * 1.7
-      const ox = w * 0.8, oy = h * 0.86
+      const S = Math.min(w * 1.1, h), len = S * 1.3, R = S * 0.1, tube = S * 0.008, focal = S * 1.7
+      const s0 = -len * 0.55, s1 = len * 0.5
+      const ox = w * 0.8 + (top[0] - dir[0]) * s1, oy = h * 0.86 + (top[1] - dir[1]) * s1, oz = (top[2] - dir[2]) * s1
       const spin = t * 0.26, k = (Math.PI * 2) / (S * 0.5)
       const at = (s: number, a: number, r = R) => {
         const c = Math.cos(a), sn = Math.sin(a)
         const x = ox + dir[0] * s + (u[0] * c + v[0] * sn) * r
         const y = oy + dir[1] * s + (u[1] * c + v[1] * sn) * r
-        const z = dir[2] * s + (u[2] * c + v[2] * sn) * r
+        const z = oz + dir[2] * s + (u[2] * c + v[2] * sn) * r
         const p = focal / (focal + z)
         return { x: w * 0.5 + (x - w * 0.5) * p, y: h * 0.5 + (y - h * 0.5) * p, z, p }
       }
-      const s0 = -len * 0.55, s1 = len * 0.5
       /* nearness 0 (far, soft) to 1 (near, sharp); and a fade in toward the far end */
       const near = (z: number) => Math.max(0, Math.min(1, 0.5 - z / (R * 4)))
       const fade = (s: number) => Math.min(1, (s - s0) / (len * 0.3)) * Math.min(1, (s1 - s) / (len * 0.06))
@@ -173,21 +175,22 @@ function Dna3D({ spliced, open }: { spliced: number; open: boolean }) {
               const flip = dx / l > 0 ? -1 : 1
               const nx = (-dy / l) * flip, ny = (dx / l) * flip
               const tw = tube * 2 * A.p
-              ctx.lineCap = 'round'
-              ctx.strokeStyle = `rgba(150,140,170,${(0.05 + n * 0.11) * f})`
+              /* butt ends: round ones overlap between lengths and band the glass */
+              ctx.lineCap = 'butt'
+              ctx.strokeStyle = `rgba(150,140,170,${(0.03 + n * 0.06) * f})`
               ctx.lineWidth = tw
               ctx.beginPath()
               ctx.moveTo(A.x, A.y)
               ctx.lineTo(B.x, B.y)
               ctx.stroke()
               const o = tw * 0.32
-              ctx.strokeStyle = `rgba(230,224,240,${(0.06 + n * 0.32) * f})`
+              ctx.strokeStyle = `rgba(230,224,240,${(0.04 + n * 0.18) * f})`
               ctx.lineWidth = Math.max(0.5, tw * 0.12)
               ctx.beginPath()
               ctx.moveTo(A.x + nx * o, A.y + ny * o)
               ctx.lineTo(B.x + nx * o, B.y + ny * o)
               ctx.stroke()
-              ctx.strokeStyle = `rgba(200,190,215,${(0.03 + n * 0.1) * f})`
+              ctx.strokeStyle = `rgba(200,190,215,${(0.02 + n * 0.05) * f})`
               ctx.beginPath()
               ctx.moveTo(A.x - nx * o, A.y - ny * o)
               ctx.lineTo(B.x - nx * o, B.y - ny * o)
@@ -196,7 +199,7 @@ function Dna3D({ spliced, open }: { spliced: number; open: boolean }) {
               const i = Math.round(s / step) + j * 997
               if (rand(i, 7) > 0.72) {
                 const tw2 = 0.5 + 0.5 * Math.sin(t * 2 + i)
-                ctx.fillStyle = rand(i, 8) > 0.5 ? `rgba(255,190,150,${0.5 * n * f * tw2})` : `rgba(235,230,255,${0.45 * n * f * tw2})`
+                ctx.fillStyle = rand(i, 8) > 0.5 ? `rgba(255,190,150,${0.3 * n * f * tw2})` : `rgba(235,230,255,${0.25 * n * f * tw2})`
                 ctx.beginPath()
                 ctx.arc(A.x + (rand(i, 9) - 0.5) * tw * 0.6, A.y + (rand(i, 10) - 0.5) * tw * 0.6, 0.7 * A.p, 0, Math.PI * 2)
                 ctx.fill()
@@ -209,8 +212,8 @@ function Dna3D({ spliced, open }: { spliced: number; open: boolean }) {
       const pitch = (Math.PI * 2) / k / 10
       const bead = (x: number, y: number, r: number, n: number, f: number, hot: number) => {
         const g = ctx.createRadialGradient(x - r * 0.35, y - r * 0.4, r * 0.1, x, y, r)
-        g.addColorStop(0, `rgba(255,248,244,${(0.15 + n * 0.5) * f})`)
-        g.addColorStop(0.45, hot ? `rgba(243,140,80,${(0.08 + n * 0.3) * f})` : `rgba(170,160,190,${(0.06 + n * 0.16) * f})`)
+        g.addColorStop(0, `rgba(255,248,244,${(0.08 + n * 0.26) * f})`)
+        g.addColorStop(0.45, hot ? `rgba(243,140,80,${(0.06 + n * 0.2) * f})` : `rgba(170,160,190,${(0.03 + n * 0.08) * f})`)
         g.addColorStop(1, `rgba(120,110,140,${0.02 * f})`)
         ctx.fillStyle = g
         ctx.beginPath()
@@ -228,14 +231,14 @@ function Dna3D({ spliced, open }: { spliced: number; open: boolean }) {
           f: () => {
             const n = near((A.z + B.z) / 2), rw = tube * 1.1 * (A.p + B.p) / 2
             ctx.lineCap = 'round'
-            ctx.strokeStyle = `rgba(160,150,180,${(0.04 + n * 0.1) * f})`
+            ctx.strokeStyle = `rgba(160,150,180,${(0.02 + n * 0.05) * f})`
             ctx.lineWidth = rw
             ctx.beginPath()
             ctx.moveTo(A.x, A.y)
             ctx.lineTo(B.x, B.y)
             ctx.stroke()
             /* the core: faint and cool until its locus is spliced, then a soft tangerine */
-            const core = hot ? `rgba(243,103,18,${(0.12 + n * 0.32) * f})` : `rgba(236,214,200,${(0.03 + n * 0.08) * f})`
+            const core = hot ? `rgba(243,103,18,${(0.1 + n * 0.24) * f})` : `rgba(236,214,200,${(0.02 + n * 0.04) * f})`
             ctx.save()
             if (hot) {
               ctx.shadowColor = 'rgba(243,103,18,.5)'
@@ -261,7 +264,7 @@ function Dna3D({ spliced, open }: { spliced: number; open: boolean }) {
         const x = ((m.x + (still ? 0 : t * 0.004 * (1 + (i % 3)))) % 1) * w
         const y = (m.y * 0.75 + 0.25) * h + Math.sin(t * 0.5 + m.w) * 6
         const big = m.r > 1.7
-        const a = (big ? 0.05 : 0.22) * (0.6 + 0.4 * Math.sin(t * 1.3 + m.w)) * Math.min(1, x / (w * 0.5))
+        const a = (big ? 0.03 : 0.14) * (0.6 + 0.4 * Math.sin(t * 1.3 + m.w)) * Math.min(1, x / (w * 0.5))
         ctx.fillStyle = m.warm ? `rgba(255,170,120,${a})` : `rgba(220,215,235,${a})`
         ctx.beginPath()
         ctx.arc(x, y, big ? m.r * 2.4 : m.r * 0.6, 0, Math.PI * 2)
@@ -442,20 +445,23 @@ export default function ApplyDrawer({ open, onClose, spec }: { open: boolean; on
           {/* the specimen being applied as, as a card with its nucleus; the chevron opens what it reads as */}
           <div className="ap-as">
             <p className="ap-as-label mono">Applying as</p>
-            <button type="button" className="ap-as-card" aria-expanded={more} onClick={() => setMore(!more)}>
-              <i className="ap-orb" aria-hidden="true" />
-              <span className="ap-as-name">
-                The <em>{spec.adj}</em> {spec.noun}
-              </span>
-              <svg width="13" height="8" viewBox="0 0 13 8" aria-hidden="true">
-                <path d="M1 1l5.5 5.5L12 1" stroke="currentColor" strokeWidth="1.2" fill="none" strokeLinecap="round" />
-              </svg>
-            </button>
-            {more && (
-              <p className="ap-as-more">
-                {spec.phenotype}. <span>Matched to {spec.role}.</span>
-              </p>
-            )}
+            <div className="ap-as-card" data-open={more || undefined}>
+              <button type="button" className="ap-as-head" aria-expanded={more} aria-controls="ap-as-more" onClick={() => setMore(!more)}>
+                <i className="ap-orb" aria-hidden="true" />
+                <span className="ap-as-name">
+                  The <em>{spec.adj}</em> {spec.noun}
+                </span>
+                <svg width="13" height="8" viewBox="0 0 13 8" aria-hidden="true">
+                  <path d="M1 1l5.5 5.5L12 1" stroke="currentColor" strokeWidth="1.2" fill="none" strokeLinecap="round" />
+                </svg>
+              </button>
+              {/* what the specimen reads as, opened inside the card */}
+              {more && (
+                <p className="ap-as-more" id="ap-as-more">
+                  {spec.phenotype}. <span>Matched to {spec.role}.</span>
+                </p>
+              )}
+            </div>
           </div>
 
           {sent ? (
