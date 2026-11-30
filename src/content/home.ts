@@ -3,7 +3,7 @@
 export const HOME = {
   hero: {
     image: { src: "/images/home/hero.webp", width: 1920, height: 531 },
-    heading: { line1: "We craft products ", line2: "that are Unmistakably Human" },
+    heading: { line1: "We A craft products ", line2: "that are Unmistakably Human" },
     intro: "CX Design and Tech studio that shapes digital experiences with a human edge",
   },
   /**
