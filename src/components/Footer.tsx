@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { FooterTrail } from "@/components/FooterTrail";
 import { ObfuscatedEmail } from "@/components/ObfuscatedEmail";
 import { EMAIL_DOMAIN, EMAIL_USER, FOOTER_COPY, SOCIAL } from "@/lib/site";
@@ -100,16 +101,23 @@ export function Footer({ variant }: { variant?: "careers" } = {}) {
           </ul>
           <Image src="/images/brand/footer-line.svg" alt="" width={1793} height={1} className="h-px w-full opacity-60 max-lg:opacity-100" />
           {/* Figma 4887:6344: Chivo Mono Regular 14 / 126% / -1%; phones 12 / 139%, broken after "Ltd." */}
-          <p className="font-mono text-[14px] leading-[1.26] tracking-[-0.01em] text-white max-lg:text-[12px] max-lg:leading-[1.389]">
-            {rights !== undefined ? (
-              <>
-                {legal}
-                <br className="lg:hidden" /> All Rights Reserved
-              </>
-            ) : (
-              FOOTER_COPY.copyright
-            )}
-          </p>
+          {/* copyright left, privacy link right; phones: the link on its own line under the copyright, which
+              keeps its two-line break (the link is not in Figma; it takes the copyright's type) */}
+          <div className="flex items-end justify-between gap-x-6 gap-y-3 max-lg:flex-col max-lg:items-start font-mono text-[14px] leading-[1.26] tracking-[-0.01em] text-white max-lg:text-[12px] max-lg:leading-[1.389]">
+            <p>
+              {rights !== undefined ? (
+                <>
+                  {legal}
+                  <br className="lg:hidden" /> All Rights Reserved
+                </>
+              ) : (
+                FOOTER_COPY.copyright
+              )}
+            </p>
+            <Link href={FOOTER_COPY.privacy.href} className="-my-3 inline-flex shrink-0 py-3 hover:underline">
+              {FOOTER_COPY.privacy.label}
+            </Link>
+          </div>
         </div>
       </div>
     </footer>

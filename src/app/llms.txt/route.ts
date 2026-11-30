@@ -4,6 +4,7 @@ import { ABOUT, TEAM } from "@/content/about";
 import { WORKS } from "@/content/works";
 import { CAREERS } from "@/content/careers";
 import { CONTACT } from "@/content/contact";
+import { PRIVACY } from "@/content/privacy";
 import { CAPABILITIES } from "@/content/shared";
 
 export const dynamic = "force-static";
@@ -35,6 +36,7 @@ Every page is also available as Markdown: request it with the header \`Accept: t
 - [Work](${u("/work")}): ${WORKS.title}. ${WORKS.intro} Featured: ${WORKS.featured.title}. Projects: ${unique.join("; ")}.
 - [Careers](${u("/careers")}): ${CAREERS.hero.brief} Open roles: ${CAREERS.openings.roles.map((r) => `${r.role} (${r.level}, ${r.location})`).join("; ")}.
 - [Contact](${u("/contact")}): ${CONTACT.heading}. ${CONTACT.where.intro}
+- [${PRIVACY.title}](${u("/privacy")}): ${PRIVACY.intro}
 
 ## Capabilities
 

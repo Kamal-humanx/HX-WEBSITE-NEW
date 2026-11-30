@@ -38,6 +38,12 @@ export const PAGE_META = {
     description:
       "Every great idea needs a co-conspirator. Tell us what brings you here, visit the HumanX studio in Goregaon East, Mumbai, or send us a message.",
   },
+  privacy: {
+    path: "/privacy",
+    title: "Privacy Policy - HumanX",
+    description:
+      "What the HumanX website collects through its contact form and analytics, why, who helps us process it, how long we keep it, and the choices and rights you have.",
+  },
 } as const;
 
 export type PageKey = keyof typeof PAGE_META;

@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import Script from "next/script";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -95,7 +96,10 @@ export function Analytics() {
           style={{ paddingBottom: "max(1.25rem, env(safe-area-inset-bottom))" }}
         >
           <p className="font-mono text-[14px] leading-[1.5] tracking-[-0.016em] text-white/80">
-            We use analytics cookies to see how this site is used. Nothing is set unless you accept.
+            We use analytics cookies to see how this site is used. Nothing is set unless you accept.{" "}
+            <Link href="/privacy" className="text-white underline underline-offset-4">
+              Privacy policy
+            </Link>
           </p>
           <div className="mt-4 flex gap-2">
             <button

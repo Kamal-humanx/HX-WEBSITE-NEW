@@ -4,7 +4,7 @@ import { SITE_URL } from "@/lib/site";
 import { CASE_STUDIES } from "@/content/caseStudies";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const priority: Record<string, number> = { "/": 1, "/work": 0.9, "/about": 0.8, "/contact": 0.8, "/careers": 0.7 };
+  const priority: Record<string, number> = { "/": 1, "/work": 0.9, "/about": 0.8, "/contact": 0.8, "/careers": 0.7, "/privacy": 0.3 };
   const pages: MetadataRoute.Sitemap = Object.values(PAGE_META).map((p) => ({
     url: `${SITE_URL}${p.path === "/" ? "" : p.path}`,
     lastModified: new Date(),

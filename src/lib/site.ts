@@ -47,4 +47,6 @@ export const FOOTER_COPY = {
     "We are a CX Design and Tech studio that shapes digital experiences with a human edge. We partner with global CXOs who seek to build future ready experiences.",
   letsTalk: "Let’s talk",
   copyright: "© 2026 Human Experience Pvt. Ltd. All Rights Reserved",
+  /* not in Figma: the link to /privacy, added with that page (Nov 2026) */
+  privacy: { label: "Privacy Policy", href: "/privacy" },
 };

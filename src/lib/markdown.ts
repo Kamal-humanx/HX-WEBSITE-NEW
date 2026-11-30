@@ -5,6 +5,7 @@ import { ABOUT, TEAM } from "@/content/about";
 import { WORKS } from "@/content/works";
 import { CAREERS } from "@/content/careers";
 import { CONTACT } from "@/content/contact";
+import { PRIVACY } from "@/content/privacy";
 import { CAPABILITIES, LEARNING } from "@/content/shared";
 import { CASE_STUDIES, type CaseStudy } from "@/content/caseStudies";
 
@@ -23,7 +24,7 @@ const footer = () => `---
 
 ${SITE_NAME} (${LEGAL_NAME}) · ${ADDRESS.full} · ${ADDRESS.hours}
 
-${[...NAV.map((n) => `[${n.label}](${u(n.href)})`), `[Contact](${u("/contact")})`, `[Sitemap](${u("/sitemap.xml")})`, `[llms.txt](${u("/llms.txt")})`].join(" · ")}
+${[...NAV.map((n) => `[${n.label}](${u(n.href)})`), `[Contact](${u("/contact")})`, `[${FOOTER_COPY.privacy.label}](${u(FOOTER_COPY.privacy.href)})`, `[Sitemap](${u("/sitemap.xml")})`, `[llms.txt](${u("/llms.txt")})`].join(" · ")}
 `;
 
 function home() {
@@ -195,7 +196,20 @@ ${c.closing ? `\n${flat(c.closing)}\n` : ""}
 `;
 }
 
-const PAGES: Record<string, () => string> = { "/": home, "/about": about, "/work": work, "/careers": careers, "/contact": contact };
+function privacy() {
+  /* the address itself is never written out (see ObfuscatedEmail); agents are pointed at the form */
+  const text = (t: string) => t.replace(/\{email\}/g, `the contact form at ${u("/contact")}`);
+  return `# ${PRIVACY.title}
+
+Last updated: ${PRIVACY.updated}
+
+${PRIVACY.intro}
+
+${PRIVACY.sections.map((x) => `## ${x.heading}\n\n${x.body.map((b) => (typeof b === "string" ? text(b) : list([...b]))).join("\n\n")}`).join("\n\n")}
+`;
+}
+
+const PAGES: Record<string, () => string> = { "/": home, "/about": about, "/work": work, "/careers": careers, "/contact": contact, "/privacy": privacy };
 
 /** The Markdown edition of a public page, or null when there is no such page. */
 export function pageMarkdown(path: string): string | null {
