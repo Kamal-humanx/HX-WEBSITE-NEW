@@ -1,6 +1,6 @@
-import { ADDRESS, FOOTER_COPY, SITE_URL, SOCIAL } from "@/lib/site";
+import { ADDRESS, FOOTER_COPY, LEGAL_NAME, SITE_URL, SOCIAL } from "@/lib/site";
 import { HOME } from "@/content/home";
-import { ABOUT } from "@/content/about";
+import { ABOUT, TEAM } from "@/content/about";
 import { WORKS } from "@/content/works";
 import { CAREERS } from "@/content/careers";
 import { CONTACT } from "@/content/contact";
@@ -17,6 +17,16 @@ export function GET() {
 > ${FOOTER_COPY.manifesto}
 
 Studio: ${ADDRESS.full}. ${ADDRESS.hours}. Contact: ${SITE_URL}/contact.
+
+## Company facts
+
+- Legal name: ${LEGAL_NAME}
+- Based in: ${ADDRESS.addressLocality}, ${ADDRESS.addressRegion}, India
+- Founders: ${TEAM.members.filter((p) => p.role === "Co-Founder").map((p) => p.name).join(", ")}
+${ABOUT.stats.map((x) => `- ${x.value}: ${x.caption}`).join("\n")}
+- Clients include: ${HOME.clients.map((c) => c.name).join(", ")}
+
+Every page is also available as Markdown: request it with the header \`Accept: text/markdown\`.
 
 ## Pages
 

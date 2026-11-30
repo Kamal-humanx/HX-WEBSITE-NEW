@@ -45,7 +45,9 @@ const SEGS: Seg[] = [
 /* the statement as plain text (screen readers): a space between segments, none before a comma */
 const PLAIN = SEGS.map((s) => ("t" in s ? s.t : "o" in s ? s.o : " ")).join(" ").replace(/\s+/g, " ").replace(/ ([,.])/g, "$1").trim();
 
-/* text → words (inline-block, so they can rise and sharpen) → letters (each inks on its own) */
+/* text → words (inline-block, so they can rise and sharpen). The page is sent with whole words, so
+   anything reading the HTML sees sentences; the browser then splits each word into letters (each
+   inks on its own) just before the reveal is set up. */
 function Words({ text, accent }: { text: string; accent?: boolean }) {
   const parts = text.split(/(\s+)/);
   return (
@@ -55,16 +57,25 @@ function Words({ text, accent }: { text: string; accent?: boolean }) {
           p
         ) : (
           <span key={i} className="pr-w" data-accent={accent ? "" : undefined}>
-            {Array.from(p).map((ch, j) => (
-              <span key={j} className="pr-c">
-                {ch}
-              </span>
-            ))}
+            {p}
           </span>
         ),
       )}
     </>
   );
+}
+
+/** word → one span per letter; safe to run twice */
+function splitLetters(word: HTMLElement) {
+  if (word.firstElementChild) return;
+  const letters = Array.from(word.textContent ?? "");
+  word.textContent = "";
+  for (const ch of letters) {
+    const c = document.createElement("span");
+    c.className = "pr-c";
+    c.textContent = ch;
+    word.appendChild(c);
+  }
 }
 
 const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
@@ -92,6 +103,7 @@ export function PhilosophyReveal({ className = "" }: { className?: string }) {
   useLayoutEffect(() => {
     const root = ref.current!;
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    root.querySelectorAll<HTMLElement>(".pr-w").forEach(splitLetters);
 
     /* the front's timeline: every letter is one step; each icon takes a short pause of its own */
     type Item = { el: HTMLElement; at: number; accent: boolean; last: number };

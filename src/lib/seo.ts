@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { ADDRESS, LEGAL_NAME, SITE_NAME, SITE_URL, SOCIAL } from "./site";
 import { CAPABILITIES } from "@/content/shared";
+import { TEAM } from "@/content/about";
 
 /**
  * Page titles + descriptions. These are the ONLY newly written strings in the project
@@ -115,6 +116,11 @@ export function organizationSchema() {
       url: `${SITE_URL}/contact`,
       availableLanguage: "en",
     },
+    // Who runs the studio and how big it is, as stated on the About page (team cards; "50+ strategists,
+    // designers, and operations managers").
+    founder: TEAM.members.filter((p) => p.role === "Co-Founder").map((p) => ({ "@type": "Person", name: p.name, jobTitle: p.role })),
+    numberOfEmployees: { "@type": "QuantitativeValue", minValue: 50 },
+    areaServed: "Worldwide",
     knowsAbout: SERVICE_GROUPS.flatMap((g) => g.services),
     hasOfferCatalog: {
       "@type": "OfferCatalog",

@@ -59,9 +59,10 @@ export default function HomePage() {
                   <Image
                     src={c.src}
                     alt={copy === 0 ? c.name : ""}
-                    width={Math.round(c.w * 2)}
-                    height={Math.round(c.h * 2)}
-                    sizes={`${Math.ceil(c.w)}px`}
+                    /* a fixed-size mark: with a width and no `sizes`, next/image writes a two-entry
+                       1x/2x list instead of sixteen widths per logo (the strip holds 30 of them) */
+                    width={Math.ceil(c.w)}
+                    height={Math.ceil(c.h)}
                     loading="eager"
                     /* LOGO_K: the marks sit 12% smaller than the Figma strip (feedback, Nov 2026) */
                     style={{
