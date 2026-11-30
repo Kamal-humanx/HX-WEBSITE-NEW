@@ -26,9 +26,9 @@ const HINTS = [
   'How long you’ve been putting real work into the world. One band.',
 ] as const
 const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches
-/* the application drawer (ApplyDrawer.tsx) stays off until its submissions are wired to a backend: it
-   would otherwise thank applicants and keep nothing. Off, the call to action goes on to the openings */
-const APPLY_DRAWER = false
+/* the application drawer (ApplyDrawer.tsx). It is on for review, but its submissions are not wired to a
+   backend yet: it thanks applicants and keeps nothing. Off, the call to action goes on to the openings */
+const APPLY_DRAWER = true
 
 /* a value that resolves out of noise when it changes, as the careers site's labels do */
 const NOISE = 'HUMX0123456789'
