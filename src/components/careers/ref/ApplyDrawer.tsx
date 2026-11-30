@@ -11,7 +11,7 @@ import { Arrow } from './Arrow'
    Questions follow "Questions _ Website form" (the brief's doc). Submitting is not wired to a backend
    yet: it shows the received state and sends nothing. */
 
-export type Specimen = { id: string; adj: string; noun: string; phenotype: string; role: string }
+export type Specimen = { id: string; adj: string; noun: string; phenotype: string; years: string; yearName: string }
 
 type Field = { name: string; label: string; type?: 'text' | 'email' | 'tel' | 'url' | 'number' | 'area'; required?: boolean; auto?: string; size?: number }
 type Locus = { tag: string; ask: string; sub?: string; fields: Field[] }
@@ -458,7 +458,7 @@ export default function ApplyDrawer({ open, onClose, spec }: { open: boolean; on
               {/* what the specimen reads as, opened inside the card */}
               {more && (
                 <p className="ap-as-more" id="ap-as-more">
-                  {spec.phenotype}. <span>Matched to {spec.role}.</span>
+                  {spec.phenotype}. <span>{spec.yearName}, {spec.years} years shipping.</span>
                 </p>
               )}
             </div>
@@ -467,7 +467,7 @@ export default function ApplyDrawer({ open, onClose, spec }: { open: boolean; on
           {sent ? (
             <section className="ap-done" aria-live="polite">
               <p className="ap-tag mono">
-                Sequenced <i>/</i> <span>{spec.role}</span>
+                Sequenced <i>/</i> <span>0{LOCI.length} of 0{LOCI.length} loci</span>
               </p>
               <h2 className="ap-ask" id="ap-title">
                 Specimen <span className="ap-id">{spec.id}</span> is in the lab.

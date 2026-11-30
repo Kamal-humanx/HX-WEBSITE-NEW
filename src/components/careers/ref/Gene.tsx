@@ -374,7 +374,7 @@ export default function Gene() {
                   the title, and first-time visitors didn't know what the section was for) */}
               <p className="gn-invite">
                 <span className="ln">
-                  <b>Find yours in three picks,</b> then we’ll match you to a role.
+                  <b>Find yours in three picks,</b> and we’ll sequence the mutant you are.
                 </span>
               </p>
             </div>
@@ -500,7 +500,8 @@ export default function Gene() {
             adj: spec.adj,
             noun: spec.noun,
             phenotype: spec.phenotype,
-            role: spec.role,
+            years: YEARS[years],
+            yearName: YEAR_NAMES[years],
           }}
         />
       )}
