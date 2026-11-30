@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image, { getImageProps } from "next/image";
 import Link from "next/link";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
@@ -21,7 +21,9 @@ import { breadcrumbSchema, pageMetadata, webPageSchema } from "@/lib/seo";
 export const metadata = pageMetadata("home");
 
 /* client logos: a touch smaller than drawn (every mark, by the same share) */
-const LOGO_K = 0.88;
+/** The optimised (AVIF/WebP) file for a client logo at twice its cell width — sharp on every screen. */
+const logoSrc = (c: { src: string; w: number; h: number; name: string }) =>
+  getImageProps({ src: c.src, alt: c.name, width: Math.ceil(c.w), height: Math.ceil(c.h) }).props.src;
 
 export default function HomePage() {
   const { hero, work, testimonial, manifesto } = HOME;
@@ -54,23 +56,15 @@ export default function HomePage() {
                 <li
                   key={`${copy}-${c.name}`}
                   aria-hidden={copy === 1 ? true : undefined}
-                  className="flex h-[clamp(57.6px,6vw,115.2px)] shrink-0 items-center pr-[clamp(42px,4.375vw,84px)]"
+                  className="client-cell"
+                  /* the cell's size in the Figma strip; .client-logo turns it into the fluid size */
+                  style={{ "--w": c.w, "--h": c.h } as React.CSSProperties}
                 >
-                  <Image
-                    src={c.src}
-                    alt={copy === 0 ? c.name : ""}
-                    /* a fixed-size mark: with a width and no `sizes`, next/image writes a two-entry
-                       1x/2x list instead of sixteen widths per logo (the strip holds 30 of them) */
-                    width={Math.ceil(c.w)}
-                    height={Math.ceil(c.h)}
-                    loading="eager"
-                    /* LOGO_K: the marks sit 12% smaller than the Figma strip (feedback, Nov 2026) */
-                    style={{
-                      width: `clamp(${(c.w * LOGO_K) / 2}px, ${((c.w * LOGO_K) / 19.2).toFixed(4)}vw, ${c.w * LOGO_K}px)`,
-                      height: `clamp(${(c.h * LOGO_K) / 2}px, ${((c.h * LOGO_K) / 19.2).toFixed(4)}vw, ${c.h * LOGO_K}px)`,
-                    }}
-                    className="max-w-none"
-                  />
+                  {/* A plain <img> pointed at the optimiser's 2x file. The strip holds 38 marks, so the
+                      full next/image markup (a width list, inline size, hints) on each one outweighed
+                      the page's text several times over; the size lives in CSS instead. */}
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={logoSrc(c)} alt={copy === 0 ? c.name : ""} decoding="async" className="client-logo" />
                 </li>
               )),
             )}

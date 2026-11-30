@@ -1389,6 +1389,22 @@
   animation: marquee 90s linear infinite;
 }
 
+/* Client logo strip (home). Each cell gives its Figma size as --w / --h; the mark is fluid between
+   half and full size, 12% smaller than the Figma strip (feedback, Nov 2026): 0.88 × size, scaled
+   against the 1920 frame. */
+.client-cell {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  height: clamp(57.6px, 6vw, 115.2px);
+  padding-right: clamp(42px, 4.375vw, 84px);
+}
+.client-logo {
+  max-width: none;
+  width: clamp(calc(var(--w) * 0.44px), calc(var(--w) * 0.0458333vw), calc(var(--w) * 0.88px));
+  height: clamp(calc(var(--h) * 0.44px), calc(var(--h) * 0.0458333vw), calc(var(--h) * 0.88px));
+}
+
 /* ---------- Contact hero artwork (see components/ContactBlob.tsx) ----------
    Only the two spheres move; the X on top is static. Both spheres run the same 12 s loop, half a
    cycle apart: each is active for the first half of its loop and at rest for the second, so they

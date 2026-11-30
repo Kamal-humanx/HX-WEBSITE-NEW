@@ -3,7 +3,10 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   experimental: { inlineCss: true },
   // Optimised images are content-addressed by URL + width, so they can be cached for a long time.
-  images: { formats: ["image/avif", "image/webp"], minimumCacheTTL: 31536000 },
+  // Six screen widths instead of the default eight (750 and 1080 dropped; phones take the next size
+  // up): every responsive image lists one file per width, and the longer lists added more markup
+  // than content to the pages.
+  images: { formats: ["image/avif", "image/webp"], minimumCacheTTL: 31536000, deviceSizes: [640, 828, 1200, 1920, 2048, 3840] },
   poweredByHeader: false,
   // The Work section moved from /works to /work; old links and search results keep working.
   async redirects() {
