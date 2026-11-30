@@ -24,7 +24,7 @@ export const PAGE_META = {
     path: "/work",
     title: "Work - HumanX Projects and Case Studies",
     description:
-      "Work that starts with people: Bengaluru International Airport, Apollo Momverse, Juice AI, MyAdhaar, Quickplay, Stream Discovery and more from the HumanX studio.",
+      "Work that starts with people: Bengaluru International Airport, Apollo Momverse, Juice AI, MyAadhaar, Quickplay, Stream Discovery and more from the HumanX studio.",
   },
   careers: {
     path: "/careers",
@@ -60,6 +60,8 @@ export function pageMetadata(key: PageKey): Metadata {
     title: { absolute: m.title },
     description: m.description,
     alternates: { canonical: m.path },
+    // Where the studio is, for the search engines that read these (Bing and the assistants built on it).
+    other: { "geo.region": "IN-MH", "geo.placename": ADDRESS.addressLocality },
     openGraph: {
       type: "website",
       url: m.path,
@@ -98,12 +100,14 @@ export function organizationSchema() {
   const sameAs = SOCIAL.map((s) => s.href).filter(Boolean);
   return {
     "@context": "https://schema.org",
-    "@type": "Organization",
+    // also a ProfessionalService (a kind of local business), so the studio can match searches by place
+    "@type": ["Organization", "ProfessionalService"],
     "@id": ORG_ID,
     name: SITE_NAME,
     legalName: LEGAL_NAME,
     url: SITE_URL,
     logo: `${SITE_URL}/icon-512.png`,
+    image: `${SITE_URL}${OG_IMAGE.url}`,
     description:
       "We are a CX Design and Tech studio that shapes digital experiences with a human edge. We partner with global CXOs who seek to build future ready experiences.",
     address: {
@@ -126,8 +130,17 @@ export function organizationSchema() {
     // designers, and operations managers").
     founder: TEAM.members.filter((p) => p.role === "Co-Founder").map((p) => ({ "@type": "Person", name: p.name, jobTitle: p.role })),
     numberOfEmployees: { "@type": "QuantitativeValue", minValue: 50 },
-    areaServed: "Worldwide",
-    knowsAbout: SERVICE_GROUPS.flatMap((g) => g.services),
+    areaServed: [{ "@type": "City", name: "Mumbai" }, { "@type": "Country", name: "India" }, "Worldwide"],
+    // the hours on the Contact page ("Mon–Fri: 9:00–19:00 IST")
+    openingHoursSpecification: {
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+      opens: "09:00",
+      closes: "19:00",
+    },
+    // the studio's own service list, plus the plain names people search for the same work under
+    // (machine-readable only; never shown on a page)
+    knowsAbout: [...SERVICE_GROUPS.flatMap((g) => g.services), "UI/UX design", "User experience (UX) design", "User interface (UI) design", "Customer experience (CX) design", "Product design", "Mobile app design", "Website design and development"],
     hasOfferCatalog: {
       "@type": "OfferCatalog",
       name: CAPABILITIES.title,

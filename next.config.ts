@@ -8,11 +8,45 @@ const nextConfig: NextConfig = {
   // than content to the pages.
   images: { formats: ["image/avif", "image/webp"], minimumCacheTTL: 31536000, deviceSizes: [640, 828, 1200, 1920, 2048, 3840] },
   poweredByHeader: false,
-  // The Work section moved from /works to /work; old links and search results keep working.
   async redirects() {
+    const to = (destination: string) => (source: string) => ({ source, destination, permanent: true });
     return [
+      // The Work section moved from /works to /work; old links and search results keep working.
       { source: "/works", destination: "/work", permanent: true },
       { source: "/works/:slug*", destination: "/work/:slug*", permanent: true },
+
+      /* The previous (Webflow) site, replaced Nov 2026. Its addresses, taken from the Internet
+         Archive's record of the site and checked against the Webflow CMS export, go to the page
+         that now covers the same thing, so old links, bookmarks and search results still land
+         somewhere useful. Its template leftovers (/post, /categories, /tags, /author) were never
+         real content and are left to 404. */
+
+      // case studies that exist on this site, under their old names
+      { source: "/case-studies/:slug(bengaluru-international-airport|minitv|apollo-momverse|quickplay|ask-financials|hurun|setu-app)", destination: "/work/:slug", permanent: true },
+      ...["/work/amazon-minitv"].map(to("/work/minitv")),
+      ...["/work/ask-asset-wealth-management"].map(to("/work/ask-financials")),
+      ...["/work/bangalore-international-airport-old"].map(to("/work/bengaluru-international-airport")),
+      ...["/work/hurun-india"].map(to("/work/hurun")),
+      ...["/project/setu", "/work/setu"].map(to("/work/setu-app")),
+
+      // old project pages with no case study here yet: the Work page. (Listed one by one; a
+      // wildcard on /work/* would swallow the real case studies.)
+      {
+        source:
+          "/work/:slug(abc-money-for-life|abc-motor-insurance|activ-health-wearable-app|amazon-smartbiz|central-square-foundation|cnbc-tv18|crittr|csbc|dbs-bank|dbs-study-abroad|dell-foundation|drivex|dsp-mutual-funds|et-prime|fes|fox-star-studios|furtados|getsetup|hp-connect|ht-media|infinity-learn-assessments|marcellus|money20|national-payments-corporation-of-india|omidyar-network|only-much-louder|qi-spine-clinic|quest|sbi-mutual-funds|shvaas|taylor-and-francis|thriveworks|times-bridge|tuneprotect|unobank|videocv-by-catalyst|wellthy|zype)",
+        destination: "/work",
+        permanent: true,
+      },
+      ...["/case-studies", "/case-studies/:path*", "/project", "/project/:path*", "/expertise", "/expertise/:path*", "/feature/:path*", "/hp-connect---latest", "/our-work"].map(to("/work")),
+
+      // hiring
+      ...["/job-roles", "/job-roles/:path*", "/join-the-team", "/design-challenge"].map(to("/careers")),
+
+      // the rest
+      ...["/work-with-us", "/thank-you"].map(to("/contact")),
+      ...["/team"].map(to("/about")),
+      // the podcast now lives in the home page's learning section
+      ...["/podcast", "/podcast/:path*", "/communicationfordesigners"].map(to("/")),
     ];
   },
   async headers() {
