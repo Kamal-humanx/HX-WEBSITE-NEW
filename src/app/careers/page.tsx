@@ -10,6 +10,7 @@ import { CAREERS } from "@/content/careers";
 import { ORG_ID, breadcrumbSchema, pageMetadata, webPageSchema } from "@/lib/seo";
 import "./careers-ref.css";
 import "./careers.css";
+import "./careers-apply.css";
 
 export const metadata = pageMetadata("careers");
 

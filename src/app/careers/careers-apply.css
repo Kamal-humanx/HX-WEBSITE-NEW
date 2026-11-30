@@ -1,0 +1,142 @@
+/* ---- Bring your X: the application drawer (ApplyDrawer.tsx), after the approved reference ----------
+   the gene's chamber carried into a panel from the right, in its quiet palette: a 3D strand of DNA in
+   muted copper turning along the foot, fine HUD marks (a corner bracket, a dot field, a crosshair);
+   the specimen as a card with its nucleus, the question set large, answered in boxed fields that open
+   with an icon cell and have their bottom right corner cut; the loci as dashes in the footer */
+
+/* the call to action is a button now (it opens the drawer rather than going somewhere) */
+.hxc button.gn-cta{background:transparent;text-align:left}
+
+.hxc .ap{position:fixed;inset:0;z-index:1000;pointer-events:none;--ap-w:min(760px,100vw);--ap-pad:clamp(24px,4.4vw,72px);
+  --g2:rgba(255,255,255,.78);--g3:rgba(255,255,255,.5);--g4:rgba(255,255,255,.14)}
+.hxc .ap[data-open]{pointer-events:auto}
+.hxc .ap-scrim{position:absolute;inset:0;background:rgba(6,6,6,.62);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+  opacity:0;transition:opacity .5s var(--out)}
+.hxc .ap[data-open] .ap-scrim{opacity:1}
+.hxc .ap-panel{position:absolute;top:0;right:0;bottom:0;width:var(--ap-w);display:flex;flex-direction:column;overflow:hidden;
+  background:radial-gradient(55% 40% at 100% 78%,rgba(196,122,88,.09),transparent 70%),radial-gradient(40% 30% at 100% 0,rgba(139,61,255,.05),transparent 70%),#0e0e0e;
+  color:#fff;border-left:1px solid rgba(255,255,255,.08);box-shadow:-40px 0 80px rgba(0,0,0,.5);
+  transform:translateX(100%);transition:transform .7s var(--out),visibility 0s linear .7s;visibility:hidden}
+.hxc .ap[data-open] .ap-panel{transform:none;visibility:visible;transition:transform .7s var(--out)}
+
+/* the DNA behind everything, kept off the copy by a fade from the left and top */
+.hxc .ap-dna{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;
+  -webkit-mask-image:radial-gradient(130% 100% at 100% 100%,#000 50%,transparent 88%);mask-image:radial-gradient(130% 100% at 100% 100%,#000 50%,transparent 88%)}
+
+/* HUD marks */
+.hxc .ap-hud-corner{position:absolute;left:calc(var(--ap-pad) - 28px);top:88px;width:20px;height:20px;border-left:1px solid rgba(255,255,255,.4);
+  border-top:1px solid rgba(255,255,255,.4);pointer-events:none}
+.hxc .ap-hud-dots{position:absolute;right:0;top:0;width:200px;height:200px;pointer-events:none;
+  background:radial-gradient(circle,rgba(255,255,255,.16) 1px,transparent 1.4px) 0 0/12px 12px;
+  -webkit-mask-image:radial-gradient(100% 100% at 100% 0,#000,transparent 75%);mask-image:radial-gradient(100% 100% at 100% 0,#000,transparent 75%)}
+.hxc .ap-hud-cross{position:absolute;right:38px;top:190px;width:1px;height:150px;pointer-events:none;
+  background:linear-gradient(transparent,rgba(255,255,255,.22) 40%,rgba(255,255,255,.22))}
+.hxc .ap-hud-cross::after{content:"";position:absolute;left:-17px;bottom:-1px;width:35px;height:1px;background:rgba(255,255,255,.4)}
+.hxc .ap-hud-cross::before{content:"";position:absolute;left:0;bottom:-17px;width:1px;height:17px;background:rgba(255,255,255,.4)}
+
+.hxc .ap-top{position:relative;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:28px 38px 0 calc(var(--ap-pad) - 26px);
+  font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--g3)}
+.hxc .ap-top b{margin-left:8px;font-weight:500;color:#fff}
+.hxc .ap-close{display:inline-flex;align-items:center;gap:8px;padding:0;border:0;background:none;color:#fff;font:inherit;letter-spacing:inherit;
+  text-transform:inherit;cursor:pointer}
+.hxc .ap-close svg{transition:transform .4s var(--out)}
+.hxc .ap-close:hover svg{transform:rotate(90deg)}
+
+.hxc .ap-body{position:relative;flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;display:flex;flex-direction:column;
+  padding:0 var(--ap-pad)}
+.hxc .ap-body > *{max-width:546px}
+
+/* applying as: a card with the specimen's nucleus, its name and a chevron */
+.hxc .ap-as{margin-top:clamp(52px,9vh,84px)}
+.hxc .ap-as-label{margin:0;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--g2)}
+.hxc .ap-as-card{display:flex;align-items:center;gap:18px;width:min(100%,524px);margin-top:14px;padding:4px 26px 4px 4px;
+  border:1px solid rgba(255,255,255,.14);border-radius:10px;background:rgba(255,255,255,.02);color:#fff;text-align:left;cursor:pointer;
+  transition:border-color .3s,background-color .3s}
+.hxc .ap-as-card:hover{border-color:rgba(255,255,255,.26);background:rgba(255,255,255,.035)}
+.hxc .ap-as-name{flex:1;font:400 clamp(19px,1.45vw,22px)/1.25 var(--sans);letter-spacing:-.02em}
+.hxc .ap-as-name em{font-style:normal;color:var(--x)}
+.hxc .ap-as-card svg{flex:none;color:var(--g2);transition:transform .4s var(--out)}
+.hxc .ap-as-card[aria-expanded="true"] svg{transform:rotate(180deg)}
+/* the nucleus: a dark disc with a faint ring and speckle, a warm point of light at its heart */
+.hxc .ap-orb{position:relative;flex:none;width:76px;height:64px;border-right:1px solid rgba(255,255,255,.1);
+  background:radial-gradient(circle at 38px 32px,rgba(243,103,18,.22),transparent 26px)}
+.hxc .ap-orb::before{content:"";position:absolute;left:6px;top:-2px;width:66px;height:66px;border-radius:50%;
+  border:1px solid rgba(255,255,255,.1);background:radial-gradient(circle,rgba(255,255,255,.12) .6px,transparent 1px) 0 0/6px 6px;
+  -webkit-mask-image:radial-gradient(circle,transparent 30%,#000 60%,transparent 72%);mask-image:radial-gradient(circle,transparent 30%,#000 60%,transparent 72%)}
+.hxc .ap-orb::after{content:"";position:absolute;left:32px;top:26px;width:12px;height:12px;border-radius:50%;background:#fff3ea;
+  box-shadow:0 0 0 3px rgba(243,103,18,.55),0 0 18px 6px rgba(243,103,18,.35)}
+.hxc .ap-as-more{margin:12px 0 0;max-width:30em;font:400 14px/1.5 var(--sans);color:var(--g2);animation:hxc-ap-in .4s var(--out) both}
+.hxc .ap-as-more span{color:var(--g3)}
+
+/* the question, set large */
+.hxc .ap-form{flex:1;display:flex;flex-direction:column}
+.hxc .ap-locus,.hxc .ap-done{padding:clamp(40px,7vh,64px) 0 28px;animation:hxc-ap-in .6s var(--out) both}
+@keyframes hxc-ap-in{from{opacity:0;transform:translateY(14px)}}
+.hxc .ap-tag{display:flex;gap:8px;align-items:baseline;margin:0;font-size:12px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--x)}
+.hxc .ap-tag i{font-style:normal;color:#fff}
+.hxc .ap-tag b{font-weight:400;color:var(--x)}
+.hxc .ap-tag span{color:#fff}
+.hxc .ap-ask{margin:16px 0 0;max-width:13em;font:400 clamp(42px,3.6vw,60px)/.98 var(--sans);letter-spacing:-.04em;text-wrap:balance;outline:none}
+.hxc .ap-ask.is-short{max-width:7.2em}
+.hxc .ap-sub{margin:20px 0 0;max-width:27em;font:400 clamp(15px,1.1vw,17.5px)/1.55 var(--sans);color:var(--g2)}
+.hxc .ap-id{white-space:nowrap}
+
+/* fields: an icon cell, then the answer; a fine box with its bottom right corner cut and a tick on the cut */
+.hxc .ap-field{position:relative;display:flex;margin-top:clamp(24px,4vh,36px);border:1px solid rgba(255,255,255,.16);border-radius:6px 6px 0 6px;
+  background:linear-gradient(to top left,transparent calc(50% - .6px),rgba(255,255,255,.3) 50%,transparent calc(50% + .6px)) right bottom / var(--cut) var(--cut) no-repeat,rgba(14,14,14,.9);
+  -webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);transition:border-color .3s;
+  --cut:12px;clip-path:polygon(0 0,100% 0,100% calc(100% - var(--cut)),calc(100% - var(--cut)) 100%,0 100%)}
+.hxc .ap-field + .ap-field{margin-top:18px}
+.hxc .ap-field:focus-within{border-color:rgba(255,255,255,.5)}
+.hxc .ap-ico{flex:none;display:grid;place-items:start center;width:56px;padding-top:20px;border-right:1px solid rgba(255,255,255,.1);color:var(--g2)}
+.hxc .ap-field :is(input,textarea){flex:1;min-width:0;display:block;padding:18px 20px;border:0;background:none;color:#fff;outline:none;
+  font:400 clamp(16px,1.15vw,18px)/1.45 var(--sans);letter-spacing:-.01em}
+.hxc .ap-field textarea{resize:none;overflow:hidden;min-height:108px}
+.hxc .ap-field :is(input,textarea)::placeholder{color:rgba(255,255,255,.6)}
+
+/* the practical bits: a sentence, its blanks underlined in place */
+.hxc .ap-sentence{margin:clamp(24px,4vh,36px) 0 0;font:400 clamp(17px,1.3vw,21px)/2.1 var(--sans);letter-spacing:-.015em;color:var(--g2)}
+.hxc .ap-blank input{max-width:100%;padding:0 2px 2px;border:0;border-bottom:1px dashed rgba(255,255,255,.4);border-radius:0;background:none;color:#fff;outline:none;
+  font:inherit;line-height:1.3}
+.hxc .ap-blank input::placeholder{color:rgba(255,255,255,.3)}
+.hxc .ap-blank input:focus{border-bottom-style:solid;border-color:#fff}
+.hxc .ap-aside{font-size:.72em;color:var(--g3)}
+.hxc .ap-field:has([aria-invalid="true"]),.hxc .ap-blank [aria-invalid="true"]{border-color:var(--x) !important}
+.hxc .ap-err{margin:18px 0 0;font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:var(--x)}
+
+/* the foot: the loci as dashes, the key hint, the pill */
+.hxc .ap-foot{position:sticky;bottom:0;display:flex;align-items:center;gap:clamp(24px,3.4vw,48px);max-width:none;margin:auto calc(var(--ap-pad) * -1 + 36px) 0 calc(var(--ap-pad) * -1 + 52px);
+  padding:20px 0 calc(32px + env(safe-area-inset-bottom))}
+.hxc .ap-dashes{display:flex;gap:5px;margin:0;padding:0;list-style:none}
+.hxc .ap-dashes button{display:block;width:22px;height:4px;padding:0;border:0;border-radius:2px;background:rgba(255,255,255,.18);cursor:pointer;transition:background-color .4s}
+.hxc .ap-dashes button.is-set{background:rgba(243,103,18,.5)}
+.hxc .ap-dashes button.is-now{background:var(--x)}
+.hxc .ap-dashes button:disabled{cursor:default}
+.hxc .ap-back,.hxc .ap-key{padding:0 0 3px;border:0;background:none;color:var(--g2);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase}
+.hxc .ap-back{border-bottom:1px solid currentColor;cursor:pointer}
+/* the same tangerine pill as the call to action that opened the drawer */
+.hxc .ap-next{display:inline-flex;align-items:center;gap:10px;margin-left:auto;padding:13px 24px;border:.5px solid rgba(255,255,255,.85);border-radius:500px;
+  background:var(--hx-pill);box-shadow:var(--hx-pill-glow);color:#fff;font:500 15px/1.5 var(--mono);cursor:pointer;transition:filter .3s}
+.hxc .ap-next:hover{filter:brightness(1.06) saturate(1.05)}
+.hxc .ap-done .ap-next{margin:32px 0 0}
+.hxc :is(.ap-close,.ap-back,.ap-as-card,.ap-dashes button,.ap-next):focus-visible{outline:2px solid #fff;outline-offset:4px}
+
+@media (max-width:560px){
+  .hxc .ap{--ap-pad:22px}
+  .hxc .ap-top{padding:22px 22px 0}
+  .hxc .ap-hud-corner,.hxc .ap-hud-cross{display:none}
+  .hxc .ap-as{margin-top:40px}
+  .hxc .ap-orb{width:60px;height:52px;background-position:0 0}
+  .hxc .ap-orb::before{left:4px;width:52px;height:52px;top:0}
+  .hxc .ap-orb::after{left:24px;top:20px}
+  .hxc .ap-as-card{gap:12px;padding-right:16px}
+  .hxc .ap-ask{font-size:38px}
+  .hxc .ap-ico{width:44px}
+  .hxc .ap-foot{gap:16px;margin:auto 0 0}
+  .hxc .ap-key{display:none}
+  .hxc .ap-dashes button{width:14px}
+}
+@media (prefers-reduced-motion:reduce){
+  .hxc .ap-panel,.hxc .ap-scrim{transition:none}
+  .hxc .ap-locus,.hxc .ap-done,.hxc .ap-as-more{animation:none}
+}
