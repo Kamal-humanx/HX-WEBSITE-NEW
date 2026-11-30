@@ -1312,3 +1312,20 @@
   .hxc .or-lc::before{content:"·";margin:0 8px}
   .hxc .or-ap{grid-area:ap;justify-self:end}
 }
+
+/* the gene's opening, read as one block: the invitation sits right under the title at the left (set out
+   across the layout it read as a separate thought), and says what the section does and how to start */
+.hxc .gn-intro{display:flex !important;flex-direction:column;align-items:flex-start;gap:clamp(14px,2vh,22px)}
+.hxc .gn-intro .gn-invite{max-width:34em;font-size:clamp(16px,1.05vw,20px)}
+.hxc .gn-intro .gn-invite .ln{display:inline;white-space:normal}
+.hxc .gn-intro .gn-invite .ln + .ln::before{content:" "}
+.hxc .gn-intro .gn-invite b{font-weight:400;color:#fff}
+/* desktop: the invitation runs on two lines and the strands sit a little closer, so the taller opening
+   still leaves the whole chamber in view on a 768px-high laptop */
+@media (min-width:1181px){
+  .hxc .gn-intro .gn-invite{max-width:none}
+  /* the invitation is a set line on desktop: it never wraps */
+  .hxc .gn-intro .gn-invite .ln{display:block;white-space:nowrap}
+  .hxc .gn-intro .gn-invite .ln + .ln::before{content:none}
+  .hxc .gn-grid{row-gap:clamp(24px,4.4vh,88px)}
+}

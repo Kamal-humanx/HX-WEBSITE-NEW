@@ -1,9 +1,10 @@
 "use client";
 
-import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type MouseEvent } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type MouseEvent } from 'react'
 import { HUMAN, specimen, XS, YEAR_NAMES, YEARS } from './genome'
 import { Helix, type Anchor, type Pick } from './helix'
 import { Arrow } from './Arrow'
+import ApplyDrawer from './ApplyDrawer'
 import { goToScene, onScrollFrame, ramp, smooth, motionOn } from './scroll'
 
 /* The mutant gene, in a darker chamber that opens out of the graphite the principles ended on. The
@@ -25,6 +26,9 @@ const HINTS = [
   'How long you’ve been putting real work into the world. One band.',
 ] as const
 const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches
+/* the application drawer (ApplyDrawer.tsx) stays off until its submissions are wired to a backend: it
+   would otherwise thank applicants and keep nothing. Off, the call to action goes on to the openings */
+const APPLY_DRAWER = false
 
 /* a value that resolves out of noise when it changes, as the careers site's labels do */
 const NOISE = 'HUMX0123456789'
@@ -246,13 +250,17 @@ export default function Gene() {
     window.dispatchEvent(new CustomEvent('hx:specimen', { detail: complete ? { name: spec.name, id: spec.id, role: spec.role, sequence: spec.sequence } : null }))
   }, [complete, spec.name, spec.id, spec.role, spec.sequence])
 
-  /* the call to action: once the specimen is complete it goes on to the openings, landing where the
-     list stands open rather than on its first edge */
-  const toRoles = (e: MouseEvent) => {
+  /* the call to action: once the specimen is complete it opens the application drawer, which carries
+     the specimen with it; while the drawer is off it goes on to the openings, landing where the list
+     stands open rather than on its first edge */
+  const [applying, setApplying] = useState(false)
+  const closeApply = useCallback(() => setApplying(false), [])
+  const toApply = (e: MouseEvent) => {
     e.preventDefault()
     e.stopPropagation()
     if (!complete) return
-    goToScene(e, 'roles', 'or-pin', 0.9)
+    if (APPLY_DRAWER) setApplying(true)
+    else goToScene(e, 'roles', 'or-pin', 0.9)
   }
 
   /* one trait in the cloud: a pill to pick (and pick again to take out); "Other" opens a field */
@@ -362,10 +370,12 @@ export default function Gene() {
               <h2 className="gn-title" id="gn-title">
                 Every builder here carries a mutation.
               </h2>
-              {/* reads as an instruction (feedback: what to do here was lost in the invitation) */}
+              {/* follows on from the title and says what to do here (feedback: it read as disconnected from
+                  the title, and first-time visitors didn't know what the section was for) */}
               <p className="gn-invite">
-                <span className="ln">Pick your human edge, your X strand, your years shipping.</span>
-                <span className="ln">We’ll sequence the mutant you are and match you to a role.</span>
+                <span className="ln">
+                  <b>Find yours in three picks,</b> then we’ll match you to a role.
+                </span>
               </p>
             </div>
 
@@ -465,7 +475,14 @@ export default function Gene() {
               </dl>
 
               <div className="gn-act">
-                <a className="gn-cta" href="#roles" onClick={toRoles} aria-disabled={!complete} tabIndex={complete ? 0 : -1}>
+                <a
+                  className="gn-cta"
+                  href="#roles"
+                  onClick={toApply}
+                  aria-disabled={!complete}
+                  aria-haspopup={APPLY_DRAWER ? 'dialog' : undefined}
+                  tabIndex={complete ? 0 : -1}
+                >
                   Bring your X to HumanX <span className="arr"><Arrow up /></span>
                 </a>
                 {!complete && <p className="gn-note mono">Keep picking to complete the record.</p>}
@@ -474,6 +491,19 @@ export default function Gene() {
           </div>
         </div>
       </div>
+      {APPLY_DRAWER && complete && (
+        <ApplyDrawer
+          open={applying}
+          onClose={closeApply}
+          spec={{
+            id: spec.id,
+            adj: spec.adj,
+            noun: spec.noun,
+            phenotype: spec.phenotype,
+            role: spec.role,
+          }}
+        />
+      )}
     </section>
   )
 }
