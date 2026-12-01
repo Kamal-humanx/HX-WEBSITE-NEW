@@ -13,7 +13,7 @@ export const WORKS = {
   featured: {
     label: "AIRPORT SUPER APP",
     title: "Bengaluru International Airport",
-    description: "Reimagining how 40M+ viewers discover content through behaviour-aware Al.",
+    description: "Reimagining the platform that enhances the passenger experience and powers the digital airport economy.",
     cta: "Read More",
     href: "/work/bengaluru-international-airport",
     cats: ["Impact"],
