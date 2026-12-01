@@ -63,16 +63,14 @@ export const CAREERS = {
   openings: {
     title: "Openings",
     filters: ["All", "Senior", "Lead", "Mid", "Intern"],
-    count: "5 open roles",
+    count: "3 open roles",
     columns: { n: "#", role: "Role", level: "Level", location: "Location" },
     apply: "Apply",
     match: "Your match",
     roles: [
-      { n: "01", role: "Senior UI Designer", level: "Senior", location: "Mumbai" },
-      { n: "02", role: "Senior Product Designer", level: "Senior", location: "Mumbai", match: true },
-      { n: "03", role: "Design Lead", level: "Lead", location: "Mumbai" },
-      { n: "04", role: "Product Designer", level: "Mid", location: "Mumbai" },
-      { n: "05", role: "Product Design Intern", level: "Intern", location: "Mumbai" },
+      { n: "01", role: "Product Designer", level: "Mid", location: "Mumbai" },
+      { n: "02", role: "Product Design Intern", level: "Intern", location: "Mumbai" },
+      { n: "03", role: "Business Development Lead", level: "Lead", location: "Mumbai" },
     ],
   },
 };
