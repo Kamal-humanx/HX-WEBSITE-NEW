@@ -371,7 +371,7 @@ export default function ApplyDrawer({ open, onClose, spec }: { open: boolean; on
           <textarea
             {...common}
             aria-label={f.label}
-            placeholder={f.label + (f.required ? '' : ' (optional)')}
+            placeholder={f.label}
             rows={3}
             maxLength={1500}
             onChange={(e) => {
@@ -389,7 +389,7 @@ export default function ApplyDrawer({ open, onClose, spec }: { open: boolean; on
         aria-label={f.label}
         type={f.type === 'number' ? 'text' : (f.type ?? 'text')}
         inputMode={f.type === 'number' ? 'numeric' : undefined}
-        placeholder={inline ? f.label.toLowerCase() : f.label + (f.required ? '' : ' (optional)')}
+        placeholder={inline ? f.label.toLowerCase() : f.label}
         size={inline ? Math.max(f.size ?? 10, v.length + 1) : undefined}
         onChange={(e) => set(f.name, e.target.value)}
       />

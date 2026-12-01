@@ -10,6 +10,10 @@
 .hxc .ap{position:fixed;inset:0;z-index:1000;pointer-events:none;--ap-w:min(760px,100vw);--ap-pad:clamp(24px,4.4vw,72px);
   --g2:rgba(255,255,255,.78);--g3:rgba(255,255,255,.5);--g4:rgba(255,255,255,.14)}
 .hxc .ap[data-open]{pointer-events:auto}
+/* phones: sized to the part of the screen that is actually showing. A fixed panel with inset 0 is as tall as
+   the largest viewport, so on iOS (and Android Chrome) its foot, with the call to action, slid under the
+   browser's own toolbar; dvh follows the bars as they show and hide */
+.hxc .ap{bottom:auto;height:100vh;height:100dvh}
 .hxc .ap-scrim{position:absolute;inset:0;background:rgba(6,6,6,.62);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
   opacity:0;transition:opacity .5s var(--out)}
 .hxc .ap[data-open] .ap-scrim{opacity:1}
@@ -127,7 +131,7 @@
 .hxc .ap-back,.hxc .ap-key{padding:0 0 3px;border:0;background:none;color:var(--g2);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase}
 .hxc .ap-back{border-bottom:1px solid currentColor;cursor:pointer}
 /* the same tangerine pill as the call to action that opened the drawer */
-.hxc .ap-next{display:inline-flex;align-items:center;gap:10px;margin-left:auto;padding:13px 24px;border:.5px solid rgba(255,255,255,.85);border-radius:500px;
+.hxc .ap-next{display:inline-flex;flex:none;align-items:center;gap:10px;margin-left:auto;padding:13px 24px;white-space:nowrap;border:.5px solid rgba(255,255,255,.85);border-radius:500px;
   background:var(--hx-pill);box-shadow:var(--hx-pill-glow);color:#fff;font:500 15px/1.5 var(--mono);cursor:pointer;transition:filter .3s}
 .hxc .ap-next:hover{filter:brightness(1.06) saturate(1.05)}
 .hxc .ap-done .ap-next{margin:32px 0 0}
@@ -146,7 +150,8 @@
   .hxc .ap-as-more{padding:12px 16px 14px}
   .hxc .ap-ask{font-size:38px}
   .hxc .ap-ico{width:44px}
-  .hxc .ap-foot{gap:16px;margin:auto 0 0}
+  /* the foot sits on solid ground so answers scroll cleanly under it, edge to edge */
+  .hxc .ap-foot{gap:16px;margin:auto -22px 0;padding-left:22px;padding-right:22px;background:#0e0e0e;border-top:1px solid rgba(255,255,255,.08)}
   .hxc .ap-key{display:none}
   .hxc .ap-dashes button{width:14px}
 }
