@@ -433,12 +433,25 @@ export const WORK_LAYERS: Record<string, WorkCardLayers> = {
   "oml": {
     "bg": null,
     "overlay": null,
-    "layers": [{ "src": "/images/work/w-oml-2026.webp", "x": 0, "y": 0, "w": 100, "h": 100, "d": 0, "raw": true }]
+    /* live: its pieces apart, so it leans toward the pointer like the other live projects */
+    "layers": [
+      { "src": "/images/work/layers/oml/ground.webp", "x": 0, "y": 0, "w": 100, "h": 100, "d": 0, "raw": true },
+      { "src": "/images/work/layers/oml/chart.webp", "x": 0, "y": 73.906, "w": 30.921, "h": 26.094, "d": 1.4, "raw": true },
+      { "src": "/images/work/layers/oml/profile.webp", "x": 54.057, "y": 13.75, "w": 45.943, "h": 15.625, "d": 1.4, "raw": true },
+      { "src": "/images/work/layers/oml/donut.webp", "x": 82.895, "y": 80, "w": 14.254, "h": 17.969, "d": 1.8, "raw": true },
+      { "src": "/images/work/layers/oml/card.webp", "x": 4.934, "y": 27.031, "w": 95.066, "h": 49.922, "d": 2.2, "raw": true }
+    ]
   },
   "drivex": {
     "bg": null,
     "overlay": null,
-    "layers": [{ "src": "/images/work/w-drivex-2026.webp", "x": 0, "y": 0, "w": 100, "h": 100, "d": 0, "raw": true }]
+    /* live: its pieces apart, so it leans toward the pointer like the other live projects */
+    "layers": [
+      { "src": "/images/work/layers/drivex/ground.webp", "x": 0, "y": 0, "w": 100, "h": 100, "d": 0, "raw": true },
+      { "src": "/images/work/layers/drivex/assured.webp", "x": 19.518, "y": 33.906, "w": 15.735, "h": 6.797, "d": 1.8, "raw": true },
+      { "src": "/images/work/layers/drivex/finder.webp", "x": 9.046, "y": 67.031, "w": 29.167, "h": 22.188, "d": 2.2, "raw": true },
+      { "src": "/images/work/layers/drivex/inspection.webp", "x": 68.037, "y": 40.625, "w": 25.329, "h": 22.188, "d": 2.4, "raw": true }
+    ]
   },
   "ed-a-mamma": {
     "bg": null,
@@ -463,11 +476,21 @@ export const WORK_LAYERS: Record<string, WorkCardLayers> = {
   "uno-bank": {
     "bg": null,
     "overlay": null,
-    "layers": [{ "src": "/images/work/w-uno-bank-2026.webp", "x": 0, "y": 0, "w": 100, "h": 100, "d": 0, "raw": true }]
+    /* live: its pieces apart, so it leans toward the pointer like the other live projects */
+    "layers": [
+      { "src": "/images/work/layers/uno-bank/ground.webp", "x": 0, "y": 0, "w": 100, "h": 100, "d": 0, "raw": true },
+      { "src": "/images/work/layers/uno-bank/logo.webp", "x": 4.386, "y": 43.281, "w": 30.811, "h": 13.438, "d": 1, "raw": true },
+      { "src": "/images/work/layers/uno-bank/window.webp", "x": 43.037, "y": 22.969, "w": 56.963, "h": 77.031, "d": 2.2, "raw": true }
+    ]
   },
   "csbc": {
     "bg": null,
     "overlay": null,
-    "layers": [{ "src": "/images/work/w-csbc-2026.webp", "x": 0, "y": 0, "w": 100, "h": 100, "d": 0, "raw": true }]
+    /* live: its pieces apart, so it leans toward the pointer like the other live projects */
+    "layers": [
+      { "src": "/images/work/layers/csbc/ground.webp", "x": 0, "y": 0, "w": 100, "h": 100, "d": 0, "raw": true },
+      { "src": "/images/work/layers/csbc/poster.webp", "x": 69.189, "y": 40.859, "w": 17.325, "h": 34.141, "d": 1.4, "raw": true },
+      { "src": "/images/work/layers/csbc/carton.webp", "x": 35.362, "y": 49.297, "w": 36.184, "h": 42.031, "d": 2.2, "raw": true }
+    ]
   }
 };

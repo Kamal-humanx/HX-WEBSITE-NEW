@@ -773,7 +773,7 @@ function BlockView({ b }: { b: Block }) {
     case "banner":
       return (
         <div data-rv="media" className="relative isolate overflow-hidden rounded-feature bg-[var(--c-deep)]">
-          {b.bg && <Image src={b.bg.src} alt="" fill unoptimized={b.bg.raw} sizes="(min-width: 1024px) 72vw, 100vw" className="-z-10 object-cover" />}
+          {b.bg && <Image src={b.bg.src} alt="" fill unoptimized={b.bg.raw} sizes="(min-width: 1024px) 72vw, 100vw" className={`-z-10 object-cover ${b.shade ? "object-[50%_22%]" : ""}`} />}
           {b.shade && <span aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-b from-black/45 via-black/50 to-black/75" />}
           {b.art ? (
             /* words left, the cut-out rising from the bottom-right corner */
