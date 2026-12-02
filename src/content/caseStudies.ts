@@ -103,6 +103,9 @@ export type CaseStudy = {
    *  whose screens don't sit well on the case colour */
   hero: { imgs: Img[]; bleed?: boolean; ground?: string };
   theme: Theme;
+  /** light pages whose logo is white: the first fold (header, title, hero) on the site's night instead,
+   *  with this colour for the highlighted phrases */
+  darkFold?: { ink: string };
   chapters: Chapter[];
   closing?: string;
   /** where the old site kept it — the source of this copy */
@@ -2083,7 +2086,8 @@ export const CASE_STUDIES: CaseStudy[] = [
     slug: "oml",
     client: "OML",
     title: "Supercharge Influencer Marketing",
-    logo: { img: r("oml/logo.webp", "hypothesis by OML"), plate: true, h: 46 },
+    logo: { img: r("oml/logo.webp", "hypothesis by OML"), h: 46 },
+    darkFold: { ink: "#fd4b80" },
     intro: [
       "An AI-enhanced platform to discover, engage and measure your influencer-led campaigns effortlessly",
       "Only Much Louder (OML) is an artist management company and a production house creating global content. Building on their decades of insights on the creator ecosystem, they sought to create a **data driven platform** that empowers creators and brands to **optimise ROI and content performance**.",
@@ -2091,7 +2095,8 @@ export const CASE_STUDIES: CaseStudy[] = [
     ],
     hero: {
       imgs: [r("oml/hero.webp", "Hypothesis: the campaigns list, with a comparison chart and audience insight cards around it")],
-      ground: "radial-gradient(70% 85% at 50% 115%, rgba(253,75,128,0.28), transparent 72%), #1b1b1b",
+      /* it sits straight on the dark first fold */
+      ground: "transparent",
     },
     theme: {
       mode: "light",

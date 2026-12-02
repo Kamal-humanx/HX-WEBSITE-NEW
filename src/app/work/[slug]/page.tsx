@@ -861,11 +861,15 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
 
   return (
     <div className={`case-page bg-[var(--c-bg)] ${FG}`} style={themeVars} data-mode={t.mode}>
-      <Header current="/work" theme={dark ? "dark" : "light"} />
+      <Header current="/work" theme={c.darkFold ? "overlay" : dark ? "dark" : "light"} />
       {/* main paints the case's colours itself: as the footer nears, FootTone swaps its theme variables
           for the footer's night and white (globals.css), and the whole page eases over with it */}
       <main id="main" className={`bg-[var(--c-bg)] ${FG}`}>
         {/* ---------- Intro ---------- */}
+        <div
+          className={c.darkFold ? "bg-night pb-[clamp(40px,4.5vw,88px)] pt-[calc(var(--header-h)+var(--header-gap))] text-white" : "contents"}
+          style={c.darkFold ? ({ "--c-fg": "#ffffff", "--c-body": "rgba(255,255,255,0.72)", "--c-ink": c.darkFold.ink } as CSSProperties) : undefined}
+        >
         <section aria-labelledby="case-title" className="container-page pt-[clamp(16px,2vw,40px)]">
           {/* Breadcrumb trail — the same Home › Work › project path as the BreadcrumbList data below,
               so visitors and search engines see one consistent way back up the site. */}
@@ -946,6 +950,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
             </figure>
           )}
         </section>
+        </div>
 
         {/* ---------- Chapters ---------- */}
         {c.chapters.map((ch) => {
