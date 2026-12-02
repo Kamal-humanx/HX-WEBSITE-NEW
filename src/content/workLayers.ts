@@ -20,8 +20,13 @@ export const WORK_LAYERS: Record<string, WorkCardLayers> = {
   "aadhaar": {
     "bg": null,
     "overlay": null,
-    /* Dec 2026 thumbnail (Figma 6561:37008, 912 × 640) as one image filling the card */
-    "layers": [{ "src": "/images/work/w-aadhaar-2026-v2.webp", "x": 0, "y": 0, "w": 100, "h": 100, "d": 0, "raw": true }]
+    /* Dec 2026 thumbnail (Figma 6561:37008, 912 × 640) as its layers, so it leans toward the pointer on
+       hover like the other live projects: ground and stripes, the laptop, the phone */
+    "layers": [
+      { "src": "/images/work/layers/aadhaar/ground.webp", "x": 0, "y": 0, "w": 100, "h": 100, "d": 0, "raw": true },
+      { "src": "/images/work/layers/aadhaar/laptop.webp", "x": 16.557, "y": 16.406, "w": 83.443, "h": 83.594, "d": 1, "raw": true },
+      { "src": "/images/work/layers/aadhaar/phone.webp", "x": 15.022, "y": 22.188, "w": 21.217, "h": 60.781, "d": 2.2, "raw": true }
+    ]
   },
   "momverse": {
     "bg": null,
