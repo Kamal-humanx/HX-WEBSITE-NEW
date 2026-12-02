@@ -20,6 +20,10 @@ export type Img = {
   light?: boolean;
   /** carries white text of its own: sits on the case's deep colour */
   dark?: boolean;
+  /** its own ground (CSS background), as the old page set it on */
+  ground?: string;
+  /** served as it is, not through the image optimizer (whose allowance ran out on the live site) */
+  raw?: boolean;
 };
 export type Vid = { kind: "video"; src: string; poster: string; w: number; h: number; alt: string };
 export type Media = Img | Vid;
@@ -42,23 +46,27 @@ export type Block =
   | { type: "annotated"; img: Img; dw: number; text: "left" | "right"; items: Note[]; overlays?: { img: Img; x: number; y: number; w: number }[] }
   | { type: "features"; items: { title: string; body: string }[]; img: Img }
   | { type: "showcase"; items: { title: string; body: string; imgs: Img[] }[] }
-  | { type: "gallery"; imgs: Img[]; cols?: 2 | 3 | 4; captions?: string[] }
+  | { type: "gallery"; imgs: Img[]; cols?: 2 | 3 | 4; captions?: string[]; single?: boolean }
+  /** words on cards, some with a tag, a colour of their own (`dark`: dark type on it) or a cut-out in the
+   *  corner; `mark`: a small logo where four cards meet */
+  | { type: "cards"; cols: 2 | 3; mark?: Img; items: { title?: string; tag?: string; tagColor?: string; body: string; color?: string; dark?: boolean; img?: Img }[] }
+  | { type: "logos"; imgs: Img[] }
   | { type: "shifts"; items: [string, string][] }
   /** text beside media (MiniTV features, Momverse community) */
-  | { type: "rows"; items: { title: string; principle?: string; body?: string[]; list?: string[]; media: Media[]; dw: number }[] }
+  | { type: "rows"; items: { title: string; principle?: string; body?: string[]; list?: string[]; media: Media[]; dw: number }[]; follow?: boolean }
   | { type: "spotlight"; title: string; body: string; video: Vid; principle: string }
   | { type: "metric"; label: string; value: string }
   | { type: "stack"; items: { title: string; body: string; video: Vid }[] }
   | { type: "trio"; items: { title: string; body: string; video: Vid; small?: boolean }[] }
   | { type: "bento"; items: { title: string; body: string; imgs: Img[]; span: 2 | 4 | 6 }[] }
-  | { type: "mosaic"; items: { title?: string; body?: string; caption?: string; imgs: Img[]; span: 2 | 3 | 4 }[] }
+  | { type: "mosaic"; items: { title?: string; body?: string; more?: string; caption?: string; imgs: Img[]; span: 2 | 3 | 4 | 6; side?: "left" | "right" }[] }
   | { type: "personas"; labels: [string, string]; items: { name: string; img: Img; first: string[]; second: string[] }[] }
   | { type: "iconCards"; items: { icon: Img; title: string; body: string }[] }
   | { type: "styleRow"; title: string; body: string; imgs: Img[]; cols?: number }
   | { type: "words"; items: string[] }
   | { type: "flow"; items: string[] }
   | { type: "pillars"; items: { n: string; lead: string; title: string }[] }
-  | { type: "banner"; text: string; bg: Img; fg?: Img }
+  | { type: "banner"; text: string; bg?: Img; fg?: Img; art?: Img; shade?: boolean }
   | { type: "quoteFig"; quote: string; name: string; role: string; img: Img };
 
 export type Testimonial = { lead?: string; quote: string; name: string; role: string };
@@ -109,6 +117,8 @@ const m = (path: string, alt: string, extra: Partial<Img> = {}): Img => {
   if (!d) throw new Error(`caseStudies: no size recorded for ${path}`);
   return { src: `/images/work/${path}`, w: d.w, h: d.h, alt, ...extra };
 };
+/** the four cases added Dec 2026: their files are served directly */
+const r = (path: string, alt: string, extra: Partial<Img> = {}): Img => m(path, alt, { raw: true, ...extra });
 const v = (path: string, w: number, h: number, alt: string): Vid => ({
   kind: "video",
   src: `/images/work/${path}`,
@@ -1532,6 +1542,835 @@ export const CASE_STUDIES: CaseStudy[] = [
     source: "https://www.humanx.io/case-studies/setu-app",
     metaDescription:
       "Setu Nutrition is a leading new age nutrition brand. We worked with the team to create a companion app that helps customers stick to their supplements.",
+  },
+  /* ===================================================================== UNO BANK */
+  {
+    slug: "unobank",
+    client: "UNO Bank",
+    title: "Identity and website design for a NeoBank in South East Asia",
+    logo: { img: r("unobank/logo.webp", "UNO bank"), h: 52 },
+    intro: ["Identity • Neo-Banking"],
+    hero: {
+      imgs: [r("unobank/hero.webp", "UNO website: Finally, a bank that’s designed around us, with a Join the waitlist button")],
+      /* the old page's own hero ground: the UNO mark in pale mint */
+      ground: "#ebfcfb url(/images/work/unobank/ground.webp) 100% 50% / cover no-repeat",
+    },
+    theme: {
+      mode: "light",
+      bg: "#ffffff",
+      fg: "#323232",
+      body: "#5a5a5a",
+      muted: "#8a8a8a",
+      line: "rgba(0,0,0,0.1)",
+      panel: "#ebfcfb",
+      accent: "#68077b",
+      ink: "#68077b",
+      deep: "#3d0449",
+    },
+    chapters: [
+      {
+        id: "goal",
+        heading: "The Goal",
+        blocks: [
+          {
+            type: "text",
+            heading: "What makes UNO, uno?",
+            body: [
+              "UNObank is a first of its kind neobank that aims to change the way we perceive banking today. Built around the needs and habits of millennials today, they aim to be completely customisable and providing the user with a banking system to fit their individual needs.",
+            ],
+          },
+          { type: "text", heading: "Goal" },
+          { type: "goals", items: ["To create a neobank that adapts to the needs of the user", "To redefine the experience of “banking” today"] },
+        ],
+      },
+      {
+        id: "discovery",
+        heading: "Discovery",
+        blocks: [
+          { type: "text", heading: "What we discovered" },
+          { type: "image", wide: true, img: r("unobank/discovery.webp", "A young woman smiling outdoors in low sun, with “u + ☺” beside her") },
+          {
+            type: "text",
+            body: [
+              "Starting by studying the bank’s competitors, the product offering and what makes ‘UNO’ uno; helped showcase the current state of banking in our World, and the need of the hour. The user stories further helped illustrate the habits and culture of South East Asia, helping define visual and tone markers for the brand.",
+            ],
+          },
+          { type: "text", heading: "Key Takeaways" },
+          {
+            type: "goals",
+            items: [
+              "NeoBanks, being a very new-age concept has barriers that other banking services may or may not have",
+              "The need for a simple yet iconic brand mark that helped ‘UNO’ stand out in the crowd",
+              "Being based in South East Asia, understanding the culture of the target group was the key to finding the right tone of voice",
+            ],
+          },
+        ],
+      },
+      {
+        id: "principles",
+        heading: "Design Principles",
+        blocks: [
+          {
+            type: "text",
+            heading: "The building blocks",
+            body: [
+              "Studying the target group and their needs was a key aspect of our research to not only understand the prodcut and service, but also to understand how an identity can help influence this aspect.",
+              "This led us to create a fluid identity would help with catching the target audience’s attention whilst also helping set the expectations of ‘a bank designed around you’",
+            ],
+          },
+          {
+            type: "goals",
+            items: [
+              "Honouring the brand’s core messaging and purpose",
+              "Designing a brand that keeps the need of the hour in focus",
+              "Create a fluid identity that connects with the target audience",
+            ],
+          },
+          { type: "image", wide: true, img: r("unobank/screens.webp", "UNO on two phones: credit line, salary advance and interest cards, and “Fastest account setup!”, on orange") },
+        ],
+      },
+      {
+        id: "visual",
+        heading: "Visual Design",
+        blocks: [
+          {
+            type: "text",
+            heading: "Crafting the UNOBank Identity",
+            body: [
+              "Keeping the core message “a bank designed around you” in mind, the logo uses a simple bold form to illustrate the adaptable and customisable identity of the brand.",
+              "Also keeping in tune with the newest mode of communication, emojis!",
+            ],
+          },
+          { type: "image", wide: true, img: r("unobank/logos.webp", "The primary UNO logo and the secondary UNO bank logo", { light: true }) },
+          {
+            type: "text",
+            heading: "Fluid, Consistent, Enjoyable",
+            body: ["Being a banking service that keeps its users in mind, the logo morphs into all the services UNO provides, keeping in mind the quirk element."],
+          },
+          { type: "image", wide: true, img: r("unobank/morphs.webp", "The UNO logo morphing into an umbrella, a burger, a money bag and more, in the brand colours") },
+          {
+            type: "text",
+            heading: "The Colours of UNOBank",
+            body: ["Keeping in tune with the energy and modernity of the brand identity, the colours chosen were meant to be bright, dynamic and eye catching."],
+          },
+          { type: "image", wide: true, img: r("unobank/colours.webp", "UNO’s colours: #68077B, #F9CB00, #49E2CC, #FB4513 and #1200D6") },
+          {
+            type: "text",
+            heading: "True to the brand",
+            body: [
+              "Aligning to the identity of the brand, the landing page created was to reflect the same energy that one could expect from the brand and its services.",
+              "Always keeping the target audience in focus, the website used emojis, animations and bright colours to communicate the power of UNO.",
+            ],
+          },
+          { type: "image", wide: true, img: r("unobank/tablet.webp", "The UNO landing page on a tablet, with its four coloured offer cards") },
+        ],
+      },
+    ],
+    source: "https://humanx-wf.webflow.io/work/unobank",
+    metaDescription: "Identity and website design for a NeoBank in South East Asia",
+  },
+
+  /* ===================================================================== CSBC */
+  {
+    slug: "csbc",
+    client: "CSBC",
+    title: "Influencing behaviour change in waste segregation",
+    logo: { img: r("csbc/logo.svg", "Centre for Social and Behaviour Change"), h: 60 },
+    intro: [
+      "Centre for Social and Behaviour Change is focused on bringing new capabilities such as behavioural science, design thinking, advanced data analytics and responsive feedback to governments, practitioners and donors to help better design and optimise behaviour change interventions.",
+      "The objective of the pilot is to test the effectiveness of intuitive terminology, visuals and messaging in increasing knowledge, attitudes and intentions and adherence to waste segregation behaviour in middle-class households.",
+    ],
+    hero: { imgs: [r("csbc/bins.webp", "A green bin labelled Khaad Peti and a blue bin labelled Kachra Peti, each with its stamp sticker")], ground: "#f8f3f3" },
+    theme: {
+      mode: "light",
+      bg: "#ffffff",
+      fg: "#323232",
+      body: "#5a5a5a",
+      muted: "#8a8a8a",
+      line: "rgba(0,0,0,0.1)",
+      panel: "#f8f3f3",
+      accent: "#00a666",
+      ink: "#007a4b",
+      deep: "#064d3a",
+    },
+    chapters: [
+      {
+        id: "goal",
+        heading: "Goal",
+        blocks: [
+          {
+            type: "goals",
+            items: [
+              { title: "Make Segregation Easier", body: "Measure impact of clear understanding of dry and wet waste on segregation behaviour in individual households." },
+              { title: "Encourage a New Behavior", body: "Encourage sustained behavior change through targeted communication interventions." },
+            ],
+          },
+        ],
+      },
+      {
+        id: "barriers",
+        heading: "How do we get there?",
+        blocks: [
+          {
+            type: "text",
+            kicker: "It starts with Identifying the Barriers",
+            body: [
+              "The challenge was to simplify waste segregation for residents, ensuring clear guidelines on which waste belongs in each bin and what can be recycled. Equally important was fostering an understanding of segregation's impact on our environment and its benefits for our communities. By speaking to the users, we identified various barriers across hindering waste segregation as a process.",
+            ],
+          },
+          { type: "text", kicker: "The Barriers" },
+          { type: "image", wide: true, img: r("csbc/barriers.webp", "The barriers in four groups: awareness and knowledge, infrastructure and convenience, socio-cultural and behavioural, and economic") },
+          {
+            type: "banner",
+            text: "So, how might we motivate and encourage residents to segregate their wet and dry waste?",
+            art: r("csbc/hand.webp", "A hand holding up a tied green bag of waste"),
+          },
+        ],
+      },
+      {
+        id: "edge-cases",
+        heading: "Solving for all edge-cases",
+        blocks: [
+          {
+            type: "text",
+            kicker: "Simplifying Waste Sorting",
+            body: [
+              "Identifying whether the object is to be discarded in wet waste or dry waste can be confusing for beginners. To make things easier, we started referring to the common terms: **Khaad Peti** and **Kachra Peti**. If the discarded item is decomposable, it belongs to Khaad Peti. If the discarded item isn’t decomposable, it belongs to Kachra Peti.",
+            ],
+          },
+          {
+            type: "text",
+            kicker: "Behavioral Principles",
+            body: [
+              "To reach our objectives and promote waste segregation among residents, we employed human behavioural principles. Our strategy aims at bringing in a behavioural change without adding another task for any individual or resident.",
+            ],
+          },
+          {
+            type: "cards",
+            cols: 3,
+            items: [
+              { title: "SPARK EFFECT", body: "Encouraging residents to take small steps will help them form a habit.", color: "#e3428f" },
+              { title: "GOAL GRADIENT EFFECT", body: "When residents see the community achieving big goals, they stay motivated.", color: "#7450ed" },
+              { title: "SOCIAL PROOF", body: "Influencing residents through influencers, games as well as social media.", color: "#2c673c" },
+              { title: "PRIMING", body: "Stickers and ongoing messages ignite interest in the initiative.", color: "#499ad2", dark: true },
+              { title: "VARIABLE REWARD", body: "Giving them multiple kinds of rewards in return increases activity.", color: "#fda92a", dark: true },
+              { title: "BANDWAGON EFFECT", body: "Seeing others' work motivates people to continue keep going.", color: "#ab4c78" },
+            ],
+          },
+        ],
+      },
+      {
+        id: "visuals",
+        heading: "Visuals that deliver outcomes",
+        blocks: [
+          {
+            type: "text",
+            kicker: "DECODING UNIVERSAL SYMBOLS AND ICON",
+            body: [
+              "Certain elements in the wet and dry waste category have pre-existing affordances. The more ambiguous elements which may cause confusion during segregation are slotted in the hard to identify category.",
+            ],
+          },
+          {
+            type: "gallery",
+            cols: 2,
+            single: true,
+            imgs: [
+              r("csbc/easy-to-identify.webp", "Easy to identify: leaves, bones, meat, flowers, fruits and vegetables", { ground: "#000000" }),
+              r("csbc/hard-to-identify.webp", "Hard to identify: coconut, egg shells, spoiled spices, floor sweeping dust and used tea bags", { ground: "#000000" }),
+            ],
+          },
+          {
+            type: "text",
+            kicker: "LOCALIZATION AND CULTURAL SENSTIVITY",
+            body: [
+              "Drawing inspiration from the traditional symbolism of stamps, which represent official validation, and their metaphorical use as a tool for making a lasting impression and asserting identity. Each bin's sticker has a unique stamp with images and a label, guiding users and reinforcing its purpose.",
+            ],
+          },
+          {
+            type: "gallery",
+            cols: 2,
+            imgs: [r("csbc/khaad-peti.webp", "The Khaad Peti stamp: food and garden waste on green"), r("csbc/kachra-peti.webp", "The Kachra Peti stamp: dry household waste on blue")],
+          },
+          {
+            type: "text",
+            kicker: "STABILITY & ADAPTIBILITY",
+            body: [
+              "Recognizing the varied shapes of dustbins, including cylindrical, rectangular, and square forms, we implemented sticker designs that naturally adapt to these shapes, preventing any distortion or loss of meaning. To establish a unified print design system, we created a range of sticker layouts specifically designed for different bin shapes, ensuring visual consistency, adaptability & scalability.",
+            ],
+          },
+          { type: "image", wide: true, img: r("csbc/stickers.webp", "The sticker’s elements, and its square, rectangle, vertical and horizontal layouts", { ground: "#000000" }) },
+        ],
+      },
+      {
+        id: "behaviour-boost",
+        heading: "Behaviour Boost",
+        blocks: [
+          {
+            type: "text",
+            kicker: "Enhancing Offline Engagement Through Interactive WhatsApp Communication",
+            body: [
+              "To enhance the dustbin sticker message, we launched a strategic digital campaign on the society's WhatsApp group. The goal was to improve education and awareness about waste segregation using games, polls, and quizzes. We focused on four central themes for our messaging:",
+            ],
+          },
+          {
+            type: "image",
+            wide: true,
+            img: r("csbc/behaviour-stats.webp", "The four themes as a funnel: Art of Sorting, Impactful Realisation, Voices of Segregation and Positive Outcomes, with 6, 4, 3 and 3 messages", { ground: "#000000" }),
+          },
+          {
+            type: "gallery",
+            cols: 2,
+            single: true,
+            imgs: [
+              r("csbc/calendar-1.webp", "Messaging calendar, days 1 to 28", { ground: "#000000" }),
+              r("csbc/calendar-2.webp", "Messaging calendar, days 29 to 56", { ground: "#000000" }),
+            ],
+          },
+          {
+            type: "text",
+            kicker: "WhatsApp Waves: Reinforcing Key Messages for Impact",
+            body: ["We expanded the visual language in WhatsApp messages to underscore the central message on segregation, enhancing the memorability of offline stickers."],
+          },
+          { type: "image", wide: true, img: r("csbc/whatsapp.webp", "Four WhatsApp messages on phones: segregation guidelines, a turtle rescue streak, Trash to Treasure and an odd one out poll") },
+          {
+            type: "text",
+            kicker: "Art Of Sorting : The Game",
+            body: [
+              "An engaging game allowing participants to assess their understanding from WhatsApp messages, featuring a familiar and intuitive swipe interaction. Earn virtual points to encourage the application of learned practices offline.",
+            ],
+          },
+          { type: "image", wide: true, img: r("csbc/game.webp", "The sorting game on three phones: carrot top, fish bones and Level 3 Complete") },
+        ],
+      },
+      {
+        id: "shifts",
+        heading: "Desired Shifts",
+        blocks: [
+          { type: "text", body: ["Beyond just crafting the print and digital assets, our team influenced the approach of communication leading to certain key shifts:"] },
+          {
+            type: "shifts",
+            items: [
+              ["Unaesthetic Visuals", "Culturally Contextual Visuals"],
+              ["Preachy Messaging", "Practical & Actionable Insights"],
+              ["Single-Mode Communication", "Impactful Dual Approach"],
+            ],
+          },
+        ],
+      },
+    ],
+    source: "https://humanx-wf.webflow.io/case-studies/csbc",
+    metaDescription:
+      "The objective of the pilot is to test the effectiveness of intuitive terminology, visuals and messaging in increasing knowledge, attitudes and intentions and adherence to waste segregation behaviour in middle-class households.",
+  },
+
+  /* ===================================================================== DRIVEX */
+  {
+    slug: "drivex",
+    client: "DriveX",
+    title: "Revolutionising the\npre-owned two-wheeler market",
+    logo: { img: r("drivex/logo.svg", "DriveX"), h: 42 },
+    intro: [
+      "India’s pre-owned two-wheeler market faces challenges like fraud, lack of trust, and minimal quality assurance. Traditional options offer little relief, with tedious paperwork and limited warranties. Yet, with 26 million vehicles annually and 12% YoY growth, the sector is set for a USD 30 billion transformation.",
+      "DriveX is reshaping the industry with an OEM-like experience. Partnering with HumanX, it has streamlined operations, enhanced customer engagement, and refined the buying journey—making it as seamless and enjoyable as purchasing a new vehicle.",
+    ],
+    hero: { imgs: [r("drivex/hero.webp", "DriveX on three phones: My Bike, the home screen “Buy, Sell, Exchange” and an inspection summary")] },
+    theme: {
+      mode: "dark",
+      bg: "#181414",
+      fg: "#ffffff",
+      body: "#c2bcba",
+      muted: "#8a8380",
+      line: "rgba(255,255,255,0.13)",
+      panel: "#231e1e",
+      accent: "#f47823",
+      ink: "#f98a3c",
+      deep: "#6c4196",
+    },
+    chapters: [
+      {
+        id: "goal",
+        heading: "Goal",
+        blocks: [
+          {
+            type: "goals",
+            items: [
+              "Build a hassle-free, credible buying and selling experience",
+              "Instil confidence in the quality and credibility of DriveX’s offerings.",
+              "Strengthen DriveX’s position as the largest pre-owned two-wheeler player.",
+            ],
+          },
+        ],
+      },
+      {
+        id: "voices",
+        heading: "How do we get there?",
+        blocks: [
+          {
+            type: "text",
+            kicker: "Understanding Buyer and Seller Behaviour",
+            body: ["Through interviews and store immersions we gained insights into the behaviours, needs, and frustrations of buyers and sellers in the pre-owned bike market"],
+          },
+          {
+            type: "cards",
+            cols: 3,
+            items: [
+              { tag: "Buyer", tagColor: "linear-gradient(45deg, #e63c32, #f47823)", body: "“Tell me if there are issues. I **need to trust** what I'm buying.”" },
+              { tag: "Buyer", tagColor: "linear-gradient(45deg, #e63c32, #f47823)", body: "“I wanna **make sure** the bike's mine before I hand over any cash.”" },
+              { tag: "Buyer", tagColor: "linear-gradient(45deg, #e63c32, #f47823)", body: "“Missing docs, unclear steps... it's enough to make me **think twice.**”" },
+              { tag: "Seller", tagColor: "linear-gradient(210deg, #912d7d, #64459b)", body: "“It's frustrating trying to figure out the **right price** without spending hours researching.”" },
+              { tag: "Seller", tagColor: "linear-gradient(210deg, #912d7d, #64459b)", body: "“Taking pics on my phone, transferring them to my computer, a **headache** I don't need.”" },
+              { tag: "Seller", tagColor: "linear-gradient(210deg, #912d7d, #64459b)", body: "“Getting ownership transferred **fast is key.** If it drags out, I'm left hanging.”" },
+            ],
+          },
+          { type: "text", body: ["This immersion allowed us to arrive at 4 key drivers for the behaviours."] },
+          { type: "text", kicker: "Insights from the Four Voices" },
+          {
+            type: "cards",
+            cols: 2,
+            mark: r("drivex/mark.svg", "DriveX"),
+            items: [
+              { title: "Voice of **Intent**", body: "**Eliminate traditional process pain points,** ensuring that every customer can buy and sell with **confidence and ease.**" },
+              { title: "Voice of **Experience**", body: "Prioritize discovery through transparent listings and **tools that personalize** and streamline decision-making process." },
+              { title: "Voice of **the User**", body: "**Avoid the hassle** of finding the right bike, seller, price, and information. Take away the ambiguity." },
+              { title: "Voice of **Design**", body: "**Deliver precise information** for buyers and sellers, **create excitement**, and **instill trust.**" },
+            ],
+          },
+          {
+            type: "banner",
+            text: "How might we make the purchase of a pre-owned bike as exciting and memorable as buying a brand new one?",
+            bg: r("drivex/owner.webp", ""),
+            shade: true,
+          },
+        ],
+      },
+      {
+        id: "features",
+        heading: "Features that deliver outcomes",
+        blocks: [
+          {
+            type: "rows",
+            follow: true,
+            items: [
+              {
+                title: "DISCOVERY THROUGH STORIES",
+                body: ["Discover compelling stories and immersive experiences to explore bikes like never before, designed to boost engagement."],
+                media: [r("drivex/stories.webp", "DriveX home screen with bike stories along the top")],
+                dw: 368,
+              },
+              {
+                title: "Inspection summary",
+                body: ["A detailed report on the bike's condition, ensuring users have all the pertinent information for thorough comparisons and informed decision-making."],
+                media: [r("drivex/inspection.webp", "Inspection summary with the bike’s body, engine, electricals and brakes marked")],
+                dw: 368,
+              },
+              {
+                title: "whatsapp tour",
+                body: ["Simplifying the bike evaluation process with WhatsApp Tour, allowing users to remotely assess bikes before visiting the dealership for test drives."],
+                media: [r("drivex/whatsapp-tour.webp", "WhatsApp Tour Requested screen with the bike and FAQs")],
+                dw: 368,
+              },
+            ],
+          },
+        ],
+      },
+      {
+        id: "right-bike",
+        heading: "Find the right bike for you",
+        blocks: [
+          {
+            type: "image",
+            wide: true,
+            img: r("drivex/right-bike.webp", "The bike finder’s five questions: brands, reason for riding, type, budget and colours", { ground: "linear-gradient(45deg, #6c4196, #8a3181)" }),
+          },
+        ],
+      },
+      {
+        id: "search",
+        heading: "Optimised search and browsing experience",
+        blocks: [
+          {
+            type: "rows",
+            follow: true,
+            items: [
+              {
+                title: "suggestive Search",
+                body: ["Ease of browsing with a new smart search, reducing errors and enhancing accuracy, so one can find what they need effortlessly."],
+                media: [r("drivex/search.webp", "Search screen with popular searches, brands and collections")],
+                dw: 368,
+              },
+              {
+                title: "Never zero search results",
+                body: [
+                  "Set up alerts to notify you when your desired bike is back in stock, saving your preferences and delivering prompt notifications. Explore similar bikes, ensuring you never miss out on the perfect match.",
+                ],
+                media: [r("drivex/zero-results.webp", "Search results with an alert to set up and similar bikes")],
+                dw: 368,
+              },
+              {
+                title: "Need based lenses",
+                body: ["Tailored lenses designed to assist users in evaluating product listings based on their specific bike-buying needs."],
+                media: [r("drivex/lenses.webp", "Listings grouped by need: low-cost rides, and minimal kilometres at maximum value")],
+                dw: 368,
+              },
+            ],
+          },
+        ],
+      },
+      {
+        id: "my-bike",
+        heading: "My Bike Hub",
+        blocks: [
+          {
+            type: "image",
+            wide: true,
+            img: r("drivex/my-bike.webp", "My Bike on three phones: ownership documents, the bike’s page and its sustainable impact", { ground: "linear-gradient(45deg, #6c4196, #8a3181)" }),
+          },
+        ],
+      },
+      {
+        id: "selling",
+        heading: "Selling & Servicing made easy",
+        blocks: [
+          {
+            type: "rows",
+            follow: true,
+            items: [
+              {
+                title: "Home inspection",
+                body: ["Schedule a home inspection for seamless selling of your bike to DriveX, ensuring convenience and peace of mind."],
+                media: [r("drivex/home-inspection.webp", "Sell your two-wheeler at the best price: registration number and pincode form")],
+                dw: 368,
+              },
+              {
+                title: "price estimation tool",
+                body: ["Utilize the price evaluation tool to gauge the fair market value of your bike after a simple self-assessment, empowering users with informed pricing decisions."],
+                media: [r("drivex/price-estimation.webp", "The best offer for a two-wheeler, with a price range and next steps")],
+                dw: 368,
+              },
+              {
+                title: "Book SERVICES",
+                body: ["Effortlessly book services at your nearest DriveX dealership with personalised plans designed to cater to your unique needs."],
+                media: [r("drivex/services.webp", "Book a service at your nearest service center, with service packages below")],
+                dw: 368,
+              },
+            ],
+          },
+        ],
+      },
+      {
+        id: "shifts",
+        heading: "Desired Shifts",
+        blocks: [
+          { type: "text", body: ["Armed with these insights, the desired shift became clear"] },
+          {
+            type: "shifts",
+            items: [
+              ["Hassle of finding the right Bike", "Find the perfect match"],
+              ["Lack of transparency", "Access to accurate information"],
+              ["Anxiety about Maintenance", "Effortless upkeep"],
+            ],
+          },
+        ],
+      },
+    ],
+    source: "https://humanx-wf.webflow.io/case-studies/drivex",
+    metaDescription:
+      "DriveX is reshaping the industry with an OEM-like experience. Partnering with HumanX, it has streamlined operations, enhanced customer engagement, and refined the buying journey.",
+  },
+
+  /* ===================================================================== OML */
+  {
+    slug: "oml",
+    client: "OML",
+    title: "Supercharge Influencer Marketing",
+    logo: { img: r("oml/logo.webp", "hypothesis by OML"), plate: true, h: 46 },
+    intro: [
+      "An AI-enhanced platform to discover, engage and measure your influencer-led campaigns effortlessly",
+      "Only Much Louder (OML) is an artist management company and a production house creating global content. Building on their decades of insights on the creator ecosystem, they sought to create a **data driven platform** that empowers creators and brands to **optimise ROI and content performance**.",
+      "The resulting solution called “Hypothesis” - an AI-enhanced platform to discover, engage and measure influencer-led campaigns effectively.",
+    ],
+    hero: {
+      imgs: [r("oml/hero.webp", "Hypothesis: the campaigns list, with a comparison chart and audience insight cards around it")],
+      ground: "radial-gradient(70% 85% at 50% 115%, rgba(253,75,128,0.28), transparent 72%), #1b1b1b",
+    },
+    theme: {
+      mode: "light",
+      bg: "#ffffff",
+      fg: "#323232",
+      body: "#5a5a5a",
+      muted: "#8a8a8a",
+      line: "rgba(0,0,0,0.1)",
+      panel: "#f8f8f8",
+      accent: "#fd4b80",
+      ink: "#d11f55",
+      deep: "#1d1417",
+    },
+    chapters: [
+      {
+        id: "goal",
+        heading: "The Goal",
+        blocks: [
+          { type: "text", body: ["Our focus was to design a comprehensive solution that solved for:"] },
+          {
+            type: "goals",
+            items: [
+              "Helping brands find the right creators for their campaigns",
+              "Give authentic and granular insights to optimise campaign performance",
+              "Empowering creators to benchmark content performance within their content domain",
+            ],
+          },
+          { type: "image", wide: true, img: r("oml/ecosystem.webp", "The influencer marketing ecosystem: the brand, the creator and the agency around Hypothesis") },
+        ],
+      },
+      {
+        id: "voice",
+        heading: "It starts with the voice of the user",
+        blocks: [
+          {
+            type: "text",
+            body: ["We conducted interviews with multiple users across each of the three user segments to gather valuable insights aimed at addressing their specific problems."],
+          },
+          {
+            type: "cards",
+            cols: 3,
+            items: [
+              {
+                title: "Content Creators",
+                body: "They want to gain authentic insights, track platform performance, reduce manual tracking, and stay up to date within their content domain",
+                color: "#e4e4f7",
+                dark: true,
+                img: r("oml/content-creator.webp", ""),
+              },
+              {
+                title: "Campaign Managers",
+                body: "They want a tool to set up, manage and track campaigns and brands within their agencies",
+                color: "#e4f8ed",
+                dark: true,
+                img: r("oml/campaign-manager.webp", ""),
+              },
+              {
+                title: "Talent Managers",
+                body: "They want to find the right match for the right brief and be able to discover creators and briefs seamlessly",
+                color: "#ffe8e3",
+                dark: true,
+                img: r("oml/talent-manager.webp", ""),
+              },
+            ],
+          },
+        ],
+      },
+      {
+        id: "landscape",
+        heading: "Evolving landscape of creator analytics",
+        blocks: [
+          {
+            type: "text",
+            body: ["Through a thorough analysis of global products, we aimed to understand gaps in existing solutions and empower our users to achieve greater results through Hypothesis."],
+          },
+          {
+            type: "logos",
+            imgs: [
+              r("oml/chtrbox.webp", "Chtrbox"),
+              r("oml/tubular.webp", "Tubular"),
+              r("oml/upfluence.webp", "Upfluence"),
+              r("oml/semrush.webp", "Semrush"),
+              r("oml/bigbang.webp", "Bigbang"),
+              r("oml/hypeauditor.webp", "HypeAuditor"),
+              r("oml/the-cirqle.webp", "The Cirqle"),
+            ],
+          },
+          { type: "image", wide: true, img: r("oml/analytics.webp", "Screens from the creator analytics products studied") },
+        ],
+      },
+      {
+        id: "journey",
+        heading: "How do we get there?",
+        blocks: [
+          {
+            type: "text",
+            kicker: "Journey Maps",
+            body: ["We started by detailing out the journeys for each user to understand the interactions, sentiments and experiences through the journey"],
+          },
+          { type: "image", wide: true, img: r("oml/journey.webp", "The campaign manager’s journey map: reachout, research and projections, with sentiments below") },
+        ],
+      },
+      {
+        id: "outcomes",
+        heading: "Designing for Outcomes",
+        blocks: [
+          { type: "text", body: ["Beyond just rethinking the digital assets, our team influenced the internal approach to digital CX leading to certain key shifts:"] },
+          {
+            type: "shifts",
+            items: [
+              ["Scattered Platform Data", "One - Stop Shop Analytics"],
+              ["Word-of-mouth references", "Data backed recommendations"],
+              ["Complex Excel Sheets", "Seamless Campaign Dashboard"],
+            ],
+          },
+          { type: "text", body: ["Having created this foundation, HumanX team served as a valuable partner to Hypothesis OML to build their product into a category benchmark."] },
+        ],
+      },
+      {
+        id: "features",
+        heading: "Features that deliver outcomes",
+        blocks: [
+          { type: "text", heading: "Creator module" },
+          {
+            type: "mosaic",
+            items: [
+              {
+                span: 6,
+                title: "Cross platform metric analysis",
+                body: "Get a quick understanding of key indicators to evaluate your content's effectiveness across various platforms, all in a single, integrated solution.",
+                imgs: [r("oml/metric-analysis.webp", "A video post’s views, likes, comments, shares, impressions, reach and engagement rate")],
+              },
+              {
+                span: 6,
+                side: "right",
+                title: "Strategic Note taking",
+                body: "Use our integrated note-taking feature that enables you to keep all relevant metric data and insights in one place.",
+                more: "By taking notes, creators can develop more effective content strategies. Noting down ideas for future content directly linked to audience engagement metrics can lead to more targeted and successful outcomes.",
+                imgs: [r("oml/notes.webp", "Your Notes: strategy, audience insights, content ideas and more")],
+              },
+              {
+                span: 6,
+                side: "left",
+                title: "Customised Creator Portfolio",
+                body: "Discover what brands want from content creators and build a shareable portfolio that showcases your work and valuable metrics to give brands a clear idea of what you can create for them.",
+                more: "You can save and fully customize these portfolio templates. This flexibility allows you to tailor your portfolio to match each brand's specific requirements. Plus, once you establish a format, you'll always have a ready-to-share portfolio on hand.",
+                imgs: [r("oml/portfolio.webp", "Your Portfolio: four portfolio templates and a new one being created")],
+              },
+              {
+                span: 6,
+                side: "right",
+                title: "DOMAIN AND BRAND OPPORTUNITIES",
+                body: "As a creator, it's crucial to know which types of content your audience prefers. We not only provide insights into the most popular brand categories but also detail the specific brands within those categories that resonate most with your audience.",
+                more: "Empowering creators to boost engagement and generate revenue through meaningful collaborations with relevant brands and categories.",
+                imgs: [r("oml/brands.webp", "Brand affinities by category, with sports brands below")],
+              },
+              {
+                span: 3,
+                title: "Detailed Audience Insights",
+                body: "Discover your target audience to gather focused feedback that will help improve the content you create.",
+                imgs: [r("oml/audience.webp", "Audience demographics by age: 12.5 million followers")],
+              },
+              {
+                span: 3,
+                title: "Observe engagement trends",
+                body: "This feature helps creators answer a fundamental question: When is the best time to post my content?",
+                imgs: [r("oml/engagement.webp", "Engagement pattern by day and hour")],
+              },
+            ],
+          },
+        ],
+      },
+      {
+        id: "trends",
+        heading: "Catch up and stay updated on industry trends",
+        blocks: [
+          { type: "image", wide: true, img: r("oml/trends.webp", "Similar Content: creators compared, with a chart and insight cards", { ground: "#fd4b80" }) },
+          { type: "text", body: ["Stay updated on fellow creators who are trending in your domain and the type of content they are posting"] },
+        ],
+      },
+      {
+        id: "campaign-manager",
+        heading: "Campaign Manager Module",
+        blocks: [
+          {
+            type: "mosaic",
+            items: [
+              {
+                span: 6,
+                title: "Effective Campaign Planning",
+                body: "Get a comprehensive overview of your campaign, including its timeline, budget, participating creators, and various campaign metrics",
+                imgs: [r("oml/planning.webp", "A campaign’s overview: description, timelines, budget, creators and goals")],
+              },
+              {
+                span: 6,
+                side: "right",
+                title: "Campaign Setup IN MINUTES",
+                body: "No fuss, no complex tools. Build campaigns at lightning speed and set your team free with our intuitive platform.",
+                more: "Have all your creators and their content deliverables listed down so that you can keep track of them in one single place.",
+                imgs: [r("oml/setup.webp", "A campaign’s deliverables, creator by creator")],
+              },
+              {
+                span: 3,
+                title: "Custom Shareable Reports",
+                body: "Automated reports in CampaignOS helps with communication of metrics and ideas between you and your creators",
+                imgs: [r("oml/reports.webp", "A campaign report: timelines, engagement rate and top content tags")],
+              },
+              {
+                span: 3,
+                title: "Track and Manage Campaigns",
+                body: "Gain a comprehensive overview of all your active campaigns instantly and effortlessly manage them.",
+                imgs: [r("oml/track.webp", "My Campaigns: active campaigns with their views, engagement and reach")],
+              },
+            ],
+          },
+        ],
+      },
+      {
+        id: "brand-success",
+        heading: "Analyse brand performance and ongoing campaigns to monitor brand success",
+        blocks: [
+          { type: "image", wide: true, img: r("oml/brand-success.webp", "A brand’s performance: campaigns, spends, cost efficiencies and platform analysis", { ground: "#6e62e4" }) },
+          { type: "text", body: ["Get a concise overview of key brand metrics, all visible at once for easy access to information."] },
+        ],
+      },
+      {
+        id: "discovery",
+        heading: "Discovery Module",
+        blocks: [
+          {
+            type: "mosaic",
+            items: [
+              {
+                span: 6,
+                title: "Discover Curated Creator Categories",
+                body: "Facilitate quicker discovery of creators through curated categories making it easier to find the perfect creators for the brief",
+                imgs: [r("oml/categories.webp", "Welcome to Discovery: creators in six curated categories")],
+              },
+              {
+                span: 6,
+                side: "right",
+                title: "Potential Brand Collabs",
+                body: "Discover a broad selection of brands from various categories, enabling you to pinpoint the perfect brand match tailored to your content niche.",
+                imgs: [r("oml/collabs.webp", "Brand search with filters and curated collections")],
+              },
+              {
+                span: 6,
+                side: "left",
+                title: "Engaging Briefs for Creators",
+                body: "Browse through brand briefs to find interesting work and collaborations that boost engagement and allow creators to create content within their content domains",
+                imgs: [r("oml/briefs.webp", "Brand briefs recommended to a creator")],
+              },
+            ],
+          },
+        ],
+      },
+      {
+        id: "globe",
+        heading: "Discover trending content from creators across the globe",
+        blocks: [
+          { type: "image", wide: true, img: r("oml/trending.webp", "Content search with four trending posts and their views, likes and shares", { ground: "#0081e4" }) },
+          {
+            type: "text",
+            body: ["Gain a competitive edge for your own brand or content by staying informed about trends, strategies and creative approaches across different industries and regions"],
+          },
+        ],
+      },
+      {
+        id: "testimonial",
+        testimonial: {
+          quote:
+            "We really loved collaborating and working with HumanX, you are a very big part of our journey. We were pleasantly surprised and extremely impressed by the ease with which you translated our complex and rambling vision into a functional product.",
+          name: "Himani Agrawal",
+          role: "Senior VP, Hypothesis - OML",
+        },
+      },
+    ],
+    source: "https://humanx-wf.webflow.io/case-studies/hypothesis-by-oml",
+    metaDescription: "An AI-enhanced platform to discover, engage and measure your influencer-led campaigns effortlessly",
   },
 ];
 

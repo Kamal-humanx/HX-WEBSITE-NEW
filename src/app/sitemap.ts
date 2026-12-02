@@ -13,6 +13,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   }));
   /* project detail pages */
   return pages.concat(
-    CASE_STUDIES.map((c) => ({ url: `${SITE_URL}/work/${c.slug}`, lastModified: new Date(), changeFrequency: "monthly" as const, priority: 0.7 })),
+    /* myAadhaar has a page of its own, outside CASE_STUDIES */
+    [...CASE_STUDIES, { slug: "myaadhaar" }].map((c) => ({ url: `${SITE_URL}/work/${c.slug}`, lastModified: new Date(), changeFrequency: "monthly" as const, priority: 0.7 })),
   );
 }

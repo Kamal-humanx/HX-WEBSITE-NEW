@@ -468,5 +468,281 @@ export const CASE_MEDIA: Record<string, { w: number; h: number }> = {
   "setu-app/invite-my-partners-setu.webp": {
     "w": 1136,
     "h": 1184
+  },
+  "unobank/ground.webp": {
+    "w": 2552,
+    "h": 1428
+  },
+  "unobank/logo.webp": {
+    "w": 445,
+    "h": 90
+  },
+  "unobank/hero.webp": {
+    "w": 1640,
+    "h": 1040
+  },
+  "unobank/discovery.webp": {
+    "w": 1142,
+    "h": 692
+  },
+  "unobank/screens.webp": {
+    "w": 2560,
+    "h": 1428
+  },
+  "unobank/logos.webp": {
+    "w": 1662,
+    "h": 393
+  },
+  "unobank/morphs.webp": {
+    "w": 2568,
+    "h": 844
+  },
+  "unobank/colours.webp": {
+    "w": 1388,
+    "h": 352
+  },
+  "unobank/tablet.webp": {
+    "w": 2560,
+    "h": 1440
+  },
+  "csbc/logo.svg": {
+    "w": 172,
+    "h": 57
+  },
+  "csbc/bins.webp": {
+    "w": 1694,
+    "h": 1679
+  },
+  "csbc/barriers.webp": {
+    "w": 1166,
+    "h": 1576
+  },
+  "csbc/easy-to-identify.webp": {
+    "w": 960,
+    "h": 767
+  },
+  "csbc/hard-to-identify.webp": {
+    "w": 992,
+    "h": 768
+  },
+  "csbc/khaad-peti.webp": {
+    "w": 1170,
+    "h": 1139
+  },
+  "csbc/kachra-peti.webp": {
+    "w": 1168,
+    "h": 1139
+  },
+  "csbc/stickers.webp": {
+    "w": 1386,
+    "h": 2044
+  },
+  "csbc/behaviour-stats.webp": {
+    "w": 2336,
+    "h": 1502
+  },
+  "csbc/calendar-1.webp": {
+    "w": 985,
+    "h": 769
+  },
+  "csbc/calendar-2.webp": {
+    "w": 986,
+    "h": 769
+  },
+  "csbc/whatsapp.webp": {
+    "w": 1104,
+    "h": 2164
+  },
+  "csbc/game.webp": {
+    "w": 1776,
+    "h": 1168
+  },
+  "csbc/hand.webp": {
+    "w": 1600,
+    "h": 1686
+  },
+  "drivex/logo.svg": {
+    "w": 222,
+    "h": 64
+  },
+  "drivex/hero.webp": {
+    "w": 1536,
+    "h": 1291
+  },
+  "drivex/mark.svg": {
+    "w": 58,
+    "h": 64
+  },
+  "drivex/owner.webp": {
+    "w": 2880,
+    "h": 1513
+  },
+  "drivex/stories.webp": {
+    "w": 736,
+    "h": 1636
+  },
+  "drivex/inspection.webp": {
+    "w": 736,
+    "h": 1760
+  },
+  "drivex/whatsapp-tour.webp": {
+    "w": 736,
+    "h": 1637
+  },
+  "drivex/right-bike.webp": {
+    "w": 2160,
+    "h": 1601
+  },
+  "drivex/search.webp": {
+    "w": 736,
+    "h": 2824
+  },
+  "drivex/zero-results.webp": {
+    "w": 736,
+    "h": 2325
+  },
+  "drivex/lenses.webp": {
+    "w": 736,
+    "h": 3554
+  },
+  "drivex/my-bike.webp": {
+    "w": 2024,
+    "h": 1335
+  },
+  "drivex/home-inspection.webp": {
+    "w": 736,
+    "h": 1976
+  },
+  "drivex/price-estimation.webp": {
+    "w": 736,
+    "h": 1637
+  },
+  "drivex/services.webp": {
+    "w": 736,
+    "h": 3118
+  },
+  "oml/logo.webp": {
+    "w": 581,
+    "h": 108
+  },
+  "oml/hero.webp": {
+    "w": 2666,
+    "h": 1084
+  },
+  "oml/ecosystem.webp": {
+    "w": 2336,
+    "h": 1338
+  },
+  "oml/content-creator.webp": {
+    "w": 278,
+    "h": 352
+  },
+  "oml/campaign-manager.webp": {
+    "w": 341,
+    "h": 262
+  },
+  "oml/talent-manager.webp": {
+    "w": 204,
+    "h": 189
+  },
+  "oml/chtrbox.webp": {
+    "w": 212,
+    "h": 83
+  },
+  "oml/tubular.webp": {
+    "w": 247,
+    "h": 83
+  },
+  "oml/upfluence.webp": {
+    "w": 278,
+    "h": 84
+  },
+  "oml/semrush.webp": {
+    "w": 336,
+    "h": 84
+  },
+  "oml/bigbang.webp": {
+    "w": 255,
+    "h": 84
+  },
+  "oml/hypeauditor.webp": {
+    "w": 290,
+    "h": 84
+  },
+  "oml/the-cirqle.webp": {
+    "w": 268,
+    "h": 84
+  },
+  "oml/analytics.webp": {
+    "w": 2336,
+    "h": 1460
+  },
+  "oml/journey.webp": {
+    "w": 2880,
+    "h": 1386
+  },
+  "oml/metric-analysis.webp": {
+    "w": 1936,
+    "h": 1200
+  },
+  "oml/notes.webp": {
+    "w": 1126,
+    "h": 880
+  },
+  "oml/portfolio.webp": {
+    "w": 1126,
+    "h": 880
+  },
+  "oml/brands.webp": {
+    "w": 1084,
+    "h": 880
+  },
+  "oml/audience.webp": {
+    "w": 1056,
+    "h": 718
+  },
+  "oml/engagement.webp": {
+    "w": 1056,
+    "h": 718
+  },
+  "oml/trends.webp": {
+    "w": 2454,
+    "h": 1282
+  },
+  "oml/planning.webp": {
+    "w": 1696,
+    "h": 1204
+  },
+  "oml/setup.webp": {
+    "w": 1126,
+    "h": 880
+  },
+  "oml/reports.webp": {
+    "w": 1056,
+    "h": 718
+  },
+  "oml/track.webp": {
+    "w": 1056,
+    "h": 718
+  },
+  "oml/brand-success.webp": {
+    "w": 2464,
+    "h": 1698
+  },
+  "oml/categories.webp": {
+    "w": 1880,
+    "h": 1324
+  },
+  "oml/collabs.webp": {
+    "w": 1126,
+    "h": 880
+  },
+  "oml/briefs.webp": {
+    "w": 1126,
+    "h": 880
+  },
+  "oml/trending.webp": {
+    "w": 1960,
+    "h": 1282
   }
 };

@@ -168,7 +168,7 @@ function blockText(node: unknown, out: string[]) {
     const o = node as Record<string, unknown>;
     if (typeof o.src === "string") return;
     for (const [k, v] of Object.entries(o)) {
-      if (["type", "id", "n", "at", "x", "dw", "cols", "span", "text", "line", "wide", "center", "small"].includes(k) && typeof v !== "object" && !(k === "text" && o.type === "statement")) continue;
+      if (["type", "id", "n", "at", "x", "dw", "cols", "span", "text", "line", "wide", "center", "small", "color", "tagColor", "ground", "side", "follow", "single", "dark", "shade"].includes(k) && typeof v !== "object" && !(k === "text" && o.type === "statement")) continue;
       blockText(v, out);
     }
   }

@@ -22,18 +22,19 @@ const nextConfig: NextConfig = {
          real content and are left to 404. */
 
       // case studies that exist on this site, under their old names
-      { source: "/case-studies/:slug(bengaluru-international-airport|minitv|apollo-momverse|quickplay|ask-financials|hurun|setu-app)", destination: "/work/:slug", permanent: true },
+      { source: "/case-studies/:slug(bengaluru-international-airport|minitv|apollo-momverse|quickplay|ask-financials|hurun|setu-app|csbc|drivex|unobank)", destination: "/work/:slug", permanent: true },
       ...["/work/amazon-minitv"].map(to("/work/minitv")),
       ...["/work/ask-asset-wealth-management"].map(to("/work/ask-financials")),
       ...["/work/bangalore-international-airport-old"].map(to("/work/bengaluru-international-airport")),
       ...["/work/hurun-india"].map(to("/work/hurun")),
       ...["/project/setu", "/work/setu"].map(to("/work/setu-app")),
+      ...["/case-studies/hypothesis-by-oml", "/work/hypothesis-by-oml", "/work/only-much-louder"].map(to("/work/oml")),
 
       // old project pages with no case study here yet: the Work page. (Listed one by one; a
       // wildcard on /work/* would swallow the real case studies.)
       {
         source:
-          "/work/:slug(abc-money-for-life|abc-motor-insurance|activ-health-wearable-app|amazon-smartbiz|central-square-foundation|cnbc-tv18|crittr|csbc|dbs-bank|dbs-study-abroad|dell-foundation|drivex|dsp-mutual-funds|et-prime|fes|fox-star-studios|furtados|getsetup|hp-connect|ht-media|infinity-learn-assessments|marcellus|money20|national-payments-corporation-of-india|omidyar-network|only-much-louder|qi-spine-clinic|quest|sbi-mutual-funds|shvaas|taylor-and-francis|thriveworks|times-bridge|tuneprotect|unobank|videocv-by-catalyst|wellthy|zype)",
+          "/work/:slug(abc-money-for-life|abc-motor-insurance|activ-health-wearable-app|amazon-smartbiz|central-square-foundation|cnbc-tv18|crittr|dbs-bank|dbs-study-abroad|dell-foundation|dsp-mutual-funds|et-prime|fes|fox-star-studios|furtados|getsetup|hp-connect|ht-media|infinity-learn-assessments|marcellus|money20|national-payments-corporation-of-india|omidyar-network|qi-spine-clinic|quest|sbi-mutual-funds|shvaas|taylor-and-francis|thriveworks|times-bridge|tuneprotect|videocv-by-catalyst|wellthy|zype)",
         destination: "/work",
         permanent: true,
       },

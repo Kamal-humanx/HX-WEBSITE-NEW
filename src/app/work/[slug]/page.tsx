@@ -59,7 +59,7 @@ const svg = (src: string) => src.endsWith(".svg");
 
 function Pic({ img, sizes, className = "", style }: { img: Img; sizes: string; className?: string; style?: CSSProperties }) {
   return (
-    <Image src={img.src} alt={img.alt} width={img.w} height={img.h} sizes={sizes} unoptimized={svg(img.src)} className={className} style={style} />
+    <Image src={img.src} alt={img.alt} width={img.w} height={img.h} sizes={sizes} unoptimized={img.raw || svg(img.src)} className={className} style={style} />
   );
 }
 
@@ -86,9 +86,9 @@ function Video({ v, className = "", style }: { v: Vid; className?: string; style
 /* an image, optionally on a panel (diagrams and cut-outs); `light` = white ground even on dark pages */
 function Figure({ img, sizes, className = "" }: { img: Img; sizes: string; className?: string }) {
   const ground = img.light ? "bg-white" : img.dark ? "bg-[var(--c-deep)]" : img.panel ? "bg-[var(--c-panel)]" : "";
-  const padding = img.panel || img.light || img.dark ? "p-[clamp(16px,2.6vw,48px)]" : "";
+  const padding = img.panel || img.light || img.dark || img.ground ? "p-[clamp(16px,2.6vw,48px)]" : "";
   return (
-    <figure data-rv="media" className={`overflow-hidden rounded-panel ${ground} ${padding} ${className}`}>
+    <figure data-rv="media" className={`overflow-hidden rounded-panel ${ground} ${padding} ${className}`} style={img.ground ? { background: img.ground } : undefined}>
       <Pic img={img} sizes={sizes} className="h-auto w-full" />
     </figure>
   );
@@ -378,10 +378,10 @@ function BlockView({ b }: { b: Block }) {
     case "gallery": {
       const cols = { 2: "md:grid-cols-2", 3: "md:grid-cols-3", 4: "md:grid-cols-4" }[b.cols ?? 4];
       return (
-        <ul className={`grid grid-cols-2 gap-3 md:gap-4 ${cols}`}>
+        <ul className={`grid gap-3 md:gap-4 ${b.single ? "grid-cols-1" : "grid-cols-2"} ${cols}`}>
           {b.imgs.map((im, i) => (
             <li key={im.src} className="flex flex-col gap-3">
-              <Figure img={im} sizes={`(min-width: 768px) ${Math.round(68 / (b.cols ?? 4))}vw, 46vw`} className="flex flex-1 items-center" />
+              <Figure img={im} sizes={`(min-width: 768px) ${Math.round(68 / (b.cols ?? 4))}vw, ${b.single ? 92 : 46}vw`} className="flex flex-1 items-center" />
               {b.captions?.[i] && (
                 <p data-rv className={`text-sm leading-[1.5] ${BODY}`}>
                   {b.captions[i]}
@@ -392,6 +392,57 @@ function BlockView({ b }: { b: Block }) {
         </ul>
       );
     }
+
+    case "cards":
+      return (
+        <div className="relative">
+          <ul className={`grid gap-4 ${b.cols === 3 ? "sm:grid-cols-2 lg:grid-cols-3" : "sm:grid-cols-2"}`}>
+            {b.items.map((it, i) => (
+              <li
+                key={i}
+                data-rv
+                className={`relative flex flex-col overflow-hidden rounded-feature p-[clamp(22px,2vw,36px)] ${it.img ? "min-h-[clamp(300px,24vw,440px)]" : b.mark ? "sm:px-[clamp(28px,3.4vw,64px)] sm:py-[clamp(32px,3.2vw,60px)]" : "min-h-[clamp(170px,13vw,250px)]"}`}
+                style={{ background: it.color ?? "var(--c-panel)" }}
+              >
+                {it.tag && (
+                  <span className="mb-6 self-start rounded-pill px-3 py-1 font-mono text-xs uppercase tracking-[0.04em] text-white" style={{ background: it.tagColor }}>
+                    {it.tag}
+                  </span>
+                )}
+                {it.title && (
+                  <h4 className={`text-xl font-medium leading-[1.25] tracking-[-0.01em] ${it.color ? (it.dark ? "text-[#1c1c1c]" : "text-white") : FG} ${it.color && !it.img ? "mt-auto" : ""}`}>{rich(it.title)}</h4>
+                )}
+                {it.title ? (
+                  <p className={`mt-3 max-w-[32em] text-base leading-[1.55] ${it.color ? (it.dark ? "text-[#1c1c1c]/80" : "text-white/95") : BODY}`}>{rich(it.body)}</p>
+                ) : (
+                  <blockquote className={`mt-auto text-lg font-medium leading-[1.35] tracking-[-0.01em] ${FG}`}>{rich(it.body)}</blockquote>
+                )}
+                {it.img && (
+                  <div className="-mb-[clamp(22px,2vw,36px)] -mr-[clamp(22px,2vw,36px)] mt-auto self-end pt-4">
+                    <Pic img={it.img} sizes="200px" className="h-[clamp(110px,9vw,170px)] w-auto" />
+                  </div>
+                )}
+              </li>
+            ))}
+          </ul>
+          {b.mark && (
+            <span className="absolute left-1/2 top-1/2 hidden size-[clamp(60px,5vw,92px)] -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-[var(--c-bg)] sm:flex">
+              <Pic img={b.mark} sizes="48px" className="h-[46%] w-auto" />
+            </span>
+          )}
+        </div>
+      );
+
+    case "logos":
+      return (
+        <ul className="flex flex-wrap items-center gap-x-[clamp(24px,2.6vw,48px)] gap-y-5">
+          {b.imgs.map((im) => (
+            <li key={im.src} data-rv>
+              <Pic img={im} sizes="140px" className="h-[clamp(26px,2.2vw,40px)] w-auto" />
+            </li>
+          ))}
+        </ul>
+      );
 
     case "shifts":
       return (
@@ -417,8 +468,9 @@ function BlockView({ b }: { b: Block }) {
       return (
         <div className="flex flex-col gap-[clamp(56px,6vw,112px)]">
           {b.items.map((it) => (
-            <div key={it.title} className="grid items-center gap-[clamp(24px,3vw,64px)] md:grid-cols-[minmax(0,0.75fr)_minmax(0,1.25fr)]">
-              <div className="max-w-[30em]">
+            <div key={it.title} className={`grid gap-[clamp(24px,3vw,64px)] md:grid-cols-[minmax(0,0.75fr)_minmax(0,1.25fr)] ${b.follow ? "items-start" : "items-center"}`}>
+              {/* follow: the words stay beside a long screen as it scrolls by, as on the old page */}
+              <div className={`max-w-[30em] ${b.follow ? "md:sticky md:top-[calc(var(--header-h)+64px)]" : ""}`}>
                 <h4 data-rv className={`text-xl font-medium uppercase leading-[1.25] tracking-[-0.01em] ${FG}`}>
                   {it.title}
                 </h4>
@@ -454,7 +506,7 @@ function BlockView({ b }: { b: Block }) {
                     m={md}
                     sizes={`(min-width: 768px) ${Math.round(((it.dw / 15.12) * 100) / 100)}vw, ${Math.min(Math.round(88 / it.media.length), Math.round((it.dw / 15.12) * 2.6))}vw`}
                     className="case-rowmedia min-w-0"
-                    style={{ ["--r" as string]: (md.w / md.h).toFixed(4), ["--dw" as string]: `${(it.dw / 15.12).toFixed(2)}vw` }}
+                    style={{ ["--r" as string]: ((md.w / md.h) * (b.follow ? 10 : 1)).toFixed(4), ["--dw" as string]: `${(it.dw / 15.12).toFixed(2)}vw` }}
                   />
                 ))}
               </div>
@@ -564,7 +616,20 @@ function BlockView({ b }: { b: Block }) {
       return (
         <ul className="grid gap-4 md:grid-cols-6">
           {b.items.map((it, i) => {
-            const span = { 2: "md:col-span-2", 3: "md:col-span-3", 4: "md:col-span-4" }[it.span];
+            const span = { 2: "md:col-span-2", 3: "md:col-span-3", 4: "md:col-span-4", 6: "md:col-span-6" }[it.span];
+            if (it.side)
+              return (
+                <li key={i} data-rv className="grid items-center gap-[clamp(24px,3vw,56px)] overflow-hidden rounded-feature bg-[var(--c-deep)] p-[clamp(20px,2vw,36px)] text-white md:col-span-6 md:grid-cols-2">
+                  <div className={it.side === "right" ? "md:order-2" : ""}>
+                    <h4 className="text-xl font-medium uppercase leading-[1.25] tracking-[-0.01em]">{it.title}</h4>
+                    <p className="mt-3 max-w-[34em] text-base leading-[1.55] text-white/75">{it.body}</p>
+                    {it.more && <p className="mt-4 max-w-[34em] text-base leading-[1.55] text-white/75">{it.more}</p>}
+                  </div>
+                  {it.imgs.map((im) => (
+                    <Pic key={im.src} img={im} sizes="(min-width: 768px) 34vw, 88vw" className="h-auto w-full rounded-[10px]" />
+                  ))}
+                </li>
+              );
             return (
               <li key={i} data-rv className={`flex flex-col overflow-hidden rounded-feature bg-[var(--c-deep)] p-[clamp(20px,2vw,36px)] text-white ${span}`}>
                 {it.title && <h4 className="text-xl font-medium uppercase leading-[1.25] tracking-[-0.01em]">{it.title}</h4>}
@@ -708,11 +773,20 @@ function BlockView({ b }: { b: Block }) {
     case "banner":
       return (
         <div data-rv="media" className="relative isolate overflow-hidden rounded-feature bg-[var(--c-deep)]">
-          <Image src={b.bg.src} alt="" fill sizes="(min-width: 1024px) 72vw, 100vw" className="-z-10 object-cover" />
+          {b.bg && <Image src={b.bg.src} alt="" fill unoptimized={b.bg.raw} sizes="(min-width: 1024px) 72vw, 100vw" className="-z-10 object-cover" />}
+          {b.shade && <span aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-b from-black/45 via-black/50 to-black/75" />}
+          {b.art ? (
+            /* words left, the cut-out rising from the bottom-right corner */
+            <div className="grid md:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
+              <h3 className="px-[clamp(24px,4vw,80px)] pt-[clamp(40px,5vw,96px)] text-h3-md font-normal leading-[1.15] tracking-[-0.02em] text-white md:pb-[clamp(40px,5vw,96px)]">{b.text}</h3>
+              <Pic img={b.art} sizes="(min-width: 768px) 36vw, 70vw" className="ml-auto mt-auto h-auto w-[78%] md:w-full" />
+            </div>
+          ) : (
           <div className="flex flex-col items-center px-6 py-[clamp(56px,7vw,128px)] text-center">
             {b.fg && <Pic img={b.fg} sizes="240px" className="mb-[clamp(16px,2vw,32px)] h-auto w-[clamp(120px,12vw,220px)]" />}
             <h3 className="max-w-[18em] text-h3-md font-normal leading-[1.15] tracking-[-0.02em] text-white">{b.text}</h3>
           </div>
+          )}
         </div>
       );
 
