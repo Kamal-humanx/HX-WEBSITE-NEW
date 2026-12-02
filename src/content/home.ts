@@ -79,12 +79,13 @@ export const HOME = {
         label: "GovTech",
         title: "myAadhaar",
         description: "Simplifying government digital identity services through intuitive, trust-led design.",
-        /* 2026 thumbnail (Figma 5917:21123), composed for this card */
-        image: "/images/work/myaadhaar-thumb-2026.webp",
+        /* Dec 2026 thumbnail (Figma 6561:37008), cropped to this card as the one before it was */
+        image: "/images/work/myaadhaar-thumb-2026-v2.webp",
+        raw: true,
         href: "/work/myaadhaar",
-        alt: "myAadhaar on a laptop and phone: the Address Update page and its upload-document step",
-        w: 1006,
-        h: 610,
+        alt: "myAadhaar on a laptop and phone: the home page in Hindi and the upload-document step",
+        w: 1824,
+        h: 1104,
       },
       {
         label: "Health-tech",

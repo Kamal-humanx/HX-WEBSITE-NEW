@@ -12,7 +12,7 @@ export const dynamic = "force-static";
 /** /llms.txt — plain-language summary for LLM crawlers, assembled only from on-site copy. */
 export function GET() {
   const u = (p: string) => `${SITE_URL}${p}`;
-  const unique = Array.from(new Set(WORKS.projects.map((p) => `${p.name} (${p.meta.replace(/\s+/g, " ")})`)));
+  const unique = Array.from(new Set(WORKS.projects.map((p) => `${p.name} (${(p.meta || p.cats.join(" · ")).replace(/\s+/g, " ")})`)));
   const body = `# HumanX
 
 > ${FOOTER_COPY.manifesto}

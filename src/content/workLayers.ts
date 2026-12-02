@@ -1,6 +1,7 @@
 /* Generated from Figma 5740:93418 by scratchpad/build-layers.js — each project thumbnail as its own
    layers (x/y/w/h in % of the card, d = depth: 0 background, higher = nearer, floats more). */
-export type WorkLayer = { src: string; x: number; y: number; w: number; h: number; d: number };
+/* raw: serve the file as it is, not through the image optimizer (whose allowance ran out on the live site) */
+export type WorkLayer = { src: string; x: number; y: number; w: number; h: number; d: number; raw?: boolean };
 export type WorkCardLayers = { bg: string | null; overlay: string | null; layers: WorkLayer[] };
 export const WORK_LAYERS: Record<string, WorkCardLayers> = {
   /* BIAL has no grid thumbnail in Figma (only the featured card 5740:95311, 1848 × 780). Its grid card
@@ -19,18 +20,8 @@ export const WORK_LAYERS: Record<string, WorkCardLayers> = {
   "aadhaar": {
     "bg": null,
     "overlay": null,
-    /* 2026 thumbnail (Figma 5917:21123): its artwork frame 5917:21126 (914 × 638) as one image,
-       filling the card (thumbnails no longer move their layers separately) */
-    "layers": [
-      {
-        "src": "/images/work/layers/aadhaar/21126.webp",
-        "x": 0,
-        "y": 0,
-        "w": 100.219,
-        "h": 100,
-        "d": 0
-      }
-    ]
+    /* Dec 2026 thumbnail (Figma 6561:37008, 912 × 640) as one image filling the card */
+    "layers": [{ "src": "/images/work/w-aadhaar-2026-v2.webp", "x": 0, "y": 0, "w": 100, "h": 100, "d": 0, "raw": true }]
   },
   "momverse": {
     "bg": null,
@@ -432,5 +423,46 @@ export const WORK_LAYERS: Record<string, WorkCardLayers> = {
     "bg": null,
     "overlay": null,
     "layers": [{ "src": "/images/work/w-seclore-2026.webp", "x": 0, "y": 0, "w": 100, "h": 100, "d": 0 }]
+  },
+  /* Coming Soon thumbnails (Dec 2026; Figma section 6561:37166, 912 × 640), each one image filling the card */
+  "oml": {
+    "bg": null,
+    "overlay": null,
+    "layers": [{ "src": "/images/work/w-oml-2026.webp", "x": 0, "y": 0, "w": 100, "h": 100, "d": 0, "raw": true }]
+  },
+  "drivex": {
+    "bg": null,
+    "overlay": null,
+    "layers": [{ "src": "/images/work/w-drivex-2026.webp", "x": 0, "y": 0, "w": 100, "h": 100, "d": 0, "raw": true }]
+  },
+  "ed-a-mamma": {
+    "bg": null,
+    "overlay": null,
+    "layers": [{ "src": "/images/work/w-ed-a-mamma-2026.webp", "x": 0, "y": 0, "w": 100, "h": 100, "d": 0, "raw": true }]
+  },
+  "sbi-mutual-funds": {
+    "bg": null,
+    "overlay": null,
+    "layers": [{ "src": "/images/work/w-sbi-mutual-funds-2026.webp", "x": 0, "y": 0, "w": 100, "h": 100, "d": 0, "raw": true }]
+  },
+  "npci": {
+    "bg": null,
+    "overlay": null,
+    "layers": [{ "src": "/images/work/w-npci-2026.webp", "x": 0, "y": 0, "w": 100, "h": 100, "d": 0, "raw": true }]
+  },
+  "aditya-birla-capital": {
+    "bg": null,
+    "overlay": null,
+    "layers": [{ "src": "/images/work/w-aditya-birla-capital-2026.webp", "x": 0, "y": 0, "w": 100, "h": 100, "d": 0, "raw": true }]
+  },
+  "uno-bank": {
+    "bg": null,
+    "overlay": null,
+    "layers": [{ "src": "/images/work/w-uno-bank-2026.webp", "x": 0, "y": 0, "w": 100, "h": 100, "d": 0, "raw": true }]
+  },
+  "csbc": {
+    "bg": null,
+    "overlay": null,
+    "layers": [{ "src": "/images/work/w-csbc-2026.webp", "x": 0, "y": 0, "w": 100, "h": 100, "d": 0, "raw": true }]
   }
 };

@@ -34,7 +34,7 @@ export const WORKS = {
   projects: [
     /* BIAL's grid card: only under its categories — under All it's the featured card on top */
     { name: "Bengaluru International Airport", meta: "Mobile · Travel  ·  2024", cats: ["Impact"], soon: false, allHidden: true, key: "bial", href: "/work/bengaluru-international-airport", image: "/images/work/bial-phone.webp", alt: "Bengaluru International Airport’s Pulse app: the “Welcome to Bengaluru” home screen with the EZPass security-slot and Care by BLR cards" },
-    { name: "MyAadhaar", meta: "Mobile · Security  ·  2024", cats: ["Impact"], soon: false, key: "aadhaar", href: "/work/myaadhaar", image: "/images/work/w-aadhaar-2026.webp", alt: "myAadhaar on a laptop and phone: the Address Update page and its upload-document step",
+    { name: "MyAadhaar", meta: "Mobile · Security  ·  2024", cats: ["Impact"], soon: false, key: "aadhaar", href: "/work/myaadhaar", image: "/images/work/w-aadhaar-2026-v2.webp", alt: "myAadhaar on a laptop and phone: the home page in Hindi and the upload-document step",
       description: "Simplifying government digital identity through intuitive, trust-led design." },
     { name: "Apollo Momverse", meta: "AI · Enterprise  ·  2025", cats: ["Health"], soon: false, key: "momverse", href: "/work/apollo-momverse", image: "/images/work/w-momverse.webp", alt: "Apollo Momverse brand and app: a pregnant woman on her phone beside the community post screen",
       description: "A personalised parenting companion with trusted advice for every stage." },
@@ -64,6 +64,16 @@ export const WORKS = {
     { name: "Amazon Fresh", meta: "Consumer · Mobile  ·  2025", cats: ["Consumer", "Impact"], key: "amazon-fresh", image: "/images/work/w-amazon-fresh-2026.webp", alt: "Amazon Fresh grocery order screen on a phone, in a green crate among fruit and vegetables" },
     { name: "Hamleys", meta: "Consumer · Brand  ·  2025", cats: ["Consumer"], key: "hamleys", image: "/images/work/w-hamleys-2026.webp", alt: "Hamleys logo on red beside a smiling child against a blue sky" },
     { name: "Seclore", meta: "Enterprise · AI  ·  2025", cats: ["B2B", "AI"], key: "seclore", image: "/images/work/w-seclore-2026.webp", alt: "Seclore data catalog dashboard with file-scanning statistics, on a purple ground" },
+    /* Coming Soon projects added Dec 2026 (thumbnails: Figma section 6561:37166, in its order). `cats`: the
+       client's list, Dec 2026. The design gives no tags or year for them, so `meta` is empty. */
+    { name: "OML", meta: "", cats: ["AI", "B2B"], key: "oml", image: "/images/work/w-oml-2026.webp", alt: "OML’s campaign dashboard: a creator card and a video post’s views, likes, reach and engagement, on a dark maroon ground" },
+    { name: "DriveX", meta: "", cats: ["Consumer"], key: "drivex", image: "/images/work/w-drivex-2026.webp", alt: "DriveX app held in hand: “Buy, Sell, Exchange” two-wheelers, with an Assured tag, a bike inspection card and a bike finder" },
+    { name: "Ed-a-Mamma", meta: "", cats: ["Consumer"], key: "ed-a-mamma", image: "/images/work/w-ed-a-mamma-2026.webp", alt: "Ed-a-Mamma website: “Children of mother earth”, under baby clothes hanging on a line and among drawn flowers" },
+    { name: "SBI Mutual Funds", meta: "", cats: ["Consumer", "Finance", "Impact"], key: "sbi-mutual-funds", image: "/images/work/w-sbi-mutual-funds-2026.webp", alt: "SBI Mutual Fund: an index fund’s returns on a phone beside the investor dashboard on a tablet and two gift cards" },
+    { name: "NPCI", meta: "", cats: ["Finance"], key: "npci", image: "/images/work/w-npci-2026.webp", alt: "NPCI’s BHIM app held in hand, with reward offers and a savings goal card" },
+    { name: "Aditya Birla Capital", meta: "", cats: ["Finance", "Consumer"], key: "aditya-birla-capital", image: "/images/work/w-aditya-birla-capital-2026.webp", alt: "Aditya Birla Capital Health Insurance dashboard: wellbeing score, health returns and an Activ Health goal message" },
+    { name: "Uno Bank", meta: "", cats: ["Finance"], key: "uno-bank", image: "/images/work/w-uno-bank-2026.webp", alt: "Uno Bank website: “Finally, a bank that’s designed around us”, beside a smiling couple on the grass" },
+    { name: "CSBC", meta: "", cats: ["Impact"], key: "csbc", image: "/images/work/w-csbc-2026.webp", alt: "Centre for Social and Behaviour Change: waste bins and recycling posters, “Empty milk box” and “Trash to Treasure”, on grass" },
   ] as { name: string; meta: string; cats: string[]; key: string; image: string; alt: string; soon?: boolean; href?: string; description?: string; allHidden?: boolean }[],
 };
 

@@ -16,7 +16,7 @@ const path = "/work/myaadhaar";
 const title = "myAadhaar - Reimagining digital identity for a billion Indians | HumanX";
 const description =
   "How HumanX reimagined the myAadhaar portal for UIDAI: research with citizens, a new information architecture and a trusted, inclusive interface for web, desktop and mobile.";
-const image = "/images/work/w-aadhaar-2026.webp";
+const image = "/images/work/w-aadhaar-2026-v2.webp";
 
 export const metadata: Metadata = {
   title: { absolute: title },

@@ -32,6 +32,8 @@ const GLOW: Record<string, string> = {
   quickplay: "255, 140, 80", "sbi-life": "196, 166, 255", aokah: "120, 196, 255", hurun: "226, 178, 98",
   ask: "222, 176, 90", minitv: "255, 96, 186", setu: "250, 182, 150", godrej: "245, 170, 80",
   fabelle: "214, 170, 110", "sho-up": "236, 190, 120", "amazon-fresh": "140, 220, 90", hamleys: "255, 110, 120", seclore: "190, 140, 255",
+  oml: "214, 96, 130", drivex: "255, 120, 60", "ed-a-mamma": "255, 180, 205", "sbi-mutual-funds": "120, 195, 255", npci: "130, 170, 225",
+  "aditya-birla-capital": "240, 110, 110", "uno-bank": "170, 120, 215", csbc: "150, 215, 100",
 };
 
 /* a thumbnail's layers, placed in % of its 912×640 box; `sizes` scales with the box's share of the screen */
@@ -50,6 +52,7 @@ function Layers({ layers, scale = 1, still = false }: { layers: WorkCardLayers; 
           src={l.src}
           alt=""
           fill
+          unoptimized={l.raw}
           sizes={`(min-width: 1920px) ${Math.round(9.12 * l.w * scale)}px, (min-width: 768px) ${(0.48 * l.w * scale).toFixed(1)}vw, ${(0.92 * l.w * scale).toFixed(1)}vw`}
           className="object-fill"
         />
@@ -267,7 +270,7 @@ export default function WorksPage() {
         image: absoluteUrl(p.image),
         creator: { "@id": ORG_ID },
         ...("description" in p && p.description ? { description: p.description } : {}),
-        ...("tags" in p ? { keywords: (p.tags as string[]).join(", "), dateCreated: p.year } : {}),
+        ...("tags" in p ? { keywords: (p.tags.length ? (p.tags as string[]) : p.cats).join(", "), ...(p.year ? { dateCreated: p.year } : {}) } : {}),
       },
     })),
   };
