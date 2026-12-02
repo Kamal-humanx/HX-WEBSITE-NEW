@@ -1,0 +1,100 @@
+"use client";
+
+import Image from "next/image";
+import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
+
+/**
+ * The solution on phones: the desktop sets each point beside the part of the new home it describes; here
+ * one screen stays put and the points are cards swiped beneath it. Each swipe pans the screen to its
+ * part and lights that part, dimming the rest. Regions are in the long screen's own px (423 × 4004).
+ */
+export type WalkPoint = { t: string; b: string; x: number; y: number; w: number; h: number };
+
+const SCREEN_W = 423;
+const SCREEN_H = 4004;
+const VIEW_H = 420; /* how much of the screen the window shows */
+
+export function AadhaarWalk({ points, src, alt }: { points: readonly WalkPoint[]; src: string; alt: string }) {
+  const row = useRef<HTMLOListElement>(null);
+  const [i, setI] = useState(0);
+
+  const go = useCallback((n: number) => {
+    const card = row.current?.children[n] as HTMLElement | undefined;
+    if (!row.current || !card) return;
+    const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    row.current.scrollTo({ left: card.offsetLeft - row.current.offsetLeft, behavior: still ? "auto" : "smooth" });
+  }, []);
+
+  useEffect(() => {
+    const el = row.current;
+    if (!el) return;
+    let raf = 0;
+    const read = () => {
+      raf = 0;
+      const first = el.children[0] as HTMLElement;
+      const second = el.children[1] as HTMLElement;
+      const step = second.offsetLeft - first.offsetLeft;
+      /* the last card can't reach the left edge, so the row's end counts as it */
+      const end = el.scrollLeft >= el.scrollWidth - el.clientWidth - 2;
+      setI(end ? points.length - 1 : Math.min(points.length - 1, Math.round(el.scrollLeft / step)));
+    };
+    const on = () => {
+      if (!raf) raf = requestAnimationFrame(read);
+    };
+    el.addEventListener("scroll", on, { passive: true });
+    return () => {
+      el.removeEventListener("scroll", on);
+      cancelAnimationFrame(raf);
+    };
+  }, [points.length]);
+
+  const p = points[i];
+  /* the lit part sits in the middle of the window, short of running past either end of the screen */
+  const top = Math.max(0, Math.min(SCREEN_H - VIEW_H, p.y + p.h / 2 - VIEW_H / 2));
+
+  return (
+    <div className="aa-walk lg:hidden">
+      <div className="aa-walk-device">
+        <div className="aa-walk-window" style={{ aspectRatio: `${SCREEN_W} / ${VIEW_H}` }}>
+          <div className="aa-walk-screen" style={{ aspectRatio: `${SCREEN_W} / ${SCREEN_H}`, transform: `translateY(${(-top / SCREEN_H) * 100}%)` }}>
+            <Image src={src} alt={alt} width={846} height={8008} sizes="92vw" className="h-full w-full" />
+            <span
+              aria-hidden="true"
+              className="aa-walk-spot"
+              style={
+                {
+                  left: `${(p.x / SCREEN_W) * 100}%`,
+                  top: `${(p.y / SCREEN_H) * 100}%`,
+                  width: `${(p.w / SCREEN_W) * 100}%`,
+                  height: `${(p.h / SCREEN_H) * 100}%`,
+                } as CSSProperties
+              }
+            />
+          </div>
+        </div>
+      </div>
+      <ol ref={row} className="aa-walk-row" tabIndex={0} aria-label="What changed, point by point">
+        {points.map((pt, n) => (
+          <li key={pt.t} className="aa-walk-card" data-on={n === i ? "" : undefined}>
+            <h3 className="text-[22px] font-medium leading-[1.2] tracking-[-0.01em] text-white">{pt.t}</h3>
+            <p className="mt-2 text-[16px] leading-[1.5] text-white/75">{pt.b}</p>
+          </li>
+        ))}
+      </ol>
+      <div className="mt-4 flex items-center justify-between">
+        <span className="font-mono text-[14px] text-white/60" aria-live="polite">
+          <span className="text-[#f36609]">{i + 1}</span> / {points.length}
+        </span>
+        <span className="flex gap-2">
+          {([[-1, "Previous point", "M12.5 5 7.5 10l5 5"], [1, "Next point", "M7.5 5l5 5-5 5"]] as const).map(([d, label, path]) => (
+            <button key={d} type="button" aria-label={label} disabled={i + d < 0 || i + d >= points.length} onClick={() => go(i + d)} className="flex size-12 items-center justify-center rounded-full border border-white/25 text-white transition-opacity active:bg-white/10 disabled:opacity-30">
+              <svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d={path} />
+              </svg>
+            </button>
+          ))}
+        </span>
+      </div>
+    </div>
+  );
+}

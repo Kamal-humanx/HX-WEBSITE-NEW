@@ -24,6 +24,7 @@ export const chivoMono = localFont({
     { path: "../fonts/chivo-mono-latin-300-normal.woff2", weight: "300", style: "normal" },
     { path: "../fonts/chivo-mono-latin-400-normal.woff2", weight: "400", style: "normal" },
     { path: "../fonts/chivo-mono-latin-500-normal.woff2", weight: "500", style: "normal" },
+    { path: "../fonts/chivo-mono-latin-600-normal.woff2", weight: "600", style: "normal" },
     { path: "../fonts/chivo-mono-latin-700-normal.woff2", weight: "700", style: "normal" },
   ],
   variable: "--font-chivo-mono",
@@ -36,7 +37,7 @@ export const chivoMono = localFont({
 /** Inter Medium — used by the About studio carousel quotes in Figma. */
 export const inter = Inter({
   subsets: ["latin"],
-  weight: ["500"],
+  weight: ["400", "500"],
   variable: "--font-inter-face",
   display: "swap",
   preload: false,

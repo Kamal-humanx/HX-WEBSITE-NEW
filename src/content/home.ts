@@ -81,7 +81,7 @@ export const HOME = {
         description: "Simplifying government digital identity services through intuitive, trust-led design.",
         /* 2026 thumbnail (Figma 5917:21123), composed for this card */
         image: "/images/work/myaadhaar-thumb-2026.webp",
-        soon: true,
+        href: "/work/myaadhaar",
         alt: "myAadhaar on a laptop and phone: the Address Update page and its upload-document step",
         w: 1006,
         h: 610,

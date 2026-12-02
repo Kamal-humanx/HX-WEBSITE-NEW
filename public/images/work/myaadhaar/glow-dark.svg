@@ -1,0 +1,22 @@
+<svg width="1920" height="996" viewBox="0 0 1920 996" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="1">
+<g id="Ellipse 7649" filter="url(#filter0_f_3394_9461)">
+<path d="M1889.68 835.2C1889.68 701.686 2016.86 334.642 1750.29 222.611C1496.68 116.02 1551.65 172.702 761.339 198.517C462.085 198.517 175.087 384.822 -36.5171 479.231C-248.122 573.639 -367 701.686 -367 835.2L761.339 835.2H1889.68Z" fill="url(#paint0_linear_3394_9461)"/>
+</g>
+</g>
+<defs>
+<filter id="filter0_f_3394_9461" x="-527.2" y="-4.57764e-05" width="2607.4" height="995.4" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="80.1" result="effect1_foregroundBlur_3394_9461"/>
+</filter>
+<linearGradient id="paint0_linear_3394_9461" x1="1112.46" y1="-46.6328" x2="1112.65" y2="802.675" gradientUnits="userSpaceOnUse">
+<stop stop-color="#0E0E0E" stop-opacity="0"/>
+<stop offset="0.295814" stop-color="#0E0E0E"/>
+<stop offset="0.842045" stop-color="#0E0E0E"/>
+</linearGradient>
+<clipPath id="clip0_3394_9461">
+<rect width="1920" height="16525" fill="white" transform="translate(0 -1609.8)"/>
+</clipPath>
+</defs>
+</svg>

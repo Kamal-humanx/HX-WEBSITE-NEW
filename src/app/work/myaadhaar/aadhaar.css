@@ -1,0 +1,1246 @@
+/* myAadhaar (AadhaarCase.tsx): Figma 6161:14798 on one 1920 grid.
+   --u is one Figma pixel: 1px at 1920 wide, less on smaller screens. Every position, size and type
+   size below is the frame's own number times --u. Phones stack the pieces instead; composed pictures
+   (.aa-g) keep their layout and scale to the column. */
+
+.aa {
+  --u: min(calc(100vw / 1920), 1px);
+  --mw: calc(100vw - 40px);
+}
+.aa-fs {
+  font-size: var(--fm, calc(var(--fs) * 1px));
+}
+.aa-inter {
+  font-family: var(--font-inter);
+}
+
+/* composed pictures: absolute inside at every width */
+.aa-g {
+  position: relative;
+  width: calc(var(--gw) * var(--u));
+  height: calc(var(--gh) * var(--u));
+}
+.aa-g .aa-at {
+  position: absolute;
+  left: calc(var(--x) * var(--u));
+  top: calc(var(--y) * var(--u));
+}
+.aa-g .aa-w {
+  width: calc(var(--w) * var(--u));
+}
+.aa-g .aa-h {
+  height: calc(var(--h) * var(--u));
+}
+.aa-g .aa-fs {
+  font-size: calc(var(--fs) * var(--u));
+}
+/* Figma's fixed text boxes, with 2 design px of slack so a line Figma just fits doesn't wrap early */
+.aa-g .aa-fs.aa-w {
+  width: calc((var(--w) + 2) * var(--u));
+}
+.aa-g .aa-min {
+  font-size: max(9px, calc(var(--fs) * var(--u)));
+}
+
+@media (max-width: 1023.98px) {
+  .aa-g {
+    --u: var(--mu, calc(var(--mw) / var(--gw)));
+  }
+  .aa-sec {
+    position: relative;
+  }
+}
+
+/* phones: the hero scene in two columns, the phone left and the two panels stacked right (726 × 757) */
+@media (max-width: 1023.98px) {
+  .aa-hero-g {
+    width: calc(726 * var(--u));
+  }
+  .aa-hero-g > .aa-at {
+    left: calc(var(--mx) * var(--u));
+    top: calc(var(--my) * var(--u));
+    width: calc(var(--pw, var(--w)) * var(--u));
+    height: calc(var(--ph, var(--h)) * var(--u));
+  }
+}
+
+@media (min-width: 1024px) {
+  .aa-stage {
+    position: relative;
+    max-width: 1920px;
+    margin-inline: auto;
+    height: calc(15760 * var(--u)); /* 15758 − 127, less the removed research band (860), plus the laptop (1061), less the shorter quote block (192) */
+  }
+  .aa-sec {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: calc(var(--st) * var(--u));
+    height: calc(var(--sh) * var(--u));
+  }
+  .aa-at {
+    position: absolute;
+    left: calc(var(--x) * var(--u));
+    top: calc(var(--y) * var(--u));
+  }
+  .aa-w {
+    width: calc(var(--w) * var(--u));
+  }
+  .aa-h {
+    height: calc(var(--h) * var(--u));
+  }
+  .aa-fs {
+    font-size: calc(var(--fs) * var(--u));
+  }
+  .aa-fs.aa-w {
+    width: calc((var(--w) + 2) * var(--u));
+  }
+  /* the chapter list: Figma 6161:18014, Chivo Mono 16/19.5, 18 apart */
+  .aa-rail {
+    position: absolute;
+    z-index: 2;
+    left: calc(32 * var(--u));
+    top: calc(var(--y) * var(--u));
+    /* the list travels only as far as the foot of the quote card (266 above the stage's end), so it
+       leaves with the content instead of riding into the footer */
+    bottom: calc(266 * var(--u));
+    width: calc(114 * var(--u));
+  }
+  .aa-rail ol {
+    gap: calc(18 * var(--u));
+    font-size: calc(16 * var(--u));
+    line-height: calc(19.5 * var(--u));
+  }
+}
+.aa-sec {
+  scroll-margin-top: var(--header-h);
+}
+
+/* ---------- pieces ---------- */
+.aa-glow {
+  z-index: 0;
+}
+.aa-mark {
+  mix-blend-mode: lighten;
+}
+/* phones: no dark ellipse over it, so the mark fades its own lower arms and stays inside the screen */
+@media (max-width: 1023.98px) {
+  .aa-mark {
+    -webkit-mask-image: radial-gradient(ellipse 52% 48% at 50% 36%, #000 50%, transparent 100%);
+    mask-image: radial-gradient(ellipse 52% 48% at 50% 36%, #000 50%, transparent 100%);
+  }
+}
+.aa-link {
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+  transition: background-size 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.aa-link:hover {
+  background-size: 100% 1px;
+}
+.aa-fact-v {
+  margin-top: calc(5.36 * var(--u));
+}
+@media (max-width: 1023.98px) {
+  .aa-fact-v {
+    margin-top: 0;
+  }
+  .aa-stat {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 18px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.44);
+  }
+}
+
+/* the problem cards (Figma 6161:17890 / 17902 / 17913): #ffb67c at 6% under glass, a lit edge */
+.aa-card {
+  overflow: hidden;
+  border-radius: calc(22.6 * var(--u));
+  background: rgba(255, 182, 124, 0.06);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.07);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+.aa-card-phone {
+  transition: translate 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.aa-pill {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  border: 1px dashed rgba(255, 255, 255, 0.3);
+  border-radius: 100px;
+  color: #bfbfbf;
+  transition:
+    border-color 0.35s ease,
+    color 0.35s ease,
+    background-color 0.35s ease;
+}
+
+/* the swipe row still scrolls, without showing a scroll bar */
+.aa-strip-wrap {
+  scrollbar-width: none;
+}
+.aa-strip-wrap::-webkit-scrollbar {
+  display: none;
+}
+/* phones: the old screens as a tight swipe row, 14px apart (desktop keeps Figma's 75) */
+@media (max-width: 1023.98px) {
+  .aa-strip.aa-g {
+    display: flex;
+    gap: 14px;
+    width: max-content;
+    height: auto;
+  }
+  .aa-strip.aa-g .aa-at {
+    position: static;
+    flex: none;
+  }
+}
+
+/* the old portal screens */
+.aa-screen {
+  overflow: hidden;
+  border-radius: calc(var(--r) * var(--u));
+  transition:
+    translate 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.5s ease;
+}
+
+/* how might we: Figma's gradient (#ff91d7 at 32% to #f07412, its transform mapped to 99.5deg) */
+.aa-grad {
+  background: linear-gradient(99.5deg, #ff91d7 25.6%, #f07412 103.4%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* principles table rows */
+.aa-prow-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -0.5px;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.14);
+  transform-origin: left;
+}
+
+@media (max-width: 1023.98px) {
+  .aa-prow {
+    position: relative;
+    display: block;
+    padding: 22px 0;
+  }
+  .aa-prow-t {
+    margin-top: 4px;
+  }
+  .aa-prow p {
+    margin-top: 8px;
+  }
+}
+
+/* the pyramid */
+.aa-axis {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.06) 0%, rgba(85, 57, 126, 0.35) 55%, #55397e 100%);
+  transform-origin: top;
+}
+.aa-leader {
+  height: 1px;
+  background: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.18) 0 calc(2 * var(--u)), transparent calc(2 * var(--u)) calc(6 * var(--u)));
+  transform-origin: left;
+}
+.aa-dot {
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.5);
+}
+
+/* everything else: bullets */
+@media (max-width: 1023.98px) {
+  .aa-bul {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .aa-bul-dot {
+    flex: none;
+    width: 10px;
+    height: 10px;
+  }
+}
+
+/* the play button of the video card (centre 42.5, 147.5 in the 371 × 201 card) */
+.aa-play {
+  position: absolute;
+  left: calc(26.5 * var(--u));
+  top: calc(131.5 * var(--u));
+  width: calc(32 * var(--u));
+  height: calc(32 * var(--u));
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+/* key shifts */
+.aa-shift::before,
+.aa-shift-last::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.14);
+  transform-origin: left;
+}
+.aa-shift::before {
+  top: -0.5px;
+}
+.aa-shift-last::after {
+  bottom: -0.5px;
+}
+.aa-shift-to {
+  transition: text-shadow 0.45s ease, translate 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (max-width: 1023.98px) {
+  .aa-shift {
+    position: relative;
+    display: block;
+    padding: 26px 0;
+  }
+  .aa-shift p + p {
+    margin-top: 8px;
+  }
+}
+
+/* before / after laptop */
+@property --aa-p {
+  syntax: "<percentage>";
+  inherits: true;
+  initial-value: 50%;
+}
+.aa-laptop {
+  --aa-p: 50%;
+  margin-inline: auto;
+}
+.aa-lid {
+  border-radius: calc(20 * var(--u)) calc(20 * var(--u)) calc(4 * var(--u)) calc(4 * var(--u));
+  background: #0b0b0c;
+  box-shadow:
+    inset 0 0 0 calc(1.5 * var(--u)) rgba(255, 255, 255, 0.16),
+    inset 0 0 0 calc(3 * var(--u)) #2c2c30,
+    0 calc(40 * var(--u)) calc(120 * var(--u)) calc(-30 * var(--u)) rgba(240, 116, 18, 0.18);
+}
+.aa-cam {
+  position: absolute;
+  left: 50%;
+  top: calc(6 * var(--u));
+  width: calc(5 * var(--u));
+  height: calc(5 * var(--u));
+  translate: -50% 0;
+  border-radius: 50%;
+  background: #2a2a30;
+  box-shadow: inset 0 0 0 calc(1 * var(--u)) #3d3d46;
+}
+/* the display: 1068 × 693 inside 16 / 16 / 22 bezels */
+.aa-screen-area {
+  position: absolute;
+  inset: calc(16 * var(--u)) calc(16 * var(--u)) calc(22 * var(--u));
+  overflow: hidden;
+  border-radius: calc(8 * var(--u)) calc(8 * var(--u)) 0 0;
+  background: #fff;
+}
+/* the screenshots (taken on a Mac, 1.81 : 1 without the browser bar) cover the 1.54 : 1 display
+   from the top; only a sliver of empty margin goes at each side */
+.aa-shot {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 0;
+}
+.aa-after {
+  position: absolute;
+  inset: 0;
+  background: #fff;
+  clip-path: inset(0 calc(100% - var(--aa-p)) 0 0);
+}
+/* a warm light on the left of the line, over the new portal's leading edge as it wipes across */
+.aa-edge {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: calc(100% - var(--aa-p));
+  width: 13%;
+  background: linear-gradient(270deg, rgba(255, 160, 95, 0.32) 0%, rgba(255, 160, 95, 0.15) 25%, rgba(255, 160, 95, 0.05) 58%, rgba(255, 150, 80, 0) 100%);
+  opacity: 0;
+}
+.aa-track {
+  pointer-events: none;
+}
+.aa-divider {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--aa-p);
+  width: max(3px, calc(4 * var(--u)));
+  translate: -50% 0;
+  background-image: radial-gradient(circle, rgba(255, 255, 255, 0.55) 0 max(0.9px, calc(1.2 * var(--u))), transparent calc(max(0.9px, calc(1.2 * var(--u))) + 0.5px));
+  background-size: 100% max(7px, calc(10 * var(--u)));
+  background-repeat: repeat-y;
+  filter: drop-shadow(0 0 calc(4 * var(--u)) rgba(0, 0, 0, 0.45));
+}
+.aa-base {
+  border-radius: calc(2 * var(--u)) calc(2 * var(--u)) calc(22 * var(--u)) calc(22 * var(--u)) / calc(2 * var(--u)) calc(2 * var(--u)) calc(14 * var(--u)) calc(14 * var(--u));
+  background: linear-gradient(180deg, #55555b 0%, #2e2e33 30%, #1a1a1d 70%, #0e0e10 100%);
+  box-shadow: inset 0 calc(1 * var(--u)) 0 rgba(255, 255, 255, 0.22);
+}
+.aa-notch {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: calc(150 * var(--u));
+  height: calc(8 * var(--u));
+  translate: -50% 0;
+  border-radius: 0 0 calc(8 * var(--u)) calc(8 * var(--u));
+  background: linear-gradient(180deg, #121214, #26262a);
+}
+
+/* the closing quote: the speaker's column, a hairline, the quote */
+.aa-close-rule {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.18);
+  transform-origin: left;
+}
+.aa-who {
+  position: absolute;
+  left: 0;
+  top: calc(72 * var(--u));
+  width: calc(420 * var(--u));
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: calc(24 * var(--u));
+  align-items: start;
+}
+.aa-who-disc {
+  grid-row: 1 / span 3;
+  display: grid;
+  place-items: center;
+  width: calc(88 * var(--u));
+  height: calc(88 * var(--u));
+  border-radius: 50%;
+  border: max(1px, calc(1.5 * var(--u))) solid #f36609;
+  background: radial-gradient(circle at 30% 25%, rgba(243, 102, 9, 0.22), rgba(243, 102, 9, 0.04) 70%);
+  box-shadow: 0 0 calc(40 * var(--u)) rgba(243, 102, 9, 0.18);
+  color: #f36609;
+  font-size: calc(24 * var(--u));
+  font-weight: 500;
+  letter-spacing: 0.04em;
+}
+.aa-who-role {
+  margin-top: calc(18 * var(--u));
+}
+.aa-who-org {
+  margin-top: calc(4 * var(--u));
+}
+.aa-close-split {
+  position: absolute;
+  left: calc(470 * var(--u));
+  top: calc(72 * var(--u));
+  bottom: calc(40 * var(--u));
+  width: 1px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0));
+}
+.aa-close-text {
+  position: absolute;
+  left: calc(520 * var(--u));
+  right: 0;
+  top: calc(64 * var(--u));
+  color: rgba(255, 255, 255, 0.5);
+}
+.aa-hot {
+  color: #fff;
+  font-weight: 600;
+}
+@media (max-width: 1023.98px) {
+  /* phones: the quote first, then a compact speaker line under a short orange rule */
+  .aa-close {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding-top: 32px;
+  }
+  .aa-close-text {
+    order: 1;
+    position: relative;
+    left: auto;
+    top: auto;
+    font-size: 24px;
+    line-height: 1.3;
+  }
+  .aa-who {
+    order: 2;
+    position: relative;
+    left: auto;
+    top: auto;
+    width: auto;
+    margin-top: 28px;
+    padding-top: 22px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    grid-template-columns: 44px minmax(0, 1fr);
+    column-gap: 14px;
+    align-items: center;
+  }
+  .aa-who-disc {
+    width: 44px;
+    height: 44px;
+    font-size: 13px;
+    border-width: 1px;
+    box-shadow: none;
+  }
+  .aa-who .aa-who-name {
+    font-size: 17px;
+    line-height: 1.25;
+    letter-spacing: 0;
+  }
+  .aa-who-role {
+    margin-top: 6px;
+  }
+  .aa-who .aa-who-role,
+  .aa-who .aa-who-org {
+    font-size: 11px;
+    line-height: 1.5;
+  }
+  .aa-who-org {
+    margin-top: 0;
+  }
+  .aa-close-split {
+    display: none;
+  }
+}
+
+/* the solution walkthrough (phones): a handset running off the bottom of its frame, the cards under it */
+.aa-walk {
+  max-width: 480px;
+  margin: 32px auto 0;
+}
+.aa-walk-device {
+  position: relative;
+  padding: 9px 9px 0;
+  border-radius: 34px 34px 0 0;
+  background: #060606;
+  box-shadow:
+    inset 0 0 0 1.5px rgba(255, 255, 255, 0.2),
+    0 -30px 90px -40px rgba(224, 112, 62, 0.55);
+}
+.aa-walk-window {
+  position: relative;
+  overflow: hidden;
+  border-radius: 26px 26px 0 0;
+  background: #fff;
+}
+.aa-walk-screen {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+}
+.aa-walk-spot {
+  position: absolute;
+  border-radius: 14px;
+  box-shadow:
+    0 0 0 1px #f36609,
+    0 0 0 2000px rgba(16, 12, 10, 0.6);
+}
+.aa-walk-row {
+  /* the container stays put under the phone; only the words inside it slide */
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+  border-radius: 0 0 22px 22px;
+  background: #1e1a17;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+.aa-walk-row::-webkit-scrollbar {
+  display: none;
+}
+.aa-walk-card {
+  flex: 0 0 100%;
+  min-height: 128px;
+  padding: 22px 20px 20px;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  opacity: 0;
+}
+.aa-walk-card[data-on] {
+  opacity: 1;
+}
+/* phones: headings get air */
+@media (max-width: 1023.98px) {
+  .aa h2.aa-fs {
+    line-height: 1.12 !important;
+  }
+  .aa .aa-state {
+    font-size: min(8.9vw, 46px);
+    line-height: 1.06 !important;
+    letter-spacing: -0.02em !important;
+  }
+  /* the frame's orange glow, behind the hero scene */
+  .aa-hero-g {
+    isolation: isolate;
+  }
+  .aa-hero-g::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 4% -24% -12% 22%;
+    background: radial-gradient(closest-side, rgba(224, 112, 62, 0.62), rgba(224, 112, 62, 0));
+    filter: blur(18px);
+  }
+}
+@media (max-width: 379.98px) {
+  .aa h2.aa-fs {
+    font-size: 32px;
+  }
+}
+/* the chat's own ground (phones), edge to edge, so the bubbles sit on something */
+@media (max-width: 1023.98px) {
+  .aa-chat {
+    /* it warms up from the page's black and cools back to it, with no edge */
+    background: linear-gradient(
+      180deg,
+      rgba(34, 27, 21, 0) 0,
+      rgba(34, 27, 21, 0.3) 70px,
+      rgba(34, 27, 21, 0.78) 170px,
+      rgb(34, 27, 21) 260px,
+      rgb(34, 27, 21) calc(100% - 240px),
+      rgba(34, 27, 21, 0.78) calc(100% - 150px),
+      rgba(34, 27, 21, 0.3) calc(100% - 60px),
+      rgba(34, 27, 21, 0) 100%
+    );
+  }
+}
+/* key shifts (phones): empty grey circle, a line warming up, full orange dot over the second column */
+.aa-to {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
+  column-gap: 18px;
+}
+.aa-to-line {
+  position: relative;
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: subgrid;
+  height: 11px;
+  margin-bottom: 14px;
+}
+/* spans the first column and the gap, so it stops at the dot */
+.aa-to-line::before {
+  content: "";
+  grid-column: 1;
+  margin: 5px -18px 0 11px;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.32), #f36609);
+  transform-origin: left;
+}
+.aa-to-line::after {
+  content: "";
+  grid-column: 2;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #f36609;
+}
+.aa-to::before {
+  content: "";
+  grid-area: 1 / 1;
+  width: 11px;
+  height: 11px;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 50%;
+}
+.aa-to-line {
+  grid-row: 1;
+}
+.aa-to-h {
+  font-size: min(5.1vw, 21px);
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+
+/* the problems (phones): words left, proof right, the two edges shared by all three cards */
+.aa-tile {
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 138px;
+  column-gap: 14px;
+  min-height: 196px;
+  padding: 20px;
+  border-radius: 18px;
+  background: #1a1816;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+.aa-tile-t {
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: #fff;
+}
+.aa-tile-d {
+  text-wrap: balance;
+  margin-top: 8px;
+  font-size: 14px;
+  line-height: 20px;
+  color: rgba(255, 255, 255, 0.7);
+}
+.aa-tile-row {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  height: 52px;
+  font-size: 14px;
+  line-height: 20px;
+  color: rgba(255, 255, 255, 0.92);
+}
+.aa-tile-row + .aa-tile-row {
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+.aa-portal {
+  position: absolute;
+  top: 20px;
+  right: 0;
+  bottom: 0;
+  width: 158px;
+  overflow: hidden;
+  border-radius: 12px 0 0 0;
+  background: #f4f4f4;
+  color: #111;
+  font-family: Roboto, Arial, "Noto Sans Devanagari", sans-serif;
+}
+.aa-portal-bar {
+  margin-bottom: 7px;
+  padding: 0 14px;
+  background: linear-gradient(90deg, #04044c, #1b7f9e);
+  font-size: 14px;
+  line-height: 36px;
+  color: #fff;
+}
+.aa-portal-opt {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding-left: 14px;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 33px;
+  white-space: nowrap;
+}
+.aa-portal-opt::before {
+  content: "";
+  width: 17px;
+  height: 17px;
+  flex: none;
+  border: 1.5px solid #777;
+  border-radius: 50%;
+  background: #fff;
+}
+.aa-portal-bar + .aa-portal-opt::before {
+  border: 5px solid #1673e6;
+}
+
+/* the principles (phones): a list that opens one at a time */
+.aa-fold summary::-webkit-details-marker {
+  display: none;
+}
+.aa-fold-x {
+  position: relative;
+  width: 16px;
+  height: 16px;
+  color: rgba(255, 255, 255, 0.7);
+}
+.aa-fold-x::before,
+.aa-fold-x::after {
+  content: "";
+  position: absolute;
+  inset: 7.25px 0;
+  background: currentColor;
+}
+.aa-fold-x::after {
+  rotate: 90deg;
+}
+.aa-fold[open] .aa-fold-x::after {
+  rotate: 0deg;
+}
+
+/* how might we (phones): the question and what we did about it in one panel, lit in the question's colours */
+@media (max-width: 1023.98px) {
+  .aa-panel {
+    border-radius: 22px;
+    background:
+      radial-gradient(90% 55% at 0% 0%, rgba(247, 151, 221, 0.13), transparent),
+      radial-gradient(90% 55% at 100% 0%, rgba(240, 116, 18, 0.14), transparent),
+      #171513;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.09);
+  }
+}
+/* confidence (phones): a dotted line through a ring per stage, as the desktop's leader lines */
+.aa-conf {
+  position: relative;
+  padding: 0 0 22px 60px;
+}
+.aa-conf::before,
+.aa-moment::before {
+  content: "";
+  position: absolute;
+  left: 21.5px;
+  top: 4px;
+  bottom: 4px;
+  width: 1px;
+  background: repeating-linear-gradient(180deg, rgba(255, 255, 255, 0.34) 0 2px, transparent 2px 6px);
+}
+.aa-conf-end {
+  padding: 0 0 0 60px;
+}
+.aa-conf-end::before {
+  top: 4.5px;
+  bottom: auto;
+  left: 17.5px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #e0703e;
+}
+/* where the line starts: the same dot, empty */
+.aa-conf:not(.aa-conf-end)::before {
+  top: 18px;
+}
+.aa-conf:not(.aa-conf-end)::after {
+  content: "";
+  position: absolute;
+  top: 4.5px;
+  left: 17.5px;
+  width: 9px;
+  height: 9px;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 50%;
+}
+.aa-moment {
+  position: relative;
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  column-gap: 16px;
+}
+.aa-moment::before {
+  top: 48px;
+}
+
+/* ---------- motion (only with script running and motion allowed) ---------- */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  @keyframes aa-float {
+    0%,
+    100% {
+      translate: 0 0;
+    }
+    50% {
+      translate: 0 calc(-10 * var(--u));
+    }
+  }
+  .aa-float-b {
+    animation: aa-float 7.5s ease-in-out -2s infinite;
+  }
+  @keyframes aa-breathe {
+    0%,
+    100% {
+      opacity: 1;
+      scale: 1;
+    }
+    50% {
+      opacity: 0.82;
+      scale: 1.035;
+    }
+  }
+  .aa-breathe {
+    animation: aa-breathe 10s ease-in-out infinite;
+  }
+  @keyframes aa-pulse {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.78;
+    }
+  }
+  .aa-pulse {
+    animation: aa-pulse 6s ease-in-out infinite;
+  }
+  /* phones: the mark holds still; a warm light passes slowly through the words about trust, line by line,
+     and the anxiety fades back as it goes */
+  @keyframes aa-glow {
+    0% {
+      background-position: 100% 0;
+    }
+    40%,
+    100% {
+      background-position: 0 0;
+    }
+  }
+  @keyframes aa-recede {
+    0%,
+    25%,
+    100% {
+      opacity: 1;
+    }
+    50%,
+    65% {
+      opacity: 0.35;
+    }
+  }
+  @media (max-width: 1023.98px) {
+    .aa-mark.aa-pulse {
+      animation: none;
+    }
+    .aa-state > span {
+      width: fit-content;
+      margin-inline: auto;
+    }
+    .aa-state > span:nth-child(-n + 2) {
+      margin-bottom: -0.2em;
+      padding-bottom: 0.2em;
+      background: linear-gradient(100deg, #fff 38%, #ffb47d 46%, #f5782a 50%, #ffb47d 54%, #fff 62%) 100% 0 / 300% 100% no-repeat;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: aa-glow 9s ease-in-out infinite;
+    }
+    .aa-state > span:nth-child(2) {
+      animation-delay: 1.2s;
+    }
+    .aa-state > span:nth-child(3) {
+      animation: aa-recede 9s ease-in-out infinite;
+    }
+  }
+
+  /* rules draw in from the left */
+  .aa-line-x,
+  .aa-prow .aa-prow-line,
+  .aa-shift::before,
+  .aa-shift-last::after {
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 1.4s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--i, 0) * 110ms);
+  }
+  .aa-line-x.is-in,
+  .aa-prow.is-in .aa-prow-line,
+  .aa-shift.is-in::before,
+  .aa-shift-last.is-in::after {
+    transform: none;
+  }
+
+  /* card pieces arrive after the card */
+  .aa-card .aa-card-phone {
+    translate: 0 22%;
+  }
+  .aa-card.rv-in .aa-card-phone {
+    translate: 0 0;
+    transition-delay: 0.35s;
+  }
+  .aa-card .aa-pill,
+  .aa-card .aa-late-i {
+    opacity: 0;
+    translate: 0 calc(10 * var(--u));
+    transition:
+      opacity 0.7s ease,
+      translate 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 0.35s ease,
+      color 0.35s ease,
+      background-color 0.35s ease;
+  }
+  .aa-card.rv-in .aa-pill,
+  .aa-card.rv-in .aa-late-i {
+    opacity: 1;
+    translate: 0 0;
+    transition-delay: calc(0.45s + var(--i) * 0.14s), calc(0.45s + var(--i) * 0.14s), 0s, 0s, 0s;
+  }
+
+  /* how might we: the words sweep in left to right */
+  .aa-hmw {
+    -webkit-mask-image: linear-gradient(90deg, #000 40%, transparent 60%);
+    mask-image: linear-gradient(90deg, #000 40%, transparent 60%);
+    -webkit-mask-size: 300% 100%;
+    mask-size: 300% 100%;
+    -webkit-mask-position: 100% 0;
+    mask-position: 100% 0;
+    transition:
+      -webkit-mask-position 2.4s cubic-bezier(0.45, 0, 0.2, 1),
+      mask-position 2.4s cubic-bezier(0.45, 0, 0.2, 1);
+  }
+  .aa-hmw.is-in {
+    -webkit-mask-position: 0 0;
+    mask-position: 0 0;
+  }
+
+  /* principle rows step in */
+  .aa-prow > :not(.aa-prow-line) {
+    opacity: 0;
+    transition:
+      opacity 0.8s ease calc(var(--i) * 110ms + 0.15s),
+      translate 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .aa-prow.is-in > :not(.aa-prow-line) {
+    opacity: 1;
+  }
+
+  /* the pyramid builds from the base: the axis grows, slabs rise, leaders draw, dots light */
+  .aa-axis {
+    transform: scaleY(0);
+    transition: transform 1.6s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .aa-pyramid.is-in .aa-axis {
+    transform: none;
+  }
+  .aa-slab,
+  .aa-slab-n {
+    opacity: 0;
+    translate: 0 calc(40 * var(--u));
+    transition:
+      opacity 0.9s ease calc(0.2s + var(--k) * 0.22s),
+      translate 1.1s cubic-bezier(0.22, 1, 0.36, 1) calc(0.2s + var(--k) * 0.22s),
+      filter 0.4s ease;
+  }
+  .aa-pyramid.is-in .aa-slab,
+  .aa-pyramid.is-in .aa-slab-n {
+    opacity: 1;
+    translate: 0 0;
+  }
+  .aa-leader {
+    transform: scaleX(0);
+    transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1) calc(0.9s + var(--k) * 0.22s);
+  }
+  .aa-pyramid.is-in .aa-leader {
+    transform: none;
+  }
+  .aa-dot {
+    scale: 0;
+    transition: scale 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) calc(1.6s + var(--k) * 0.22s);
+  }
+  .aa-pyramid.is-in .aa-dot {
+    scale: 1;
+    animation: aa-ping 2.8s ease-out calc(2.4s + var(--k) * 0.4s) infinite;
+  }
+  @keyframes aa-ping {
+    0% {
+      box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.35);
+    }
+    70%,
+    100% {
+      box-shadow: 0 0 0 calc(9 * var(--u)) rgba(255, 255, 255, 0);
+    }
+  }
+
+  /* bullets step in, one after another */
+  .aa-bul {
+    opacity: 0;
+    translate: calc(-16 * var(--u)) 0;
+    transition:
+      opacity 0.8s ease calc(var(--i) * 0.1s),
+      translate 0.9s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--i) * 0.1s);
+  }
+  .aa-bul.is-in {
+    opacity: 1;
+    translate: 0 0;
+  }
+  .aa-play {
+    animation: aa-play 2.6s ease-out infinite;
+  }
+  @keyframes aa-play {
+    0% {
+      box-shadow: 0 0 0 0 rgba(26, 22, 61, 0.45);
+    }
+    80%,
+    100% {
+      box-shadow: 0 0 0 calc(14 * var(--u)) rgba(26, 22, 61, 0);
+    }
+  }
+
+  /* key shifts: the chevrons arrive, then a light runs along them */
+  .aa-chev path {
+    opacity: 0;
+    transition: opacity 0.5s ease calc(0.3s + var(--j) * 0.07s);
+  }
+  .aa-shift.is-in .aa-chev path {
+    opacity: 1;
+    animation: aa-chev 3.6s ease-in-out calc(1.4s + var(--j) * 0.09s) infinite;
+  }
+  /* each chevron keeps its Figma colour, and flashes bright as the light passes */
+  @keyframes aa-chev {
+    0%,
+    18%,
+    100% {
+      stroke: var(--c);
+      stroke-opacity: var(--o);
+    }
+    8% {
+      stroke: #ff8a3d;
+      stroke-opacity: 1;
+    }
+  }
+
+  /* the before / after wipe: the divider sweeps left to right, then back, resting a second in the middle
+     each way (12.6s a loop: 2.4s a half, 1s the pause) */
+  .aa-laptop {
+    --aa-p: 0%;
+  }
+  .aa-laptop.is-in {
+    animation: aa-wipe 12.6s cubic-bezier(0.65, 0, 0.35, 1) 0.6s infinite;
+  }
+  .aa-laptop.is-in .aa-edge {
+    animation: aa-edge 12.6s linear 0.6s infinite;
+  }
+  @keyframes aa-wipe {
+    0%,
+    6.3% {
+      --aa-p: 0%;
+    }
+    25.4%,
+    33.3% {
+      --aa-p: 50%;
+    }
+    52.4%,
+    61.9% {
+      --aa-p: 100%;
+    }
+    79.4%,
+    87.3% {
+      --aa-p: 50%;
+    }
+    100% {
+      --aa-p: 0%;
+    }
+  }
+  @keyframes aa-edge {
+    0%,
+    6.3% {
+      opacity: 0;
+    }
+    13%,
+    46% {
+      opacity: 1;
+    }
+    52.4%,
+    100% {
+      opacity: 0;
+    }
+  }
+
+  /* the closing quote: the hairline draws in, the speaker rises in, the words wait dim for the scroll */
+  .aa-close .aa-close-rule {
+    transform: scaleX(0);
+    transition: transform 1.6s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .aa-close.is-in .aa-close-rule {
+    transform: none;
+  }
+  .aa-who,
+  .aa-close-split {
+    opacity: 0;
+    translate: 0 calc(18 * var(--u));
+    transition:
+      opacity 0.9s ease 0.4s,
+      translate 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.4s;
+  }
+  .aa-close.is-in .aa-who,
+  .aa-close.is-in .aa-close-split {
+    opacity: 1;
+    translate: 0 0;
+  }
+  .is-scrub > span {
+    color: rgba(255, 255, 255, 0.16);
+    transition: color 0.45s ease;
+  }
+  .is-scrub > span.on {
+    color: rgba(255, 255, 255, 0.5);
+  }
+  .is-scrub > span.aa-hot.on {
+    color: #fff;
+  }
+
+
+  /* each ring draws its share */
+  .aa-ring-on {
+    stroke-dashoffset: var(--len);
+    transition: stroke-dashoffset 1.4s cubic-bezier(0.22, 1, 0.36, 1) 0.3s;
+  }
+  .aa-moment.is-in .aa-ring-on {
+    stroke-dashoffset: 0;
+  }
+
+  /* key shifts (phones): the line draws across, the dot lands, then what it became appears */
+  .aa-to-line::before {
+    scale: 0 1;
+    transition: scale 1.1s cubic-bezier(0.65, 0, 0.35, 1) 0.25s;
+  }
+  .aa-to-line::after {
+    scale: 0;
+    transition: scale 0.45s cubic-bezier(0.22, 1, 0.36, 1) 1.2s;
+  }
+  .aa-to-b {
+    opacity: 0;
+    translate: -10px 0;
+    transition:
+      opacity 0.7s ease 1.2s,
+      translate 0.8s cubic-bezier(0.22, 1, 0.36, 1) 1.2s;
+  }
+  .aa-to.is-in .aa-to-line::before,
+  .aa-to.is-in .aa-to-line::after {
+    scale: 1;
+  }
+  .aa-to.is-in .aa-to-b {
+    opacity: 1;
+    translate: 0 0;
+  }
+
+  .aa-fold {
+    interpolate-size: allow-keywords;
+  }
+  .aa-fold::details-content {
+    height: 0;
+    overflow: clip;
+    transition:
+      height 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+      content-visibility 0.4s allow-discrete;
+  }
+  .aa-fold[open]::details-content {
+    height: auto;
+  }
+  .aa-fold-x::after {
+    transition: rotate 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  /* the walkthrough: the screen pans and the light travels together */
+  .aa-walk-screen {
+    transition: transform 0.9s cubic-bezier(0.65, 0, 0.35, 1);
+  }
+  .aa-walk-spot {
+    transition:
+      left 0.9s cubic-bezier(0.65, 0, 0.35, 1),
+      top 0.9s cubic-bezier(0.65, 0, 0.35, 1),
+      width 0.9s cubic-bezier(0.65, 0, 0.35, 1),
+      height 0.9s cubic-bezier(0.65, 0, 0.35, 1);
+  }
+  .aa-walk-card {
+    transition: opacity 0.4s ease;
+  }
+}

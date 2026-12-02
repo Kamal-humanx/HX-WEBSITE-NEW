@@ -34,7 +34,7 @@ export const WORKS = {
   projects: [
     /* BIAL's grid card: only under its categories — under All it's the featured card on top */
     { name: "Bengaluru International Airport", meta: "Mobile · Travel  ·  2024", cats: ["Impact"], soon: false, allHidden: true, key: "bial", href: "/work/bengaluru-international-airport", image: "/images/work/bial-phone.webp", alt: "Bengaluru International Airport’s Pulse app: the “Welcome to Bengaluru” home screen with the EZPass security-slot and Care by BLR cards" },
-    { name: "MyAadhaar", meta: "Mobile · Security  ·  2024", cats: ["Impact"], key: "aadhaar", image: "/images/work/w-aadhaar-2026.webp", alt: "myAadhaar on a laptop and phone: the Address Update page and its upload-document step",
+    { name: "MyAadhaar", meta: "Mobile · Security  ·  2024", cats: ["Impact"], soon: false, key: "aadhaar", href: "/work/myaadhaar", image: "/images/work/w-aadhaar-2026.webp", alt: "myAadhaar on a laptop and phone: the Address Update page and its upload-document step",
       description: "Simplifying government digital identity through intuitive, trust-led design." },
     { name: "Apollo Momverse", meta: "AI · Enterprise  ·  2025", cats: ["Health"], soon: false, key: "momverse", href: "/work/apollo-momverse", image: "/images/work/w-momverse.webp", alt: "Apollo Momverse brand and app: a pregnant woman on her phone beside the community post screen",
       description: "A personalised parenting companion with trusted advice for every stage." },
