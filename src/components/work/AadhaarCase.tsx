@@ -182,13 +182,13 @@ export function AadhaarCase() {
           </P>
           <G x={733} y={155 + HERO_DROP} o={[0, 127]} w={1105} h={757} mu="calc((100vw - 40px) / 726)" className="aa-hero-g max-lg:mt-8">
             <div {...at(1104.4, 155, [733, 155], 351, 757)} data-rv="media" style={{ ...at(1104.4, 155, [733, 155], 351, 757).style, "--rv-r": "calc(44 * var(--u))", "--mx": 0, "--my": 0 } as V}>
-              <Image src={`${IMG}/hero-phone-home.png`} alt="The new myAadhaar home on a phone: a welcome, the masked Aadhaar card, Aadhaar History and an address update in progress" width={726} height={1566} priority sizes="(min-width: 1024px) 19vw, 32vw" className="h-full w-full" />
+              <Image unoptimized src={`${IMG}/hero-phone-home.png`} alt="The new myAadhaar home on a phone: a welcome, the masked Aadhaar card, Aadhaar History and an address update in progress" width={726} height={1566} priority sizes="(min-width: 1024px) 19vw, 32vw" className="h-full w-full" />
             </div>
             <div {...at(733, 497, [733, 155], 344, 348)} data-rv="media" style={{ ...at(733, 497, [733, 155], 344, 348).style, "--rv-r": "calc(24 * var(--u))", "--mx": 371, "--my": 398, "--pw": 355, "--ph": 359 } as V}>
-              <Image src={`${IMG}/hero-help.png`} alt="Help and Support panel: the toll-free number 1947, the help email, Raise a Grievance and Track Your Grievance" width={688} height={696} priority sizes="(min-width: 1024px) 18vw, 32vw" className="h-full w-full" />
+              <Image unoptimized src={`${IMG}/hero-help.png`} alt="Help and Support panel: the toll-free number 1947, the help email, Raise a Grievance and Track Your Grievance" width={688} height={696} priority sizes="(min-width: 1024px) 18vw, 32vw" className="h-full w-full" />
             </div>
             <div {...at(1483, 322, [733, 155], 355, 309)} data-rv="media" style={{ ...at(1483, 322, [733, 155], 355, 309).style, "--rv-r": "calc(24 * var(--u))", "--mx": 371, "--my": 80 } as V}>
-              <Image src={`${IMG}/hero-check.png`} alt="Things to check before an update: use recent documents and a scanned image of both sides" width={710} height={618} priority sizes="(min-width: 1024px) 19vw, 32vw" className="h-full w-full" />
+              <Image unoptimized src={`${IMG}/hero-check.png`} alt="Things to check before an update: use recent documents and a scanned image of both sides" width={710} height={618} priority sizes="(min-width: 1024px) 19vw, 32vw" className="h-full w-full" />
             </div>
           </G>
           <P as="div" x={38} y={711} o={[0, 127]} className="aa-fs font-mono font-medium text-white max-lg:mt-8" style={tx(21, 25, -0.63, 15)}>
@@ -332,7 +332,7 @@ export function AadhaarCase() {
                 <span {...at(273, 2589, [227, 2541.4])} className={`${at(0, 0, [0, 0]).className} aa-fs font-semibold text-[#d85d23]`} style={{ ...at(273, 2589, [227, 2541.4]).style, ...tx(18, 22, 0, 14) }}>01</span>
                 <h3 {...at(314, 2584, [227, 2541.4], 374.1)} className={`${at(0, 0, [0, 0]).className} aa-w aa-fs font-normal text-white`} style={{ ...at(314, 2584, [227, 2541.4], 374.1).style, ...tx(28, 34, 0, 20) }}>Words that belonged<br className="max-lg:hidden" /> to the system, not to the citizen</h3>
                 <div {...at(414.8, 2662.4, [227, 2541.4], 227.5, 324.6)} className={`${at(0, 0, [0, 0]).className} aa-w aa-h aa-card-phone`} style={at(414.8, 2662.4, [227, 2541.4], 227.5, 324.6).style}>
-                  <Image src={`${IMG}/card1-phone.webp`} alt="The old Aadhaar portal on a phone, in Hindi: enrolment number, SRN, URN and SID options above form fields and a captcha" width={456} height={650} sizes="(min-width: 1024px) 12vw, 45vw" className="h-full w-full" />
+                  <Image unoptimized src={`${IMG}/card1-phone.webp`} alt="The old Aadhaar portal on a phone, in Hindi: enrolment number, SRN, URN and SID options above form fields and a captcha" width={456} height={650} sizes="(min-width: 1024px) 12vw, 45vw" className="h-full w-full" />
                 </div>
                 <p {...at(275.8, 2894, [227, 2541.4])} className={`${at(0, 0, [0, 0]).className} aa-fs aa-jargon font-medium text-white`} style={{ ...at(275.8, 2894, [227, 2541.4]).style, ...tx(42, 50, 0, 30) }}>Jargon</p>
               </G>
@@ -396,7 +396,7 @@ export function AadhaarCase() {
               {/* one height for all six (the tallest, 388.2), each screenshot filling its frame from the top */}
               {([[229, 189.9, 356.8, 7.3], [493.9, 189.9, 386.7, 4.6], [758.8, 190, 388.2, 7.3], [1023.8, 189.9, 382.2, 4.5], [1288.8, 189.9, 387.3, 7.3], [1553.6, 191.1, 378.6, 4.6]] as const).map(([x, w, h, r], i) => (
                 <div key={x} {...at(x, 4581, [229, 4581], w, 388.2)} className={`${at(0, 0, [0, 0]).className} aa-w aa-h aa-screen`} style={{ ...at(x, 4581, [229, 4581], w, 388.2).style, "--r": r, "--rv-r": `${r}px` } as V} data-rv="media">
-                  <Image src={`${IMG}/old-${i + 1}.webp`} alt={["Old portal: Login to Aadhaar via OTP", "Old portal: How it works, the update steps in a wall of text", "Old portal: check update status and update address, stacked links", "Old portal: details to be updated, a long form", "Old portal: Update Aadhaar, a list of links", "Old portal: select the Aadhaar data fields to update"][i]} width={380} height={Math.round(h * 2)} sizes="(min-width: 1024px) 10vw, 190px" className="h-full w-full object-cover object-top" />
+                  <Image unoptimized src={`${IMG}/old-${i + 1}.webp`} alt={["Old portal: Login to Aadhaar via OTP", "Old portal: How it works, the update steps in a wall of text", "Old portal: check update status and update address, stacked links", "Old portal: details to be updated, a long form", "Old portal: Update Aadhaar, a list of links", "Old portal: select the Aadhaar data fields to update"][i]} width={380} height={Math.round(h * 2)} sizes="(min-width: 1024px) 10vw, 190px" className="h-full w-full object-cover object-top" />
                 </div>
               ))}
             </G>
@@ -496,7 +496,7 @@ export function AadhaarCase() {
           {/* the new home, one long scroll (Figma 6161:14801) */}
           <G x={749} y={7274} o={[0, 6980]} w={423} h={4004} mu="0.7px" className="aa-longphone max-lg:hidden">
             <div className="aa-at aa-w aa-h" style={{ "--x": 0, "--y": 0, "--w": 423, "--h": 4004, "--rv-r": "20px" } as V} data-rv="media">
-              <Image src={`${IMG}/solution-phone.webp`} alt="The new myAadhaar home, top to bottom: accessibility bar, the masked Aadhaar card, new updates, continue where you left off, frequently used services, update details, download or order card, where Aadhaar was last used, keep Aadhaar secured, the app banner, other services, services for you and the knowledge base" width={846} height={8008} sizes="(min-width: 1024px) 23vw, 300px" className="h-full w-full" />
+              <Image unoptimized src={`${IMG}/solution-phone.webp`} alt="The new myAadhaar home, top to bottom: accessibility bar, the masked Aadhaar card, new updates, continue where you left off, frequently used services, update details, download or order card, where Aadhaar was last used, keep Aadhaar secured, the app banner, other services, services for you and the knowledge base" width={846} height={8008} sizes="(min-width: 1024px) 23vw, 300px" className="h-full w-full" />
             </div>
           </G>
         </Sec>
@@ -593,13 +593,13 @@ export function AadhaarCase() {
           </ul>
           <G x={978} y={12877.8} o={[0, 12720]} w={745.2} h={933.2} className="max-lg:mt-12">
             <div {...at(978, 12979, [978, 12877.8], 344, 713)} className={`${at(0, 0, [0, 0]).className} aa-w aa-h`} style={{ ...at(978, 12979, [978, 12877.8], 344, 713).style, "--rv-r": "16px" } as V} data-rv="media">
-              <Image src={`${IMG}/else-phone.webp`} alt="The myAadhaar home in the design system: welcome, masked card, Aadhaar History and a new update" width={688} height={1426} sizes="(min-width: 1024px) 18vw, 45vw" className="h-full w-full" />
+              <Image unoptimized src={`${IMG}/else-phone.webp`} alt="The myAadhaar home in the design system: welcome, masked card, Aadhaar History and a new update" width={688} height={1426} sizes="(min-width: 1024px) 18vw, 45vw" className="h-full w-full" />
             </div>
             <div {...at(1362, 13098, [978, 12877.8], 344, 713)} className={`${at(0, 0, [0, 0]).className} aa-w aa-h`} style={{ ...at(1362, 13098, [978, 12877.8], 344, 713).style, "--rv-r": "16px" } as V} data-rv="media">
-              <Image src={`${IMG}/else-upload.webp`} alt="Address Update, Upload Document step: upload from the device or fetch from DigiLocker" width={688} height={1426} sizes="(min-width: 1024px) 18vw, 45vw" className="h-full w-full" />
+              <Image unoptimized src={`${IMG}/else-upload.webp`} alt="Address Update, Upload Document step: upload from the device or fetch from DigiLocker" width={688} height={1426} sizes="(min-width: 1024px) 18vw, 45vw" className="h-full w-full" />
             </div>
             <div {...at(1351.8, 12877.8, [978, 12877.8], 371.4, 201.4)} className={`${at(0, 0, [0, 0]).className} aa-w aa-h aa-video`} style={at(1351.8, 12877.8, [978, 12877.8], 371.4, 201.4).style} data-rv>
-              <Image src={`${IMG}/else-video.webp`} alt="A two-minute video card: Lock/Unlock Biometrics, process explained" width={743} height={403} sizes="(min-width: 1024px) 20vw, 50vw" className="aa-float-b h-full w-full" />
+              <Image unoptimized src={`${IMG}/else-video.webp`} alt="A two-minute video card: Lock/Unlock Biometrics, process explained" width={743} height={403} sizes="(min-width: 1024px) 20vw, 50vw" className="aa-float-b h-full w-full" />
               <span aria-hidden="true" className="aa-play" />
             </div>
           </G>
@@ -653,9 +653,9 @@ export function AadhaarCase() {
             <div className="aa-at aa-w aa-h aa-lid" style={{ "--x": 70, "--y": 0, "--w": 1100, "--h": 731 } as V}>
               <span aria-hidden="true" className="aa-cam" />
               <div className="aa-screen-area">
-                <Image src={`${IMG}/compare-before-mac.webp`} alt="Before: the old myAadhaar portal, a blue page announcing the new portal beside a fingerprint login, with services listed below" width={2000} height={1107} sizes="(min-width: 1024px) 56vw, 90vw" className="aa-shot" />
+                <Image unoptimized src={`${IMG}/compare-before-mac.webp`} alt="Before: the old myAadhaar portal, a blue page announcing the new portal beside a fingerprint login, with services listed below" width={2000} height={1107} sizes="(min-width: 1024px) 56vw, 90vw" className="aa-shot" />
                 <div className="aa-after">
-                  <Image src={`${IMG}/compare-after-mac.webp`} alt="After: the new myAadhaar home, a search for services, quick actions and persona shortcuts beside the masked card" width={2000} height={1107} sizes="(min-width: 1024px) 56vw, 90vw" className="aa-shot" />
+                  <Image unoptimized src={`${IMG}/compare-after-mac.webp`} alt="After: the new myAadhaar home, a search for services, quick actions and persona shortcuts beside the masked card" width={2000} height={1107} sizes="(min-width: 1024px) 56vw, 90vw" className="aa-shot" />
                 </div>
                 <span aria-hidden="true" className="aa-edge" />
               </div>

@@ -57,7 +57,7 @@ export function AadhaarWalk({ points, src, alt }: { points: readonly WalkPoint[]
       <div className="aa-walk-device">
         <div className="aa-walk-window" style={{ aspectRatio: `${SCREEN_W} / ${VIEW_H}` }}>
           <div className="aa-walk-screen" style={{ aspectRatio: `${SCREEN_W} / ${SCREEN_H}`, transform: `translateY(${(-top / SCREEN_H) * 100}%)` }}>
-            <Image src={src} alt={alt} width={846} height={8008} sizes="92vw" className="h-full w-full" />
+            <Image unoptimized src={src} alt={alt} width={846} height={8008} sizes="92vw" className="h-full w-full" />
             <span
               aria-hidden="true"
               className="aa-walk-spot"
