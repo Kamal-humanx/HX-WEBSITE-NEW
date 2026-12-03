@@ -7,7 +7,7 @@ import { useEffect, useState } from "react";
  * of the intro band): the chapters by name, the one on screen in orange. It sits sticky beside the
  * copy on wide screens, and simply lists the chapters on small ones.
  */
-export function CaseChapterNav({ items, className = "" }: { items: { id: string; label: string }[]; className?: string }) {
+export function CaseChapterNav({ items, className = "", tone = "dark" }: { items: { id: string; label: string }[]; className?: string; /** the ground it sits on */ tone?: "dark" | "light" }) {
   const [active, setActive] = useState(items[0]?.id ?? "");
   useEffect(() => {
     const seen = new Map<string, number>();
@@ -52,7 +52,7 @@ export function CaseChapterNav({ items, className = "" }: { items: { id: string;
               <a
                 href={`#${id}`}
                 aria-current={on ? "location" : undefined}
-                className={`inline-block transition-[color,opacity] duration-500 ${on ? "text-accent" : "text-white/90 opacity-[0.32] hover:opacity-70"}`}
+                className={`inline-block transition-[color,opacity] duration-500 ${on ? "text-accent" : tone === "light" ? "text-[var(--c-muted)] hover:text-[var(--c-fg)]" : "text-white/90 opacity-[0.32] hover:opacity-70"}`}
               >
                 {label}
               </a>
