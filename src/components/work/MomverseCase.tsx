@@ -389,6 +389,8 @@ export function MomverseCase() {
           <div className="mo-hub" data-in="">
             <svg viewBox="0 0 1400 1400" fill="none" aria-hidden="true">{[330, 470, 610, 690].map((r, i) => <circle key={r} cx="700" cy="700" r={r} stroke="#7f86e6" strokeOpacity={0.5 - i * 0.1} strokeWidth="1.5" strokeDasharray={i % 2 ? "2 11" : undefined} strokeLinecap="round" />)}</svg>
             <figure className="mo-screen"><CaseImage src={`${A}/non-onboarded-non-logged-in-2.webp`} width={810} height={1756} alt="Momverse community: a safe space to connect with moms just like you" sizes="(min-width: 1024px) 22vw, 80vw" /></figure>
+            {/* phones: the feed opens with its own banner */}
+            <figure className="mo-safe"><CaseImage src={`${A}/safe-space.webp`} width={810} height={444} alt="A safe space to connect with moms just like you" sizes="92vw" /></figure>
             <ol>
               <li style={{ "--i": 0 } as V}>
                 <h3>Smart feed that caters to topics and posts that the user cares about</h3>
@@ -414,7 +416,7 @@ export function MomverseCase() {
               <li style={{ "--i": 3 } as V}>
                 <h3>Interest and stage relevant article and product prompts</h3>
                 <div className="mo-card">
-                  <div className="mo-line"><CaseImage src={`${A}/av-topic.webp`} width={72} height={72} alt="" sizes="60px" /><p>Here is a new post trending in the topic <b>Stages of Pregnancy</b></p></div>
+                  <div className="mo-line"><CaseImage src={`${A}/av-belly.webp`} width={240} height={240} alt="" sizes="60px" /><p>Here is a new post trending in the topic <b>Stages of Pregnancy</b></p></div>
                 </div>
               </li>
             </ol>

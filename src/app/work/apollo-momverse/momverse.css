@@ -1147,7 +1147,7 @@
   color: #4b4b52;
 }
 .mo-card b {
-  font-weight: 600;
+  font-weight: 500;
   color: #17171c;
 }
 .mo-tabs {
@@ -1219,7 +1219,8 @@
 }
 
 /* only one of the two threads shows, by width */
-.mo-thread-d {
+.mo-thread-d,
+.mo-safe {
   display: none;
 }
 
@@ -2249,6 +2250,65 @@
   }
   .mo-next {
     padding-block: 76px 70px;
+  }
+}
+
+/* phones: the community as one open feed, its banner on top, each thing it does a post in it */
+@media (max-width: 1023.98px) {
+  .mo-hub {
+    max-width: 480px;
+    margin-inline: auto;
+    overflow: hidden;
+    border-radius: 24px;
+    background: #fff;
+    box-shadow: 0 22px 60px rgba(60, 60, 140, 0.24);
+  }
+  .mo-hub > svg {
+    display: none;
+  }
+  .mo-safe {
+    display: block;
+  }
+  .mo-safe img {
+    width: 100%;
+    height: auto;
+  }
+  .mo-hub > ol,
+  .mo-hub .mo-card {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .mo-hub > ol {
+    gap: 0;
+  }
+  .mo-hub .mo-line img {
+    border-radius: 50%;
+  }
+  .mo-hub > ol > li:nth-child(n) {
+    padding: 22px 18px;
+  }
+  .mo-hub > ol > li + li {
+    border-top: 1px solid #e4e6f6;
+  }
+  .mo-hub > ol > li:nth-child(n) h3 {
+    margin-bottom: 14px;
+    font-size: 19px;
+    line-height: 1.28;
+  }
+  .mo-hub .mo-card {
+    gap: 12px;
+    padding: 14px;
+    border-radius: 16px;
+    background: #f1f2ff;
+    box-shadow: none;
+    font-size: 14.5px;
+  }
+  .mo-hub .mo-card.mo-ask {
+    background: #b3bdfb;
+  }
+  .mo-hub .mo-tabs {
+    gap: min(4vw, 18px);
+    font-size: min(3.7vw, 14.5px);
+    border-color: #d9dcf5;
   }
 }
 

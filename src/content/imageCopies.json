@@ -1,7 +1,7 @@
 {
+  "/images/work/apollo-momverse/av-belly.webp": {"w":240,"bytes":12144,"copies":[240]},
   "/images/work/apollo-momverse/av-doctor.webp": {"w":76,"bytes":2724,"copies":[76]},
   "/images/work/apollo-momverse/av-mom.webp": {"w":80,"bytes":1942,"copies":[80]},
-  "/images/work/apollo-momverse/av-topic.webp": {"w":72,"bytes":1776,"copies":[72]},
   "/images/work/apollo-momverse/cluster-page.webp": {"w":1080,"bytes":102868,"copies":[384,640,828,1080]},
   "/images/work/apollo-momverse/create-a-post-1.webp": {"w":810,"bytes":61892,"copies":[384,640,810]},
   "/images/work/apollo-momverse/create-a-post-2.webp": {"w":810,"bytes":85280,"copies":[384,640,810]},
@@ -39,6 +39,7 @@
   "/images/work/apollo-momverse/pillar-baby.webp": {"w":1000,"bytes":101626,"copies":[384,640,828]},
   "/images/work/apollo-momverse/pillar-doc.webp": {"w":882,"bytes":58152,"copies":[384,640,828,882]},
   "/images/work/apollo-momverse/pillar-stage.webp": {"w":800,"bytes":19694,"copies":[384,640,800]},
+  "/images/work/apollo-momverse/safe-space.webp": {"w":810,"bytes":34570,"copies":[384,640,810]},
   "/images/work/apollo-momverse/stage-ring.webp": {"w":880,"bytes":28940,"copies":[384,640,828,880]},
   "/images/work/apollo-momverse/star-doctor.webp": {"w":500,"bytes":36352,"copies":[384,500]},
   "/images/work/apollo-momverse/star-posts.webp": {"w":900,"bytes":11158,"copies":[384,640,828,900]},
