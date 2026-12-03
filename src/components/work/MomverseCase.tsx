@@ -337,10 +337,18 @@ export function MomverseCase() {
       {/* =================== Formats =================== */}
       <section aria-labelledby="t-for" className="mo-band">
         <h2 id="t-for" data-rv>Content formats that elevate the Momverse experience</h2>
-        <figure data-rv><CaseImage src={`${A}/formats-dark.webp`} width={2356} height={1457} alt="Momverse content formats: tools and trackers, web stories, article guides, video guides, stage based content" sizes="(min-width: 1024px) 76vw, 96vw" /></figure>
-        {/* phones: the same five, one after another */}
+        {/* the middle two taller, the outer two a pair behind them */}
+        <div data-rv className="mo-fan">
+          {([["fan-tools.webp", 424, 1089, "Tools and trackers"], ["full-scroll-view.webp", 1080, 2400, "Article guides"], ["fan-video.webp", 466, 1185, "Video guides"], ["fan-stage.webp", 421, 1089, "Stage based content"]] as const).map(([f, w, h, s]) => (
+            <figure key={f}>
+              <CaseImage src={`${A}/${f}`} width={w} height={h} alt="" sizes="23vw" />
+              <figcaption>{s}</figcaption>
+            </figure>
+          ))}
+        </div>
+        {/* phones: the same four, one after another */}
         <ul>
-          {([["web-stories-mobile-translucent-bg.webp", 1440, 3201, "Web stories", 180], ["full-scroll-view.webp", 1080, 2400, "Article guides", 180], ["format-video.webp", 440, 263, "Video guides", 270], ["format-tools.webp", 395, 554, "Tools and trackers", 285], ["format-week.webp", 1440, 1120, "Stage based content", 300]] as const).map(([f, w, h, s, px]) => (
+          {([["full-scroll-view.webp", 1080, 2400, "Article guides", 180], ["format-video.webp", 440, 263, "Video guides", 270], ["format-tools.webp", 395, 554, "Tools and trackers", 285], ["format-week.webp", 1440, 1120, "Stage based content", 300]] as const).map(([f, w, h, s, px]) => (
             <li key={f} style={{ width: px }}>
               <CaseImage src={`${A}/${f}`} width={w} height={h} alt="" sizes="300px" />
               <span>{s}</span>
