@@ -89,30 +89,25 @@ const CHEV = ["#4a4744", "#5c5049", "#6f584a", "#855f47", "#995f3d", "#ad6136", 
 
 /* ---------------------------------------------------------------- charts */
 
-function Pyramid() {
-  /* Figma 5834:150557: four slabs, darker towards anxious; each row's line meets its slab */
-  const w = [0, 137, 273, 408, 544].map((v) => v / 2);
-  const fill = [["#1a1720", "#201a2a"], ["#2a2138", "#302443"], ["#3d2b59", "#442f64"], ["#553a7e", "#613f92"]];
+/* the anxiety axis as one pulse, in upright bars like the Pulse logo's: tall and uneven where the passenger is
+   anxious, low and even where they are calm. An illustration of the axis, not measured data. */
+const PER = 24;
+const PULSE = Array.from({ length: PER * 4 }, (_, i) => {
+  const t = i / (PER * 4 - 1);
+  const r = Math.abs(Math.sin(i * 12.9898) * 43758.5453) % 1;
+  const reach = 1 - 0.88 * t ** 0.8;
+  /* near the start, every other bar spikes */
+  const jag = i % 2 ? 0.16 + 0.3 * r : 0.62 + 0.38 * r;
+  return { t, h: +(100 * reach * ((1 - t) * jag + t * (0.72 + 0.28 * Math.sin(i * 0.4)))).toFixed(1) };
+});
+
+function PulseBars({ from }: { from: number }) {
   return (
-    <svg viewBox="0 0 560 626" className="bl-pyr" aria-hidden="true">
-      <defs>
-        {fill.map(([a, b], i) => (
-          <linearGradient key={i} id={`bl-s${i}`} x1="0" y1="0" x2="0" y2="1">
-            <stop stopColor={a} />
-            <stop offset="1" stopColor={b} />
-          </linearGradient>
-        ))}
-      </defs>
-      {fill.map((_, i) => {
-        const y0 = i * 156.5, y1 = y0 + 153;
-        return (
-          <g key={i} className="bl-slab" style={{ "--i": 3 - i } as V}>
-            <path d={`M${280 - w[i]} ${y0}L${280 + w[i]} ${y0}L${280 + w[i + 1] - 1.5} ${y1}L${280 - w[i + 1] + 1.5} ${y1}Z`} fill={`url(#bl-s${i})`} stroke="#b79be6" strokeOpacity="0.3" />
-            <text x="280" y={y0 + (i ? 82 : 104)} textAnchor="middle" fill="#fff">0{4 - i}</text>
-          </g>
-        );
-      })}
-    </svg>
+    <div aria-hidden="true" className="bl-pulse">
+      {PULSE.slice(from * PER, (from + 1) * PER).map(({ t, h }, i) => (
+        <i key={i} style={{ "--h": `${h}%`, "--t": t.toFixed(3), "--k": i } as V} />
+      ))}
+    </div>
   );
 }
 
@@ -355,27 +350,18 @@ export function BialCase() {
             <p data-rv className="bl-mono">Armed with these insights, it became clear that not all airport needs are equal and they progress on an anxiety axis. Against each need was a feature that would help solve that particular passenger challenge.</p>
           </div>
           <div className="bl-needs" data-in="">
-            <div className="bl-axis" aria-hidden="true"><span>Calm</span><i /><em>Anxiety axis</em><span>Anxious</span></div>
-            <Pyramid />
-            <div className="bl-rows">
-              <div className="bl-rows-h" aria-hidden="true"><span>Outcomes</span><span>Features</span></div>
-              <ol>
-                {NEEDS.map((r) => (
-                  <li key={r.t} style={{ "--i": r.n - 1 } as V}>
-                    <svg aria-hidden="true" viewBox="0 0 44 44" width="44" height="44" fill="none" className="bl-ring">
-                      <circle cx="22" cy="22" r="20.5" stroke="#fff" strokeOpacity="0.18" strokeWidth="1.5" />
-                      <circle cx="22" cy="22" r="20.5" pathLength={4} strokeDasharray={`${r.n} 4`} stroke="#883cff" strokeWidth="1.5" transform="rotate(-90 22 22)" />
-                      <text x="22" y="26.6" textAnchor="middle" fontSize="13" fill="#fff">0{r.n}</text>
-                    </svg>
-                    <div>
-                      <h3>{r.t}</h3>
-                      <p>{r.b}</p>
-                    </div>
-                    <ul>{r.f.map((f) => <li key={f}>{f}</li>)}</ul>
-                  </li>
-                ))}
-              </ol>
-            </div>
+            <p aria-hidden="true" className="bl-axis"><span>Anxious</span><em>Anxiety axis</em><span>Calm</span></p>
+            <ol>
+              {[...NEEDS].reverse().map((r) => (
+                <li key={r.t} style={{ "--i": r.n - 1 } as V}>
+                  <PulseBars from={r.n - 1} />
+                  <span className="bl-num">0{r.n}<span>Outcome</span></span>
+                  <h3>{r.t}</h3>
+                  <p>{r.b}</p>
+                  <ul>{r.f.map((f) => <li key={f}>{f}</li>)}</ul>
+                </li>
+              ))}
+            </ol>
           </div>
         </section>
 
@@ -440,12 +426,20 @@ export function BialCase() {
       </section>
 
       <section aria-label="A destination" className="bl-col bl-sec bl-dest">
-        <p data-rv className="bl-big">See the airport as not just a pitstop, but a destination to explore events, art, culture and more.</p>
+        <p data-rv className="bl-big"><span>See the airport as not just a pitstop,</span> but a destination to explore events, art, culture and more.</p>
         <ul className="bl-three">
           {([["destination-2026", 841, 1871, "Explore art and culture", "Pulse airport amenities: Experience the Naurasa art at T2, with 314 artworks by 103 artists"], ["navigate", 736, 1640, "Navigate indoors", "Indoor map of the terminal with a walking route"], ["search-2026", 842, 1900, "Search", "Pulse BLR Duty Free: search premium brands by departure or arrival"]] as const).map(([f, w, h, t, alt]) => (
             <li key={f} data-rv>
               <h3>{t}</h3>
-              <figure><CaseImage src={`${B}/${f}.webp`} width={w} height={h} alt={alt} sizes="(min-width: 1024px) 23vw, 66vw" /></figure>
+              <figure>
+                <CaseImage src={`${B}/${f}.webp`} width={w} height={h} alt={alt} sizes="(min-width: 1024px) 21vw, 66vw" />
+                {/* the map's own route, walked: steps moving along the blue line */}
+                {f === "navigate" && (
+                  <svg viewBox="0 0 736 1640" fill="none" aria-hidden="true">
+                    <path d="M367 816L323 609L404 589L382 490Q386 456 402 443L581 406V377L701 359L684 298" />
+                  </svg>
+                )}
+              </figure>
             </li>
           ))}
         </ul>

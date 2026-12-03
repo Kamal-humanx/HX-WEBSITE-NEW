@@ -390,129 +390,99 @@
   line-height: 1.04;
   letter-spacing: -0.042em;
 }
-/* ---------- hierarchy of needs (5834:150557) ---------- */
+/* ---------- hierarchy of needs: one pulse, settling from anxious to calm ---------- */
 .bl-needs {
   position: relative;
   isolation: isolate;
-  display: grid;
-  grid-template-columns: calc(110 * var(--u)) calc(560 * var(--u)) 1fr;
-  padding-top: calc(120 * var(--u));
-}
-/* the frame's purple haze, rising behind the anxious end */
-.bl-needs::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  inset: 26% 34% -22% -22%;
-  background: radial-gradient(closest-side, rgba(85, 57, 126, 0.62), transparent);
+  padding-top: calc(110 * var(--u));
 }
 .bl-axis {
-  position: relative;
   display: flex;
-  flex-direction: column;
-  height: calc(626 * var(--u));
-  font: 500 max(10.5px, calc(13 * var(--u))) / 1 var(--font-mono);
-  letter-spacing: 0.16em;
+  align-items: center;
+  gap: calc(24 * var(--u));
+  font: 500 max(11px, calc(15 * var(--u))) / 1 var(--font-mono);
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--c-ink);
 }
-.bl-axis i {
-  flex: 1;
-  width: 2px;
-  margin: calc(16 * var(--u)) 0 calc(16 * var(--u)) calc(16 * var(--u));
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.12), #b79be6);
-  transform-origin: top;
+.bl-axis span:first-child {
+  color: #f58a35;
 }
 .bl-axis em {
-  position: absolute;
-  left: calc(34 * var(--u));
-  top: 50%;
-  writing-mode: vertical-rl;
-  rotate: 180deg;
-  translate: 0 -50%;
+  display: contents;
   font-style: normal;
-}
-.bl-pyr {
-  width: 100%;
-  height: auto;
-  overflow: visible;
-}
-.bl-pyr text {
-  font: 500 15px var(--font-mono);
-  letter-spacing: 0.1em;
-}
-.bl-rows {
-  position: relative;
-}
-.bl-rows-h,
-.bl-rows ol > li {
-  display: grid;
-  grid-template-columns: 1fr calc(290 * var(--u));
-  padding-left: calc(80 * var(--u));
-}
-.bl-rows-h {
-  position: absolute;
-  inset: calc(-44 * var(--u)) 0 auto;
-  font: 500 max(10.5px, calc(13 * var(--u))) / 1 var(--font-mono);
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
   color: var(--c-muted);
 }
-.bl-rows ol > li {
-  position: relative;
-  align-items: center;
-  height: calc(156.5 * var(--u));
-  column-gap: calc(30 * var(--u));
-}
-.bl-rows ol > li + li::after {
+.bl-axis em::before,
+.bl-axis em::after {
   content: "";
-  position: absolute;
-  left: calc(80 * var(--u));
-  right: 0;
-  top: 0;
+  flex: 1;
   height: 1px;
   background: var(--c-line);
 }
-/* the leader from the slab's edge to its row */
-.bl-rows ol > li::before {
-  content: "";
-  position: absolute;
-  top: 50%;
-  right: calc(100% - 56 * var(--u));
-  width: calc((56 + 264 - var(--w)) * var(--u));
-  height: 1px;
-  background: linear-gradient(90deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.45));
+.bl-needs > ol {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
 }
-.bl-rows ol > li:nth-child(1) {
-  --w: 34;
+.bl-pulse {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  height: calc(330 * var(--u));
+  margin: calc(24 * var(--u)) 0 calc(40 * var(--u));
 }
-.bl-rows ol > li:nth-child(2) {
-  --w: 102;
+/* orange where it races, through pink, to violet where it rests */
+.bl-pulse i {
+  width: max(2px, calc(5 * var(--u)));
+  height: max(4px, var(--h));
+  border-radius: 9px;
+  background: color-mix(in oklab, color-mix(in oklab, #f07412, #ff91d7 calc(min(1, var(--t) * 2.4) * 100%)), #8f5cf0 calc(max(0, (var(--t) - 0.36) / 0.64) * 100%));
 }
-.bl-rows ol > li:nth-child(3) {
-  --w: 170;
+.bl-num {
+  font: 500 max(12px, calc(16 * var(--u))) / 1 var(--font-mono);
+  letter-spacing: 0.08em;
+  color: var(--c-muted);
 }
-.bl-rows ol > li:nth-child(4) {
-  --w: 238;
+.bl-num span {
+  margin-left: 1.2em;
+  text-transform: uppercase;
 }
-.bl-ring {
-  display: none;
+.bl-needs ul::before {
+  content: "Features";
+  display: block;
+  margin-bottom: 0.8em;
+  font: 500 max(12px, calc(16 * var(--u))) / 1 var(--font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--c-muted);
 }
-.bl-rows h3 {
-  font-size: max(19px, calc(32 * var(--u)));
+.bl-needs > ol > li {
+  position: relative;
+}
+.bl-needs > ol > li > :not(.bl-pulse) {
+  margin-right: calc(36 * var(--u));
+}
+.bl-needs h3 {
+  margin-top: calc(16 * var(--u));
+  font-size: max(18px, calc(33 * var(--u)));
   font-weight: 400;
   line-height: 1.2;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.025em;
   color: var(--c-fg);
 }
-.bl-rows p,
-.bl-rows ul {
+.bl-needs li > p {
+  min-height: 4.5em;
+  margin-top: calc(14 * var(--u));
   font: 400 max(12.5px, calc(17 * var(--u))) / 1.5 var(--font-mono);
+  text-wrap: pretty;
   color: var(--c-body);
 }
-.bl-rows p {
-  margin-top: calc(8 * var(--u));
-  text-wrap: pretty;
+.bl-needs ul {
+  margin-top: calc(20 * var(--u));
+  padding-top: calc(20 * var(--u));
+  border-top: 1px solid var(--c-line);
+  font: 400 max(13px, calc(19 * var(--u))) / 1.6 var(--font-sans);
+  color: var(--c-ink);
 }
 
 /* ---------- opportunity map (the live chart, 5834:150604's style) ---------- */
@@ -674,31 +644,78 @@
   text-wrap: balance;
   color: var(--c-fg);
 }
+.bl-big span {
+  color: rgba(255, 255, 255, 0.44);
+}
+/* each screen on a stage tinted from its own colours; the map hangs from the top, its neighbours rise */
 .bl-three {
   display: grid;
-  grid-template-columns: repeat(3, calc(424 * var(--u)));
-  justify-content: space-between;
-  margin-top: calc(90 * var(--u));
+  grid-template-columns: repeat(3, 1fr);
+  gap: calc(28 * var(--u));
+  margin-top: calc(80 * var(--u));
+}
+.bl-three li {
+  --tint: 176, 124, 58;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: calc(884 * var(--u));
+  overflow: hidden;
+  border-radius: calc(24 * var(--u));
+  background:
+    radial-gradient(110% 66% at 50% 66%, rgba(var(--tint), 0.72), transparent),
+    #161418;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.09);
+}
+.bl-three li:nth-child(2) {
+  --tint: 46, 104, 214;
+  flex-direction: column-reverse;
+  background:
+    radial-gradient(110% 66% at 50% 34%, rgba(var(--tint), 0.64), transparent),
+    #161418;
+}
+.bl-three li:nth-child(3) {
+  --tint: 136, 92, 220;
 }
 .bl-three h3 {
-  margin-bottom: calc(30 * var(--u));
-  font-size: max(17px, calc(28 * var(--u)));
-  font-weight: 500;
-  line-height: 1.25;
-  letter-spacing: -0.02em;
+  flex: none;
+  padding: calc(40 * var(--u)) calc(40 * var(--u)) calc(38 * var(--u));
+  font-size: max(18px, calc(34 * var(--u)));
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
   color: var(--c-fg);
 }
 .bl-three figure {
-  height: calc(860 * var(--u));
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  width: calc(388 * var(--u));
+  margin-inline: auto;
   overflow: hidden;
-  border-radius: calc(28 * var(--u)) calc(28 * var(--u)) 0 0;
-  -webkit-mask-image: linear-gradient(180deg, #000 62%, transparent);
-  mask-image: linear-gradient(180deg, #000 62%, transparent);
+  border-radius: calc(32 * var(--u)) calc(32 * var(--u)) 0 0;
+  box-shadow: 0 0 calc(50 * var(--u)) rgba(0, 0, 0, 0.28);
 }
-.bl-three img {
+.bl-three li:nth-child(2) figure {
+  border-radius: 0 0 calc(32 * var(--u)) calc(32 * var(--u));
+}
+.bl-three img,
+.bl-three figure svg {
   width: 100%;
   height: auto;
 }
+.bl-three li:nth-child(2) :is(img, svg) {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+}
+.bl-three path {
+  stroke: #fff;
+  stroke-width: 7;
+  stroke-linecap: round;
+  stroke-dasharray: 0.1 26;
+}
+
 .bl-rew-p figure {
   overflow: hidden;
   border-radius: calc(28 * var(--u));
@@ -965,10 +982,7 @@
     --mono: 15px;
   }
   .bl-nav,
-  .bl-map,
-  .bl-pyr,
-  .bl-axis,
-  .bl-rows-h {
+  .bl-map {
     display: none;
   }
   .bl-col,
@@ -1327,70 +1341,64 @@
     line-height: 1.08;
   }
 
-  /* needs: one dotted line from anxious to calm, a ring per level filling as the passenger settles */
+  /* needs: each level under its own stretch of the pulse, quieter as it goes */
   .bl-needs {
-    display: block;
     padding-top: 34px;
   }
-  .bl-rows ol {
-    display: flex;
-    flex-direction: column-reverse;
+  .bl-axis {
+    gap: 12px;
+    font-size: 12px;
+    letter-spacing: 0.06em;
   }
-  .bl-rows::before,
-  .bl-rows::after {
-    display: block;
-    padding-left: 60px;
-    font: 500 12px/1 var(--font-mono);
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--c-ink);
-  }
-  .bl-rows::before {
-    content: "Anxious";
-    margin-bottom: 22px;
-  }
-  .bl-rows::after {
-    content: "Calm";
-  }
-  .bl-rows ol > li {
-    display: grid;
-    grid-template-columns: 44px 1fr;
-    align-items: start;
-    column-gap: 16px;
-    height: auto;
-    padding: 0 0 34px;
-  }
-  .bl-rows ol > li::before {
-    top: 50px;
-    bottom: 6px;
-    left: 21.5px;
-    right: auto;
-    width: 1px;
-    height: auto;
-    background: repeating-linear-gradient(180deg, rgba(255, 255, 255, 0.4) 0 2px, transparent 2px 6px);
-  }
-  .bl-rows ol > li + li::after {
+  .bl-num span {
     display: none;
   }
-  .bl-ring {
-    display: block;
+  .bl-needs ul::before {
+    display: none;
   }
-  .bl-ring text {
-    font-family: var(--font-mono);
+  .bl-needs > ol {
+    grid-template-columns: 1fr;
+    gap: 30px;
   }
-  .bl-rows h3 {
-    padding-top: 8px;
+  .bl-needs > ol > li {
+    display: grid;
+    grid-template-columns: 38px 1fr;
+    align-items: baseline;
+  }
+  .bl-needs > ol > li > :not(.bl-pulse) {
+    grid-column: 2;
+    margin-right: 0;
+  }
+  .bl-needs > ol > li > .bl-num {
+    grid-column: 1;
+    font-size: 13px;
+  }
+  .bl-pulse {
+    grid-column: 1 / -1;
+    justify-content: space-between;
+    height: calc(96px - var(--i) * 10px);
+    margin: 16px 0 calc(18px - var(--i) * 3px);
+  }
+  .bl-needs > ol > li + li .bl-pulse {
+    margin-top: 0;
+  }
+  .bl-pulse i {
+    width: 4px;
+  }
+  .bl-needs h3 {
+    margin-top: 0;
     font-size: 23px;
   }
-  .bl-rows p {
+  .bl-needs li > p {
+    min-height: 0;
     margin-top: 8px;
     font: 400 16px/1.5 var(--font-sans);
   }
-  .bl-rows ul {
-    grid-column: 2;
+  .bl-needs ul {
     margin-top: 12px;
-    font-size: 13.5px;
-    color: var(--c-ink);
+    padding-top: 0;
+    border: 0;
+    font: 400 13.5px/1.6 var(--font-mono);
   }
 
   /* opportunity map: stage by stage, a meter for where the passenger sits between anxious and calm */
@@ -1569,8 +1577,8 @@
   }
   .bl-three {
     display: flex;
-    gap: 14px;
-    margin: 32px -20px 0;
+    gap: 12px;
+    margin: 30px -20px 0;
     padding: 0 20px;
     overflow-x: auto;
     scroll-snap-type: x mandatory;
@@ -1581,17 +1589,23 @@
     display: none;
   }
   .bl-three li {
-    flex: 0 0 66%;
-    max-width: 290px;
+    flex: 0 0 80%;
+    max-width: 330px;
+    height: auto;
+    aspect-ratio: 468 / 850;
+    border-radius: 20px;
     scroll-snap-align: start;
   }
   .bl-three h3 {
-    margin-bottom: 14px;
+    padding: 20px 10% 18px;
+    font-size: 21px;
   }
   .bl-three figure {
-    height: auto;
-    aspect-ratio: 424 / 800;
-    border-radius: 20px 20px 0 0;
+    width: 80%;
+    border-radius: 22px 22px 0 0;
+  }
+  .bl-three li:nth-child(2) figure {
+    border-radius: 0 0 22px 22px;
   }
   .bl-rew {
     display: block;
@@ -1755,44 +1769,35 @@
   .bl-facts dd {
     font-size: 12px;
   }
-  .bl-rows h3 {
-    font-size: 17px;
-  }
-  .bl-rows p,
-  .bl-rows ul {
-    font-size: 11px;
-    line-height: 1.4;
-  }
-  .bl-rows p {
-    margin-top: 2px;
-  }
-  .bl-rows ol > li {
-    column-gap: 10px;
+  .bl-needs li > p {
+    min-height: 6em;
+    font-size: 11.5px;
   }
 }
 
 /* ================================================================== motion */
 @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
-  .bl-rule,
-  .bl-axis i {
+  .bl-rule {
     transition: transform 1.4s cubic-bezier(0.22, 1, 0.36, 1);
   }
   .bl-rule:not(.is-in) {
     transform: scaleX(0);
   }
-  .bl-needs:not(.is-in) .bl-axis i {
+  /* the pulse rises left to right, then keeps beating: fast and hard at the anxious end, barely at the calm */
+  .bl-needs .bl-pulse i {
     transform: scaleY(0);
+    animation:
+      bl-rise 0.8s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--t) * 1.5s) both paused,
+      bl-beat calc(0.75s + var(--t) * 3.2s) ease-in-out calc(var(--t) * 1.5s + 0.8s + var(--k) * 0.07s) infinite alternate paused;
   }
-  /* the pyramid builds from its base up, each row with its slab */
-  .bl-slab,
-  .bl-rows ol > li {
-    transition:
-      opacity 0.8s ease calc(var(--i) * 0.2s + 0.2s),
-      translate 0.9s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--i) * 0.2s + 0.2s);
+  .bl-needs.is-in .bl-pulse i {
+    animation-play-state: running;
   }
-  .bl-needs:not(.is-in) :is(.bl-slab, .bl-rows ol > li) {
+  .bl-needs > ol > li > :not(.bl-pulse) {
+    transition: opacity 0.8s ease calc(var(--i) * 0.3s + 0.3s);
+  }
+  .bl-needs:not(.is-in) > ol > li > :not(.bl-pulse) {
     opacity: 0;
-    translate: 0 14px;
   }
   /* the curve draws, its moments arriving along it, then the plane */
   .bl-curve {
@@ -1843,6 +1848,9 @@
   }
   .bl-close.is-scrub > span.on {
     opacity: 1;
+  }
+  .bl-three path {
+    animation: bl-walk 1.3s linear infinite;
   }
   .bl-shifts strong {
     transition: opacity 0.7s ease 0.9s;
@@ -1995,4 +2003,15 @@
   0%, 62% { opacity: 0; }
   66%, 98% { opacity: 1; }
   100% { opacity: 0; }
+}
+@keyframes bl-rise {
+  from { transform: scaleY(0); }
+  to { transform: scaleY(1); }
+}
+@keyframes bl-beat {
+  from { transform: scaleY(1); }
+  to { transform: scaleY(calc(0.5 + var(--t) * 0.35)); }
+}
+@keyframes bl-walk {
+  to { stroke-dashoffset: -26.1; }
 }
