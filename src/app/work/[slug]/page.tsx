@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
@@ -6,6 +5,7 @@ import type { CSSProperties, ReactNode } from "react";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { JsonLd } from "@/components/JsonLd";
+import { CaseImage } from "@/components/CaseImage";
 import { CaseReveal } from "@/components/CaseReveal";
 import { FootTone } from "@/components/FootTone";
 import { ArrowLink } from "@/components/ui";
@@ -59,7 +59,7 @@ const svg = (src: string) => src.endsWith(".svg");
 
 function Pic({ img, sizes, className = "", style }: { img: Img; sizes: string; className?: string; style?: CSSProperties }) {
   return (
-    <Image src={img.src} alt={img.alt} width={img.w} height={img.h} sizes={sizes} unoptimized={img.raw || svg(img.src)} className={className} style={style} />
+    <CaseImage src={img.src} alt={img.alt} width={img.w} height={img.h} sizes={sizes} unoptimized={img.raw || svg(img.src)} className={className} style={style} />
   );
 }
 
@@ -282,7 +282,7 @@ function BlockView({ b }: { b: Block }) {
           {b.items.map((q, i) => (
             <li key={i} data-rv className="flex flex-col overflow-hidden rounded-feature bg-[var(--c-deep)]">
               <div className="relative aspect-square">
-                <Image src={q.img.src} alt={q.img.alt} fill sizes="(min-width: 768px) 30vw, 92vw" className="object-cover" />
+                <CaseImage src={q.img.src} alt={q.img.alt} fill sizes="(min-width: 768px) 30vw, 92vw" className="object-cover" />
                 <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-b from-black/25 via-black/5 to-black/80" />
                 {q.who && (
                   <span className="absolute left-4 top-4 rounded-pill bg-black/35 px-3 py-1 font-mono text-xs uppercase tracking-[0.04em] text-white backdrop-blur-sm">
@@ -652,7 +652,7 @@ function BlockView({ b }: { b: Block }) {
           {b.items.map((p) => (
             <li key={p.name} data-rv className="flex flex-col">
               <div className="relative aspect-square overflow-hidden rounded-feature">
-                <Image src={p.img.src} alt={p.img.alt} fill sizes="(min-width: 768px) 30vw, 92vw" className="object-cover" />
+                <CaseImage src={p.img.src} alt={p.img.alt} fill sizes="(min-width: 768px) 30vw, 92vw" className="object-cover" />
                 <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-[var(--c-deep)]" />
                 <h4 className="absolute inset-x-0 bottom-0 p-[clamp(18px,1.8vw,28px)] text-h3 font-medium leading-[1.1] tracking-[-0.02em] text-white">{p.name}</h4>
               </div>
@@ -773,13 +773,13 @@ function BlockView({ b }: { b: Block }) {
     case "banner":
       return (
         <div data-rv="media" className="relative isolate overflow-hidden rounded-feature bg-[var(--c-deep)]">
-          {b.bg && <Image src={b.bg.src} alt="" fill unoptimized={b.bg.raw} sizes="(min-width: 1024px) 72vw, 100vw" className={`-z-10 object-cover ${b.shade ? "object-[50%_22%]" : ""}`} />}
+          {b.bg && <CaseImage src={b.bg.src} alt="" fill unoptimized={b.bg.raw} sizes="(min-width: 1024px) 72vw, 100vw" className={`-z-10 object-cover ${b.shade ? "object-[50%_22%]" : ""}`} />}
           {b.shade && <span aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-b from-black/45 via-black/50 to-black/75" />}
           {b.art ? (
             /* words left, the cut-out rising from the bottom-right corner */
             <div className="grid md:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
               <h3 className="px-[clamp(24px,4vw,80px)] pt-[clamp(40px,5vw,96px)] text-h3-md font-normal leading-[1.15] tracking-[-0.02em] text-white md:pb-[clamp(40px,5vw,96px)]">{b.text}</h3>
-              <Pic img={b.art} sizes="(min-width: 768px) 36vw, 70vw" className="ml-auto mt-auto h-auto w-[78%] md:w-full" />
+              <Pic img={b.art} sizes="(min-width: 768px) 46vw, 74vw" className="ml-auto mt-auto h-auto w-[78%] md:w-full" />
             </div>
           ) : (
           <div className="flex flex-col items-center px-6 py-[clamp(56px,7vw,128px)] text-center">

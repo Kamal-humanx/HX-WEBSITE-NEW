@@ -1,7 +1,6 @@
 "use client";
 
-import Image from "next/image";
-import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
+import { useCallback, useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 
 /**
  * The solution on phones: the desktop sets each point beside the part of the new home it describes; here
@@ -14,7 +13,7 @@ const SCREEN_W = 423;
 const SCREEN_H = 4004;
 const VIEW_H = 420; /* how much of the screen the window shows */
 
-export function AadhaarWalk({ points, src, alt }: { points: readonly WalkPoint[]; src: string; alt: string }) {
+export function AadhaarWalk({ points, screen }: { points: readonly WalkPoint[]; screen: ReactNode }) {
   const row = useRef<HTMLOListElement>(null);
   const [i, setI] = useState(0);
 
@@ -57,7 +56,7 @@ export function AadhaarWalk({ points, src, alt }: { points: readonly WalkPoint[]
       <div className="aa-walk-device">
         <div className="aa-walk-window" style={{ aspectRatio: `${SCREEN_W} / ${VIEW_H}` }}>
           <div className="aa-walk-screen" style={{ aspectRatio: `${SCREEN_W} / ${SCREEN_H}`, transform: `translateY(${(-top / SCREEN_H) * 100}%)` }}>
-            <Image unoptimized src={src} alt={alt} width={846} height={8008} sizes="92vw" className="h-full w-full" />
+            {screen}
             <span
               aria-hidden="true"
               className="aa-walk-spot"
