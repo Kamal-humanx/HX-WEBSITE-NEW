@@ -101,6 +101,7 @@ export function HeaderTheme() {
     if (!header) return;
     let raf = 0;
     let until = 0;
+    const phone = window.matchMedia("(max-width: 1023.98px)");
 
     /* the element's own ground at height y (its gradient or colour), if solid */
     const ownLuminance = (n: Element, y: number): number | null => {
@@ -160,7 +161,10 @@ export function HeaderTheme() {
         const m = tone?.match(/rgb\((\d+),(\d+),(\d+)\)/);
         if (m) lum = lumOf(+m[1], +m[2], +m[3]);
       }
-      const theme = lum === null ? "light" : lum < 0.45 ? "dark" : "light";
+      /* phones, dark case studies: the header keeps the first fold's dark look the whole way down, so a white
+         app screen passing beneath it doesn't flash it to white */
+      const hold = phone.matches && document.querySelector('.case-page[data-mode="dark"]') !== null;
+      const theme = hold ? "dark" : lum === null ? "light" : lum < 0.45 ? "dark" : "light";
       if (header.dataset.theme !== theme) header.dataset.theme = theme;
       const scrolled = window.scrollY > 8 ? "true" : "false";
       if (header.dataset.scrolled !== scrolled) header.dataset.scrolled = scrolled;

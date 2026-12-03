@@ -20,7 +20,7 @@ const CLOSE_ENOUGH = 0.985;
 const all = process.argv.includes("--all");
 
 /* the images the case study pages use: named in their content or components */
-const text = ["src/content/caseStudies.ts", "src/components/work/AadhaarCase.tsx"].map((f) => fs.readFileSync(f, "utf8")).join("\n");
+const text = ["src/content/caseStudies.ts", "src/components/work/AadhaarCase.tsx", "src/components/work/BialCase.tsx"].map((f) => fs.readFileSync(f, "utf8")).join("\n");
 const files = fs
   .readdirSync(ROOT, { recursive: true })
   .map(String)

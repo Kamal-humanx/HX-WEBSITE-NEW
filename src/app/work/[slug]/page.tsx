@@ -16,7 +16,9 @@ import { ORG_ID, TWITTER_HANDLE, absoluteUrl } from "@/lib/seo";
    by each case's own theme: every colour below reads a --c-* variable set from caseStudies.ts. */
 
 export function generateStaticParams() {
-  return CASE_STUDIES.map((c) => ({ slug: c.slug }));
+  /* BIAL has a route of its own (work/bengaluru-international-airport); its entry stays for the sitemap, the
+     Markdown version and the next-project links */
+  return CASE_STUDIES.filter((c) => c.slug !== "bengaluru-international-airport").map((c) => ({ slug: c.slug }));
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {

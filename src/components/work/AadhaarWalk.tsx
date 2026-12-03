@@ -5,7 +5,8 @@ import { useCallback, useEffect, useRef, useState, type CSSProperties, type Reac
 /**
  * The solution on phones: the desktop sets each point beside the part of the new home it describes; here
  * one screen stays put and the points are cards swiped beneath it. Each swipe pans the screen to its
- * part and lights that part, dimming the rest. Regions are in the long screen's own px (423 × 4004).
+ * part and lights that part, dimming the rest. Regions are in the long screen's own px (myAadhaar's is
+ * 423 × 4004; other cases pass theirs as `size`).
  */
 export type WalkPoint = { t: string; b: string; x: number; y: number; w: number; h: number };
 
@@ -13,7 +14,8 @@ const SCREEN_W = 423;
 const SCREEN_H = 4004;
 const VIEW_H = 420; /* how much of the screen the window shows */
 
-export function AadhaarWalk({ points, screen }: { points: readonly WalkPoint[]; screen: ReactNode }) {
+export function AadhaarWalk({ points, screen, size = [SCREEN_W, SCREEN_H] }: { points: readonly WalkPoint[]; screen: ReactNode; size?: readonly [number, number] }) {
+  const [screenW, screenH] = size;
   const row = useRef<HTMLOListElement>(null);
   const [i, setI] = useState(0);
 
@@ -49,23 +51,23 @@ export function AadhaarWalk({ points, screen }: { points: readonly WalkPoint[]; 
 
   const p = points[i];
   /* the lit part sits in the middle of the window, short of running past either end of the screen */
-  const top = Math.max(0, Math.min(SCREEN_H - VIEW_H, p.y + p.h / 2 - VIEW_H / 2));
+  const top = Math.max(0, Math.min(screenH - VIEW_H, p.y + p.h / 2 - VIEW_H / 2));
 
   return (
     <div className="aa-walk lg:hidden">
       <div className="aa-walk-device">
-        <div className="aa-walk-window" style={{ aspectRatio: `${SCREEN_W} / ${VIEW_H}` }}>
-          <div className="aa-walk-screen" style={{ aspectRatio: `${SCREEN_W} / ${SCREEN_H}`, transform: `translateY(${(-top / SCREEN_H) * 100}%)` }}>
+        <div className="aa-walk-window" style={{ aspectRatio: `${screenW} / ${VIEW_H}` }}>
+          <div className="aa-walk-screen" style={{ aspectRatio: `${screenW} / ${screenH}`, transform: `translateY(${(-top / screenH) * 100}%)` }}>
             {screen}
             <span
               aria-hidden="true"
               className="aa-walk-spot"
               style={
                 {
-                  left: `${(p.x / SCREEN_W) * 100}%`,
-                  top: `${(p.y / SCREEN_H) * 100}%`,
-                  width: `${(p.w / SCREEN_W) * 100}%`,
-                  height: `${(p.h / SCREEN_H) * 100}%`,
+                  left: `${(p.x / screenW) * 100}%`,
+                  top: `${(p.y / screenH) * 100}%`,
+                  width: `${(p.w / screenW) * 100}%`,
+                  height: `${(p.h / screenH) * 100}%`,
                 } as CSSProperties
               }
             />
