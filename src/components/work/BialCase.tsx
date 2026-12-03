@@ -1,5 +1,5 @@
 import Link from "next/link";
-import type { CSSProperties } from "react";
+import { Fragment, type CSSProperties } from "react";
 import { CaseImage } from "@/components/CaseImage";
 import { AadhaarWalk } from "@/components/work/AadhaarWalk";
 import { CaseChapterNav } from "@/components/work/CaseChapterNav";
@@ -84,6 +84,7 @@ const FEATURES = [
 ] as const;
 
 const SHIFTS = [["Digital Asset", "Airport Infra"], ["Feature Centric", "User Outcome Centric"], ["Set of Features", "Connected Journeys"]] as const;
+const CLOSING = ["Having", "created", "this", "foundation,", "the", "HumanX", "team", "continues", "to", "partner", "with", "BLR,", "building", "it", "into", "a", "category benchmark", "and", "adding", "more", "features."];
 const CHEV = ["#4a4744", "#5c5049", "#6f584a", "#855f47", "#995f3d", "#ad6136", "#c3642b", "#d96c23", "#e66916", "#f36609"];
 
 /* ---------------------------------------------------------------- charts */
@@ -493,8 +494,13 @@ export function BialCase() {
             </li>
           ))}
         </ul>
-        <p data-rv className="bl-close">
-          Having created this foundation, the HumanX team continues to partner with BLR, <span>building it into a category benchmark and adding more features.</span>
+        {/* lights up word by word as it scrolls in (AadhaarMotion) */}
+        <p className="bl-close" data-scrub>
+          {CLOSING.map((w, i) => (
+            <Fragment key={i}>
+              <span className={w === "category benchmark" ? "bl-hot" : undefined}>{w}</span>{" "}
+            </Fragment>
+          ))}
         </p>
       </section>
 
