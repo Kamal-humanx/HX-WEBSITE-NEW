@@ -8,7 +8,7 @@ import { useCallback, useEffect, useRef, useState, type CSSProperties, type Reac
  * part and lights that part, dimming the rest. Regions are in the long screen's own px (myAadhaar's is
  * 423 × 4004; other cases pass theirs as `size`).
  */
-export type WalkPoint = { t: string; b: string; x: number; y: number; w: number; h: number };
+export type WalkPoint = { t: string; b: string; x: number; y: number; w: number; h: number; alt?: ReactNode };
 
 const SCREEN_W = 423;
 const SCREEN_H = 4004;
@@ -72,6 +72,8 @@ export function AadhaarWalk({ points, screen, size = [SCREEN_W, SCREEN_H] }: { p
               }
             />
           </div>
+          {/* a point with a screen of its own fades it in over the long one */}
+          {points.map((pt, n) => pt.alt && <div key={pt.t} aria-hidden="true" className="aa-walk-alt" data-on={n === i ? "" : undefined}>{pt.alt}</div>)}
         </div>
       </div>
       <ol ref={row} className="aa-walk-row" tabIndex={0} aria-label="What changed, point by point">

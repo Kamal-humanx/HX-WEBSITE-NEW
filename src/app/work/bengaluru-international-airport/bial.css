@@ -938,6 +938,21 @@
   border-radius: 26px 26px 0 0;
   background: #fff;
 }
+.bl .aa-walk-alt {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: #0d0d10;
+  opacity: 0;
+  transition: opacity 0.45s ease;
+}
+.bl .aa-walk-alt[data-on] {
+  opacity: 1;
+}
+/* the lock screen from its clock down through the two nudges */
+.bl .aa-walk-alt img {
+  translate: 0 -14%;
+}
 .bl .aa-walk-screen {
   position: absolute;
   top: 0;
@@ -1125,7 +1140,7 @@
     padding: 18px 10px 18px 0;
     border-bottom: 1px solid var(--c-line);
   }
-  .bl-stats > div:last-child {
+  .bl-stats > div:nth-child(n + 3):last-child {
     padding-left: 18px;
     border-left: 1px solid var(--c-line);
   }
@@ -1348,9 +1363,42 @@
     padding-top: 34px;
   }
   .bl-axis {
-    gap: 12px;
+    display: block;
     font-size: 12px;
-    letter-spacing: 0.06em;
+    letter-spacing: 0.14em;
+  }
+  .bl-axis em,
+  .bl-axis em + span {
+    display: none;
+  }
+  .bl-needs .bl-pulse {
+    display: none;
+  }
+  .bl-needs > ol {
+    position: relative;
+    margin-top: 18px;
+    padding: 6px 0 40px;
+  }
+  /* the anxiety axis itself: orange where it races, to violet where it rests */
+  .bl-needs > ol::before {
+    content: "";
+    position: absolute;
+    left: 15px;
+    top: 0;
+    bottom: 28px;
+    width: 2px;
+    border-radius: 2px;
+    background: linear-gradient(#f07412, #ff91d7 40%, #8f5cf0);
+  }
+  .bl-needs > ol::after {
+    content: "Calm";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    font: 500 12px/1 var(--font-mono);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #b79be6;
   }
   .bl-num span {
     display: none;
@@ -1364,16 +1412,41 @@
   }
   .bl-needs > ol > li {
     display: grid;
-    grid-template-columns: 38px 1fr;
+    grid-template-columns: 50px 1fr;
     align-items: baseline;
   }
   .bl-needs > ol > li > :not(.bl-pulse) {
     grid-column: 2;
     margin-right: 0;
   }
+  /* each level a stop on the axis, coloured by where it sits */
   .bl-needs > ol > li > .bl-num {
     grid-column: 1;
-    font-size: 13px;
+    grid-row: 1 / span 3;
+    align-self: start;
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    margin-top: -2px;
+    border: 1.5px solid var(--dot);
+    border-radius: 50%;
+    background: #111;
+    font-size: 12px;
+    letter-spacing: 0;
+    color: var(--c-fg);
+  }
+  .bl-needs > ol > li:nth-child(1) {
+    --dot: #f07412;
+  }
+  .bl-needs > ol > li:nth-child(2) {
+    --dot: #ff91d7;
+  }
+  .bl-needs > ol > li:nth-child(3) {
+    --dot: #c27df0;
+  }
+  .bl-needs > ol > li:nth-child(4) {
+    --dot: #8f5cf0;
   }
   .bl-pulse {
     grid-column: 1 / -1;
@@ -1388,7 +1461,7 @@
     width: 4px;
   }
   .bl-needs h3 {
-    margin-top: 0;
+    margin-top: 2px;
     font-size: 23px;
   }
   .bl-needs li > p {
@@ -1466,18 +1539,6 @@
     border-radius: 3px;
     background: linear-gradient(90deg, #55397e, #a77bf3);
   }
-  .bl-down i::after {
-    content: "";
-    position: absolute;
-    left: var(--p);
-    top: 50%;
-    width: 11px;
-    height: 11px;
-    border-radius: 50%;
-    background: #c9a9ff;
-    box-shadow: 0 0 0 5px rgba(136, 60, 255, 0.3);
-    translate: -50% -50%;
-  }
 
   /* features: one screen stays put, its points swiped beneath it (myAadhaar's walkthrough) */
   .bl-grad {
@@ -1488,10 +1549,6 @@
   .bl-feat {
     display: none;
   }
-  .bl-axes > .bl-note {
-    width: auto;
-    margin: 0;
-  }
   .bl-note h3 {
     font-size: 23px;
   }
@@ -1499,27 +1556,9 @@
     margin-top: 6px;
     font-size: 16.5px;
   }
-  .bl-axes > .bl-note {
-    position: static;
-  }
+  /* the walkthrough carries it as its last point */
   .bl-axes {
-    margin-top: 72px;
-  }
-  /* the two nudges, close up */
-  .bl-axes figure {
-    position: relative;
-    width: auto;
-    height: auto;
-    aspect-ratio: 424 / 262;
-    margin: 22px 0 0;
-    border-radius: 18px;
-    -webkit-mask-image: none;
-    mask-image: none;
-  }
-  .bl-axes figure img {
-    position: absolute;
-    inset: 0 auto auto 0;
-    translate: 0 -37%;
+    display: none;
   }
 
   .bl-band {
@@ -1575,31 +1614,37 @@
   .bl-big {
     max-width: none;
     font-size: min(5.6vw, 26px);
-    text-wrap: pretty;
+    text-align: center;
+    text-wrap: balance;
   }
+  /* each card swipes to the middle of the screen */
   .bl-three {
+    --card: min(80%, 330px);
     display: flex;
     gap: 12px;
     margin: 30px -20px 0;
-    padding: 0 20px;
     overflow-x: auto;
     scroll-snap-type: x mandatory;
-    scroll-padding-inline: 20px;
     scrollbar-width: none;
+  }
+  .bl-three::before,
+  .bl-three::after {
+    content: "";
+    flex: 0 0 calc((100% - var(--card)) / 2 - 12px);
   }
   .bl-three::-webkit-scrollbar {
     display: none;
   }
   .bl-three li {
-    flex: 0 0 80%;
-    max-width: 330px;
+    flex: 0 0 var(--card);
     height: auto;
     aspect-ratio: 468 / 850;
     border-radius: 20px;
-    scroll-snap-align: start;
+    scroll-snap-align: center;
   }
   .bl-three h3 {
     padding: 20px 10% 18px;
+    text-align: center;
     font-size: 21px;
   }
   .bl-three figure {
@@ -2016,4 +2061,59 @@
 }
 @keyframes bl-walk {
   to { stroke-dashoffset: -26.1; }
+}
+
+/* ---------- wide screens: each row's own content sets its edges, so it sits centred on the page ---------- */
+@media (min-width: 1024px) {
+  /* the four needs: gaps between, none after the last, so its words and line reach the right edge too */
+  .bl-needs > ol {
+    column-gap: calc(36 * var(--u));
+  }
+  .bl-needs > ol > li > :not(.bl-pulse) {
+    margin-right: 0;
+  }
+  /* the pulse stays one unbroken line across the gaps */
+  .bl-needs > ol > li:not(:last-child) .bl-pulse {
+    margin-right: calc(-36 * var(--u));
+  }
+  /* the numbers' notes on one line, the pair against the right edge */
+  .bl-stats {
+    width: max-content;
+  }
+  .bl-stats > div {
+    grid-template-columns: auto auto;
+    column-gap: calc(28 * var(--u));
+  }
+  .bl-stats dd {
+    min-width: 4ch;
+  }
+  .bl-stats dt {
+    white-space: nowrap;
+  }
+  /* the three phones inside the column, not past it */
+  .bl-rew {
+    grid-template-columns: calc(360 * var(--u)) 1fr;
+  }
+  .bl-rew .bl-note {
+    width: calc(340 * var(--u));
+  }
+  .bl-rew-p {
+    gap: calc(40 * var(--u));
+    justify-self: end;
+  }
+  .bl-rew-p figure {
+    width: calc(329 * var(--u));
+  }
+  .bl-rew-p figure:nth-child(2) {
+    width: calc(370 * var(--u));
+  }
+  /* each shift: from at the left edge, the arrows in the middle, to at the right edge */
+  .bl-shifts li {
+    grid-template-columns: 1fr calc(273 * var(--u)) 1fr;
+    column-gap: calc(48 * var(--u));
+  }
+  .bl-shifts strong {
+    padding-left: 0;
+    text-align: end;
+  }
 }

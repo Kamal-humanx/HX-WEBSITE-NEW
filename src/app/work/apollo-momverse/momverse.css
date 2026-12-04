@@ -2430,3 +2430,14 @@
   28%, 92% { translate: 1.05em 0; }
   100% { translate: 0 0; }
 }
+
+/* ---------- wide screens: each shift from at the left edge, arrows in the middle, to at the right edge ---------- */
+@media (min-width: 1024px) {
+  .mo-shifts li {
+    grid-template-columns: 1fr calc(273 * var(--u)) 1fr;
+    column-gap: calc(48 * var(--u));
+  }
+  .mo-shifts strong {
+    text-align: end;
+  }
+}

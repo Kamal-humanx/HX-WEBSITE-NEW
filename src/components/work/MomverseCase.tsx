@@ -19,13 +19,12 @@ type V = CSSProperties & Record<`--${string}`, string | number>;
 
 const NAV = [
   { id: "overview", label: "Overview" },
-  { id: "goal", label: "Goal" },
-  { id: "voice", label: "Discovery" },
-  { id: "pillars", label: "Pillars" },
-  { id: "personalise", label: "Personalise" },
-  { id: "credibility", label: "Credibility" },
-  { id: "consumable", label: "Content" },
-  { id: "shifts", label: "Shifts" },
+  { id: "challenge", label: "Challenge" },
+  { id: "discovery", label: "Discovery" },
+  { id: "insight", label: "Insight" },
+  { id: "strategy", label: "Strategy" },
+  { id: "solution", label: "Solution" },
+  { id: "impact", label: "Impact" },
 ];
 
 /* from the live page: "on phone and web" (its hero), UI/UX and development (its testimonial) */
@@ -218,7 +217,7 @@ export function MomverseCase() {
         </section>
 
         {/* =================== Goal =================== */}
-        <section id="goal" aria-labelledby="t-goal" className="mo-col mo-sec">
+        <section id="challenge" aria-labelledby="t-goal" className="mo-col mo-sec">
           <h2 id="t-goal" data-rv className="mo-h2">Goal</h2>
           <ol className="mo-goals">
             <li data-rv><span>01</span><p><b>Reduce anxiety</b> of users at every stage of motherhood</p></li>
@@ -227,7 +226,7 @@ export function MomverseCase() {
         </section>
 
         {/* =================== Voice of the user =================== */}
-        <section id="voice" aria-labelledby="t-voice" className="mo-col mo-sec">
+        <section id="discovery" aria-labelledby="t-voice" className="mo-col mo-sec">
           <div className="mo-head mo-head-v">
             <h2 id="t-voice" data-rv className="mo-h2">Voice of the User</h2>
             <p data-rv className="mo-mono">We reached out to women in different stages of motherhood to understand the issues they face.</p>
@@ -245,7 +244,7 @@ export function MomverseCase() {
           </ol>
         </section>
 
-        <section aria-labelledby="t-get" className="mo-col mo-sec">
+        <section id="insight" aria-labelledby="t-get" className="mo-col mo-sec">
           <h2 id="t-get" data-rv className="mo-h2">How do we get there?</h2>
           <div className="mo-rule" data-in="" />
           <div className="mo-two">
@@ -271,7 +270,7 @@ export function MomverseCase() {
         </section>
 
         {/* =================== Pillars =================== */}
-        <section id="pillars" aria-labelledby="t-pil" className="mo-col mo-sec">
+        <section id="strategy" aria-labelledby="t-pil" className="mo-col mo-sec">
           <div className="mo-head">
             <h2 id="t-pil" data-rv className="mo-h2">The 3 pillars of Apollo Momverse</h2>
             <p data-rv className="mo-mono">We followed these pillars while designing the platform that would be applicable across multiple stages of motherhood.</p>
@@ -291,7 +290,6 @@ export function MomverseCase() {
           </ol>
         </section>
 
-      </div>
 
       {/* =================== Every step of the way: the app's own stages, round its pregnancy ring =================== */}
       <section aria-labelledby="t-step" className="mo-stages" data-in="">
@@ -303,9 +301,8 @@ export function MomverseCase() {
         </div>
       </section>
 
-      <div className="mo-body">
         {/* =================== Personalise =================== */}
-        <section id="personalise" aria-labelledby="t-per" className="mo-col mo-sec">
+        <section id="solution" aria-labelledby="t-per" className="mo-col mo-sec">
           <Chapter id="t-per">personalise the experience</Chapter>
           <Long
             f="home-long.webp" w={1080} h={4185}
@@ -317,7 +314,6 @@ export function MomverseCase() {
             ]}
           />
         </section>
-      </div>
 
       {/* =================== Web stories: the story's own photograph, grown to the page =================== */}
       <section aria-labelledby="t-story" className="mo-story" data-in="">
@@ -357,7 +353,6 @@ export function MomverseCase() {
         </ul>
       </section>
 
-      <div className="mo-body">
         {/* =================== Credibility =================== */}
         <section id="credibility" aria-labelledby="t-cre" className="mo-col mo-sec">
           <Chapter id="t-cre">enhance credibility</Chapter>
@@ -377,7 +372,6 @@ export function MomverseCase() {
           />
         </section>
 
-      </div>
 
       <section aria-labelledby="t-com" className="mo-comm">
         <div className="mo-col">
@@ -424,7 +418,6 @@ export function MomverseCase() {
         </div>
       </section>
 
-      <div className="mo-body">
 
         {/* =================== Consumable =================== */}
         <section id="consumable" aria-labelledby="t-con" className="mo-col mo-sec">
@@ -462,7 +455,7 @@ export function MomverseCase() {
         </section>
 
         {/* =================== Desired shifts =================== */}
-        <section id="shifts" aria-labelledby="t-shift" className="mo-col mo-sec">
+        <section id="impact" aria-labelledby="t-shift" className="mo-col mo-sec">
           <h2 id="t-shift" data-rv className="mo-h2">Desired Shifts</h2>
           <ul className="mo-shifts">
             {SHIFTS.map(([a, b]) => (

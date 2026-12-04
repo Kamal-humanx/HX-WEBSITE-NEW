@@ -20,12 +20,12 @@ type V = CSSProperties & Record<`--${string}`, string | number>;
 
 const NAV = [
   { id: "overview", label: "Overview" },
-  { id: "goal", label: "Goal" },
+  { id: "challenge", label: "Challenge" },
   { id: "discovery", label: "Discovery" },
-  { id: "needs", label: "Needs" },
-  { id: "opportunity", label: "Opportunity" },
-  { id: "features", label: "Features" },
-  { id: "shifts", label: "Key Shifts" },
+  { id: "insight", label: "Insight" },
+  { id: "strategy", label: "Strategy" },
+  { id: "solution", label: "Solution" },
+  { id: "impact", label: "Impact" },
 ];
 
 /* said on the live page: the client, the app, and what HumanX did (airport intercepts, the app, the communication) */
@@ -36,12 +36,10 @@ const FACTS = [
   ["Services", "Research · App design · Communication"],
 ] as const;
 
-/* the first two from the intro; the last two counted on the page's own charts */
+/* from the intro; the passenger mark as the user gave it */
 const STATS = [
   { n: "2008", l: "BLR launched operations" },
-  { n: "30M", l: "Passenger mark crossed", count: 30, suf: "M" },
-  { n: "4", l: "Levels in the Airport Hierarchy of Needs", count: 4 },
-  { n: "7", l: "Interventions on the Opportunity Map", count: 7 },
+  { n: "44.5M", l: "Passenger mark crossed", count: 44.5, dec: 1, suf: "M" },
 ] as const;
 
 const VOICES = [
@@ -284,7 +282,7 @@ export function BialCase() {
           <dl className="bl-stats">
             {STATS.map((s) => (
               <div key={s.n} data-rv>
-                <dd data-count={"count" in s ? s.count : undefined} data-suf={"suf" in s ? s.suf : undefined}>{s.n}</dd>
+                <dd data-count={"count" in s ? s.count : undefined} data-dec={"dec" in s ? s.dec : undefined} data-suf={"suf" in s ? s.suf : undefined}>{s.n}</dd>
                 <dt>{s.l}</dt>
               </div>
             ))}
@@ -301,7 +299,7 @@ export function BialCase() {
         </section>
 
         {/* =================== Goal =================== */}
-        <section id="goal" aria-labelledby="t-goal" className="bl-col bl-sec">
+        <section id="challenge" aria-labelledby="t-goal" className="bl-col bl-sec">
           <h2 id="t-goal" data-rv className="bl-h2">Goal</h2>
           <div className="bl-panel">
           <Journey />
@@ -344,7 +342,7 @@ export function BialCase() {
         </section>
 
         {/* =================== Hierarchy of needs =================== */}
-        <section id="needs" aria-labelledby="t-needs" className="bl-col bl-sec">
+        <section id="insight" aria-labelledby="t-needs" className="bl-col bl-sec">
           <div className="bl-head">
             <h2 id="t-needs" data-rv className="bl-h2">Airport Hierarchy of Needs</h2>
             <p data-rv className="bl-mono">Armed with these insights, it became clear that not all airport needs are equal and they progress on an anxiety axis. Against each need was a feature that would help solve that particular passenger challenge.</p>
@@ -366,7 +364,7 @@ export function BialCase() {
         </section>
 
         {/* =================== Opportunity map =================== */}
-        <section id="opportunity" aria-labelledby="t-opp" className="bl-col bl-sec">
+        <section id="strategy" aria-labelledby="t-opp" className="bl-col bl-sec">
           <div className="bl-head">
             <h2 id="t-opp" data-rv className="bl-h2">Opportunity Map</h2>
             <p data-rv className="bl-mono">We then mapped the passenger’s journey from Home to Gate and unlocked opportunities and interventions, and identified key moments of truth that shaped the outcomes.</p>
@@ -379,7 +377,7 @@ export function BialCase() {
         </section>
 
         {/* =================== Features =================== */}
-        <section id="features" aria-labelledby="t-feat" className="bl-col bl-sec">
+        <section id="solution" aria-labelledby="t-feat" className="bl-col bl-sec">
           <h2 id="t-feat" data-rv className="bl-grad">Features that<br /> deliver outcomes</h2>
           <div className="bl-feat">
             <figure data-rv><CaseImage src={`${B}/features-2026.webp`} width={848} height={3482} alt="Pulse home screen: flight card, quick actions including Reserve Security Slot, Explore & Book with Airport Cabs, Airport Amenities and Book your Flights" sizes="(min-width: 1024px) 23vw, 92vw" /></figure>
@@ -397,7 +395,11 @@ export function BialCase() {
           {/* phones: one screen, the points swiped beneath it */}
           <AadhaarWalk
             size={[424, 1741]}
-            points={FEATURES.map(({ t, b, box: [x, y, w, h] }) => ({ t, b, x, y, w, h }))}
+            points={[
+              ...FEATURES.map(({ t, b, box: [x, y, w, h] }) => ({ t, b, x, y, w, h })),
+              /* the last point changes screens: the lock screen, its nudges */
+              { t: "3 Axes of Personalisation", b: "Personalised nudges based on who the passenger is, their location and time until flight.", x: 0, y: 0, w: 0, h: 0, alt: <CaseImage src={`${B}/personalisation.webp`} width={736} height={1640} alt="" sizes="92vw" className="block h-auto w-full" /> },
+            ]}
             screen={<CaseImage src={`${B}/features-2026.webp`} width={848} height={3482} alt="Pulse home screen" sizes="92vw" className="block h-auto w-full" />}
           />
           <div className="bl-axes">
@@ -408,7 +410,6 @@ export function BialCase() {
             <figure data-rv><CaseImage src={`${B}/personalisation.webp`} width={736} height={1640} alt="Pulse nudges on a lock screen, personalised to the passenger, their location and time to flight" sizes="(min-width: 1024px) 23vw, 70vw" /></figure>
           </div>
         </section>
-      </div>
 
       {/* =================== Everything else =================== */}
       <section aria-labelledby="t-else" className="bl-band">
@@ -471,7 +472,7 @@ export function BialCase() {
       </section>
 
       {/* =================== Key shifts =================== */}
-      <section id="shifts" aria-labelledby="t-shift" className="bl-col bl-sec">
+      <section id="impact" aria-labelledby="t-shift" className="bl-col bl-sec">
         <div className="bl-head">
           <h2 id="t-shift" data-rv className="bl-h2">Key Shifts</h2>
           <p data-rv className="bl-mono">Beyond just rethinking the digital assets, our team influenced the internal approach to digital CX leading to certain key shifts:</p>
@@ -497,6 +498,9 @@ export function BialCase() {
           ))}
         </p>
       </section>
+
+      {/* the chapters run beside everything up to here */}
+      </div>
 
       {/* =================== Next project =================== */}
       <section aria-labelledby="t-next" className="bl-col bl-next">
