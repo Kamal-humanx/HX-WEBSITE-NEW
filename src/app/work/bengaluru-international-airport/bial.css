@@ -601,7 +601,7 @@
 .bl-axes figure {
   height: calc(935 * var(--u));
 }
-.bl-vpulse {
+.bl-ecg {
   display: none;
 }
 .bl-axes-l {
@@ -1396,28 +1396,6 @@
   .bl-needs .bl-pulse {
     display: none;
   }
-  /* the pulse on its side down the left: long, uneven bars where the passenger is anxious, short and even where calm */
-  .bl-needs {
-    display: grid;
-    grid-template-columns: 46px 1fr;
-  }
-  .bl-needs > .bl-axis {
-    grid-column: 1 / -1;
-  }
-  .bl-vpulse {
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    align-items: center;
-    width: 34px;
-    margin: 18px 0 6px;
-  }
-  .bl-vpulse i {
-    width: max(3px, var(--h));
-    height: 3px;
-    border-radius: 3px;
-    background: color-mix(in oklab, color-mix(in oklab, #f07412, #ff91d7 calc(min(1, var(--t) * 2.4) * 100%)), #8f5cf0 calc(max(0, (var(--t) - 0.36) / 0.64) * 100%));
-  }
   .bl-needs > ol {
     grid-template-columns: 1fr;
     gap: 38px;
@@ -1432,8 +1410,8 @@
   }
   .bl-needs::after {
     content: "Calm";
-    grid-column: 1 / -1;
-    margin-top: 12px;
+    display: block;
+    margin-top: 26px;
     font: 500 12px/1 var(--font-mono);
     letter-spacing: 0.14em;
     text-transform: uppercase;
@@ -1441,6 +1419,35 @@
   }
   .bl-needs > ol > li {
     display: block;
+  }
+  /* each level's trace, its colour from anxious orange to calm violet */
+  .bl-ecg {
+    display: block;
+    width: 100%;
+    height: 52px;
+    margin-bottom: 12px;
+    overflow: visible;
+  }
+  .bl-ecg path {
+    fill: none;
+    stroke: var(--ecg);
+    stroke-width: 2;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+    vector-effect: non-scaling-stroke;
+    filter: drop-shadow(0 0 5px color-mix(in oklab, var(--ecg), transparent 45%));
+  }
+  .bl-needs > ol > li:nth-child(1) {
+    --ecg: #f07412;
+  }
+  .bl-needs > ol > li:nth-child(2) {
+    --ecg: #ff91d7;
+  }
+  .bl-needs > ol > li:nth-child(3) {
+    --ecg: #c27df0;
+  }
+  .bl-needs > ol > li:nth-child(4) {
+    --ecg: #8f5cf0;
   }
   .bl-needs > ol > li > .bl-num {
     display: block;
@@ -1817,6 +1824,14 @@
 
 /* ================================================================== motion */
 @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .bl-ecg path {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    transition: stroke-dashoffset 1.6s cubic-bezier(0.45, 0, 0.2, 1) calc(var(--i) * 0.25s);
+  }
+  .bl-needs.is-in .bl-ecg path {
+    stroke-dashoffset: 0;
+  }
   .bl-rule {
     transition: transform 1.4s cubic-bezier(0.22, 1, 0.36, 1);
   }

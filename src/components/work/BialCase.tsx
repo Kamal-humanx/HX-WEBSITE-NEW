@@ -229,6 +229,23 @@ function Journey() {
   );
 }
 
+/* phones: each level as a heart-rate trace, fast, tall and spiky where the passenger is anxious, slow and nearly
+   flat where they are calm. An illustration of the axis, like the pulse on desktop, not measured data. */
+function Ecg({ n }: { n: number }) {
+  const W = 340, mid = 26;
+  const beats = [5, 4, 3, 2][n - 1], amp = [1, 0.66, 0.38, 0.14][n - 1], L = W / beats;
+  let d = `M0 ${mid}`;
+  for (let b = 0; b < beats; b++) {
+    const x = b * L, a = (f: number) => (x + f * L).toFixed(1), y = (v: number) => (mid - v * amp).toFixed(1);
+    d += `L${a(0.34)} ${mid}Q${a(0.39)} ${y(4)} ${a(0.44)} ${mid}L${a(0.5)} ${y(-5)}L${a(0.55)} ${y(23)}L${a(0.6)} ${y(-12)}L${a(0.64)} ${mid}Q${a(0.74)} ${y(7)} ${a(0.82)} ${mid}`;
+  }
+  return (
+    <svg viewBox={`0 0 ${W} 52`} preserveAspectRatio="none" aria-hidden="true" className="bl-ecg">
+      <path d={`${d}L${W} ${mid}`} pathLength={1} />
+    </svg>
+  );
+}
+
 /* ---------------------------------------------------------------- page */
 
 export function BialCase() {
@@ -350,12 +367,11 @@ export function BialCase() {
           </div>
           <div className="bl-needs" data-in="">
             <p aria-hidden="true" className="bl-axis"><span>Anxious</span><em>Anxiety axis</em><span>Calm</span></p>
-            {/* phones: the same pulse turned on its side, down beside the levels, settling as it goes */}
-            <PulseBars className="bl-vpulse" />
             <ol>
               {[...NEEDS].reverse().map((r) => (
                 <li key={r.t} style={{ "--i": r.n - 1 } as V}>
                   <PulseBars from={r.n - 1} />
+                  <Ecg n={r.n} />
                   <span className="bl-num">0{r.n}<span>Outcome</span></span>
                   <h3>{r.t}</h3>
                   <p>{r.b}</p>
