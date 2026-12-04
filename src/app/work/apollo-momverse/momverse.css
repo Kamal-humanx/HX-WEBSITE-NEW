@@ -2438,3 +2438,21 @@
     column-gap: calc(48 * var(--u));
   }
 }
+
+/* ---------- wide screens: each pillar's words centred under its picture ---------- */
+@media (min-width: 1024px) {
+  .mo-pillars > li {
+    text-align: center;
+  }
+  .mo-pillars figure {
+    margin-inline: auto;
+  }
+  .mo-pillars h3 {
+    text-wrap: balance;
+  }
+  .mo-pillars h3 + p {
+    max-width: 22em;
+    margin-inline: auto;
+    text-wrap: balance;
+  }
+}
