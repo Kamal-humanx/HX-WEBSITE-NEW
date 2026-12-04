@@ -16,9 +16,9 @@ import { ORG_ID, TWITTER_HANDLE, absoluteUrl } from "@/lib/seo";
    by each case's own theme: every colour below reads a --c-* variable set from caseStudies.ts. */
 
 export function generateStaticParams() {
-  /* BIAL and Apollo Momverse have routes of their own (work/<slug>); their entries stay for the sitemap, the
+  /* BIAL, Apollo Momverse and Quickplay have routes of their own (work/<slug>); their entries stay for the sitemap, the
      Markdown version and the next-project links */
-  return CASE_STUDIES.filter((c) => !["bengaluru-international-airport", "apollo-momverse"].includes(c.slug)).map((c) => ({ slug: c.slug }));
+  return CASE_STUDIES.filter((c) => !["bengaluru-international-airport", "apollo-momverse", "quickplay"].includes(c.slug)).map((c) => ({ slug: c.slug }));
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {

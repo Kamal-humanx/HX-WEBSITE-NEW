@@ -1,0 +1,872 @@
+/* Quickplay, the 2026 case study language: BIAL's stylesheet (bial.css) sets the column, chapters and type;
+   these are Quickplay's own pieces, from Figma "Quickplay — New" (6196:24474). Numbers are the 1920 frame's,
+   through --u. Phones (under 1024px) have their own layout, at the end. */
+
+/* ---------- hero: the living room, its walls falling away into the page ---------- */
+.qp .bl-glow {
+  background:
+    radial-gradient(44% 50% at 70% 46%, rgba(170, 40, 140, 0.55), transparent),
+    radial-gradient(52% 44% at 56% 62%, rgba(243, 103, 18, 0.16), transparent);
+}
+.qp .bl-hero-pic {
+  right: calc(-83 * var(--u));
+  top: calc(60 * var(--u));
+  width: calc(1452 * var(--u));
+  -webkit-mask-image: radial-gradient(ellipse 60% 58% at 52% 48%, #000 55%, transparent 100%);
+  mask-image: radial-gradient(ellipse 60% 58% at 52% 48%, #000 55%, transparent 100%);
+}
+.qp .bl-hero-pic img {
+  width: 100%;
+  height: auto;
+}
+.qp .bl-title,
+.qp .bl-hero-foot,
+.qp .bl-facts {
+  position: relative;
+}
+
+/* ---------- overview: four numbers ---------- */
+.qp .bl-lead strong {
+  font-weight: 600;
+  color: var(--c-fg);
+}
+
+/* ---------- the statement: Google Cloud's words beside the glowing mark ---------- */
+@media (min-width: 1024px) {
+  .qp .bl-mark {
+    left: calc(-40 * var(--u));
+    top: calc(40 * var(--u));
+    width: calc(560 * var(--u));
+  }
+  .qp .bl-state p {
+    width: calc(1100 * var(--u));
+  }
+}
+.qp .bl-mark {
+  mix-blend-mode: lighten;
+  -webkit-mask-image: radial-gradient(ellipse 50% 46% at 50% 34%, #000 55%, transparent 100%);
+  mask-image: radial-gradient(ellipse 50% 46% at 50% 34%, #000 55%, transparent 100%);
+}
+.qp-by {
+  position: relative;
+  margin-top: calc(34 * var(--u));
+  font: 500 max(11px, calc(16 * var(--u))) / 1 var(--font-mono);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--c-muted);
+}
+
+/* ---------- challenge: three staggered cards, the words beneath each ---------- */
+.qp-chal-k {
+  margin-top: calc(28 * var(--u));
+}
+.qp-probs {
+  display: grid;
+  grid-template-columns: repeat(3, calc(443 * var(--u)));
+  justify-content: space-between;
+  align-items: start;
+  margin-top: calc(40 * var(--u));
+}
+.qp-probs > li:nth-child(1) {
+  margin-top: calc(167 * var(--u));
+}
+.qp-probs > li:nth-child(3) {
+  margin-top: calc(96 * var(--u));
+}
+.qp-prob {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: calc(40 * var(--u));
+  padding: calc(44 * var(--u)) calc(40 * var(--u)) calc(48 * var(--u));
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: calc(20 * var(--u));
+  background: rgba(255, 182, 124, 0.06);
+  overflow: hidden;
+}
+.qp-probs > li:nth-child(1) .qp-prob {
+  min-height: calc(450 * var(--u));
+}
+.qp-probs > li:nth-child(2) .qp-prob {
+  min-height: calc(617 * var(--u));
+}
+.qp-probs > li:nth-child(3) .qp-prob {
+  min-height: calc(508 * var(--u));
+}
+.qp-prob h3 {
+  display: flex;
+  align-items: baseline;
+  gap: calc(22 * var(--u));
+  font-size: max(19px, calc(30 * var(--u)));
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: var(--c-fg);
+}
+.qp-prob h3 span {
+  font: 600 max(10px, calc(14 * var(--u))) / 1 var(--font-sans);
+  color: var(--c-accent);
+}
+.qp-probs > li > p {
+  margin-top: calc(40 * var(--u));
+  font: 400 max(12.5px, calc(17 * var(--u))) / 1.7 var(--font-mono);
+  color: var(--c-body);
+}
+/* the haystack, sized to its card */
+.qp-prob .qp-haystack + .qp-needle-tag {
+  font-size: max(9px, calc(12 * var(--u)));
+}
+.qp-gv {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(26 * var(--u));
+}
+.qp-orb {
+  display: block;
+  width: calc(190 * var(--u));
+  aspect-ratio: 1;
+}
+.qp-orb video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.qp-ask {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: calc(16 * var(--u)) calc(26 * var(--u));
+  border-radius: 99px;
+  font-size: max(12px, calc(18 * var(--u)));
+  line-height: 1.25;
+  color: rgba(255, 255, 255, 0.85);
+  white-space: nowrap;
+}
+.qp-ask svg {
+  flex: none;
+  width: max(14px, calc(18 * var(--u)));
+  color: rgba(255, 255, 255, 0.7);
+}
+.qp-gens {
+  display: grid;
+  gap: calc(18 * var(--u));
+}
+.qp-gens li {
+  display: flex;
+  align-items: center;
+  gap: calc(16 * var(--u));
+  padding: calc(16 * var(--u));
+  border-radius: calc(16 * var(--u));
+}
+.qp-gens li > span:first-child {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: calc(54 * var(--u));
+  aspect-ratio: 1;
+  border-radius: calc(12 * var(--u));
+  background: rgba(255, 255, 255, 0.1);
+}
+.qp-gens li > span:first-child svg {
+  width: 50%;
+  color: #fff;
+}
+.qp-gens li > span:last-child {
+  display: grid;
+  min-width: 0;
+  gap: 3px;
+}
+.qp-gens b {
+  font-size: max(12.5px, calc(19 * var(--u)));
+  font-weight: 400;
+  color: #fff;
+}
+.qp-gens small {
+  overflow: hidden;
+  font-size: max(10px, calc(14 * var(--u)));
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+/* ---------- discovery: the segment names on the photographs ---------- */
+.qp-voices figure {
+  position: relative;
+}
+.qp-voices figcaption {
+  position: absolute;
+  left: calc(26 * var(--u));
+  bottom: calc(24 * var(--u));
+  font: 500 max(11px, calc(15 * var(--u))) / 1 var(--font-mono);
+  letter-spacing: 0.16em;
+  color: rgba(255, 255, 255, 0.8);
+}
+.qp-voices li:not(:first-child) figcaption {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.qp-voices li:first-child figure::after {
+  content: "";
+  position: absolute;
+  inset: 50% 0 0;
+  border-radius: 0 0 calc(12 * var(--u)) calc(12 * var(--u));
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.6));
+}
+.qp-voices li:first-child figcaption {
+  z-index: 1;
+}
+.qp-voices img {
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+
+/* ---------- how might we: the wave over the explorations, washed into the page ---------- */
+.qp-hmw {
+  position: relative;
+  isolation: isolate;
+  padding-block: calc(200 * var(--u)) calc(150 * var(--u));
+}
+.qp-hmw-bg {
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  left: calc(-228 * var(--u));
+  width: calc(1920 * var(--u));
+  max-width: none;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.5;
+  -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 30%, transparent 100%);
+  mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 30%, transparent 100%);
+}
+.qp-hmw-fg {
+  width: calc(240 * var(--u));
+  height: auto;
+  margin: 0 auto calc(48 * var(--u));
+}
+
+/* ---------- emerging behaviours: the heading over its collage, centred ---------- */
+.qp-beh,
+.qp-ida {
+  text-align: center;
+}
+.qp .qp-beh .bl-grad,
+.qp .qp-ida .bl-grad {
+  width: auto;
+  max-width: 13em;
+  margin-inline: auto;
+  text-wrap: balance;
+}
+.qp-beh > .bl-mono {
+  max-width: calc(760 * var(--u) + 60px);
+  margin: calc(30 * var(--u)) auto 0;
+  text-wrap: balance;
+}
+.qp-beh figure {
+  margin-top: calc(80 * var(--u));
+}
+.qp-beh img {
+  width: 100%;
+  height: auto;
+}
+
+/* ---------- ideas: the frame's six cards ---------- */
+.qp-ideas {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  row-gap: calc(18 * var(--u));
+  margin-top: calc(90 * var(--u));
+}
+.qp-ideas li {
+  width: 100%;
+}
+.qp-ideas li[data-span="l"] {
+  width: calc(957 / 1464 * 100%);
+}
+.qp-ideas li[data-span="s"] {
+  width: calc(485 / 1464 * 100%);
+}
+.qp-ideas img {
+  width: 100%;
+  height: auto;
+}
+/* wide screens: the card's words are in its picture, kept here for readers */
+.qp-idea-t,
+.qp-idea-b {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.qp-ideas .qp-idea-m {
+  display: none;
+}
+
+/* ---------- Ida: three states ---------- */
+.qp-ida-sub {
+  max-width: 34em;
+  margin: calc(30 * var(--u)) auto 0;
+  font-size: max(15px, calc(24 * var(--u)));
+  line-height: 1.45;
+  text-wrap: balance;
+  color: var(--c-body);
+}
+.qp-ida ul {
+  display: grid;
+  grid-template-columns: repeat(3, calc(427 * var(--u)));
+  justify-content: space-between;
+  margin-top: calc(110 * var(--u));
+  text-align: left;
+}
+.qp-ida li {
+  display: flex;
+  flex-direction: column;
+  min-height: calc(647 * var(--u));
+  padding: calc(56 * var(--u)) calc(66 * var(--u));
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: calc(20 * var(--u));
+  background: #0c0a0b;
+}
+.qp-ida li.qp-lit {
+  border: 1px solid transparent;
+  background: linear-gradient(#0c0a0b, #0c0a0b) padding-box, linear-gradient(180deg, rgba(255, 145, 215, 0.75), rgba(240, 116, 18, 0.85)) border-box;
+}
+.qp-ida video {
+  width: calc(290 * var(--u));
+  aspect-ratio: 1;
+  margin: calc(20 * var(--u)) auto auto;
+  object-fit: cover;
+}
+.qp-ida h3 {
+  margin-top: calc(30 * var(--u));
+  font-size: max(18px, calc(31 * var(--u)));
+  font-weight: 400;
+  color: var(--c-fg);
+}
+.qp-ida li p {
+  margin-top: calc(18 * var(--u));
+  font-size: max(13px, calc(19 * var(--u)));
+  line-height: 1.5;
+  color: var(--c-body);
+}
+
+/* ---------- features: each named over its screen ---------- */
+.qp-feat-h {
+  max-width: 14em;
+  margin-inline: auto;
+  text-align: center;
+  text-wrap: balance;
+  font-size: max(32px, calc(64 * var(--u)));
+  font-weight: 400;
+  line-height: 1.12;
+  letter-spacing: -0.024em;
+  color: var(--c-fg);
+}
+.qp-feat {
+  margin-top: calc(170 * var(--u));
+}
+.qp-feat:first-of-type {
+  margin-top: calc(130 * var(--u));
+}
+.qp-fhead {
+  display: grid;
+  grid-template-columns: 1fr calc(673 * var(--u));
+  gap: calc(60 * var(--u));
+  align-items: start;
+}
+.qp-fhead h3 {
+  font-size: max(20px, calc(31 * var(--u)));
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: var(--c-fg);
+}
+.qp-fhead p {
+  font-size: max(14px, calc(19 * var(--u)));
+  line-height: 1.55;
+  color: var(--c-body);
+}
+.qp-feat figure {
+  position: relative;
+  isolation: isolate;
+  margin-top: calc(44 * var(--u));
+}
+.qp-feat video {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: calc(12 * var(--u));
+  background: #000;
+}
+.qp-under {
+  position: absolute;
+  z-index: -1;
+  inset: auto 12% -14%;
+  height: 40%;
+  background: radial-gradient(closest-side, rgba(243, 103, 18, 0.32), rgba(214, 51, 168, 0.12) 55%, transparent 80%);
+  filter: blur(40px);
+}
+
+/* ---------- impact: the outcomes, then the client's words ---------- */
+.qp-out ul {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin-top: calc(30 * var(--u));
+  border-top: 1px solid var(--c-line);
+}
+.qp-out li {
+  display: grid;
+  align-content: start;
+  gap: calc(18 * var(--u));
+  padding: calc(36 * var(--u)) calc(24 * var(--u)) 0;
+  border-left: 1px solid var(--c-line);
+}
+.qp-out li:first-child {
+  padding-left: 0;
+  border-left: 0;
+}
+.qp-out strong {
+  font-size: max(28px, calc(54 * var(--u)));
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.035em;
+  color: var(--c-fg);
+}
+.qp-out span {
+  max-width: 16em;
+  font: 400 max(12px, calc(17 * var(--u))) / 1.45 var(--font-mono);
+  color: var(--c-muted);
+}
+.qp-tm {
+  display: grid;
+  grid-template-columns: 54% 1fr;
+  margin-top: calc(150 * var(--u));
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: calc(24 * var(--u));
+  background: rgba(34, 34, 34, 0.2);
+}
+.qp-tm img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.qp-tm > div {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: calc(70 * var(--u));
+  padding: calc(60 * var(--u)) calc(80 * var(--u));
+}
+.qp-tm blockquote {
+  font-size: max(20px, calc(34 * var(--u)));
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--c-fg);
+}
+.qp-tm figcaption {
+  display: flex;
+  align-items: center;
+  gap: calc(20 * var(--u));
+}
+.qp-tm figcaption > span:first-child {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: max(52px, calc(72 * var(--u)));
+  aspect-ratio: 1;
+  border: 1px solid var(--c-accent);
+  border-radius: 50%;
+  background: rgba(243, 103, 18, 0.05);
+  font-size: max(13px, calc(16 * var(--u)));
+  font-weight: 500;
+  color: var(--c-accent);
+}
+.qp-tm figcaption > span:last-child {
+  display: grid;
+  gap: 6px;
+}
+.qp-tm b {
+  font-size: max(16px, calc(22 * var(--u)));
+  font-weight: 500;
+  color: rgba(242, 239, 232, 0.65);
+}
+.qp-tm small {
+  font: 500 max(11px, calc(14 * var(--u))) / 1.6 var(--font-mono);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(242, 239, 232, 0.32);
+}
+
+/* ---------- the haystack, the glass prompts (from the earlier Quickplay page) ---------- */
+.qp-haystack {
+  -webkit-mask-image: radial-gradient(120% 110% at 60% 50%, #000 45%, transparent 85%);
+  mask-image: radial-gradient(120% 110% at 60% 50%, #000 45%, transparent 85%);
+}
+.qp-haystack > span {
+  position: relative;
+  aspect-ratio: 2 / 3;
+  border-radius: 5px;
+  background: linear-gradient(170deg, hsl(var(--h) 45% 34% / 0.32), hsl(var(--h) 30% 14% / 0.45) 70%);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+/* each title breathes: a glow in its own colour swells and settles, out of step with its neighbours,
+   so the shelf feels alive while the lit one stays the only thing that holds */
+.qp-haystack > span:not(.qp-needle)::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  border: 1px solid hsl(var(--h) 70% 70% / 0.28);
+  background: linear-gradient(170deg, hsl(var(--h) 70% 55% / 0.22), transparent 75%);
+  box-shadow: 0 0 22px hsl(var(--h) 80% 55% / 0.28);
+  opacity: 0;
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .qp-haystack > span:not(.qp-needle)::after {
+    animation: qp-breathe 7.5s ease-in-out infinite;
+    animation-delay: calc(var(--d, 0) * -0.33s);
+  }
+}
+@keyframes qp-breathe {
+  0%, 100% { opacity: 0; }
+  50% { opacity: 0.85; }
+}
+.qp-haystack > .qp-needle {
+  position: relative;
+  z-index: 1;
+  background: linear-gradient(170deg, #ff9a5c, var(--c-accent));
+  border-color: rgba(255, 255, 255, 0.6);
+  transform: scale(1.18);
+  box-shadow: 0 0 0 5px color-mix(in srgb, var(--c-accent) 16%, transparent), 0 0 44px color-mix(in srgb, var(--c-accent) 60%, transparent);
+}
+.qp-needle-tag {
+  padding: 6px 10px;
+  margin-left: 12px;
+  border-radius: 999px;
+  background: rgba(14, 14, 14, 0.85);
+  border: 1px solid color-mix(in srgb, var(--c-accent) 60%, transparent);
+}
+/* a goal's screen, rising from the card's foot */
+.qp-glass {
+  background: linear-gradient(180deg, rgba(64, 58, 55, 0.92), rgba(40, 36, 34, 0.92));
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.12), inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+}
+.qp-glass-on {
+  background: linear-gradient(160deg, #ff9a4a, #e9611c);
+  box-shadow: 0 6px 18px rgba(240, 110, 30, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+/* the assistant's two-tone transcript (the product's "horror movie") */
+.qp-voice {
+  background: linear-gradient(90deg, #8b7cff, #5b8cff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+/* the warm light a screen casts on the page beneath it */
+
+/* ---------- wide screens: Quickplay's longer phrases ---------- */
+@media (min-width: 1024px) {
+  /* the question on two lines */
+  .qp .bl-q {
+    max-width: calc(1300 * var(--u));
+    text-wrap: balance;
+  }
+  /* each shift on one line: from at the left edge, the arrows in the middle, to at the right edge */
+  .qp .bl-shifts li {
+    grid-template-columns: 1fr calc(220 * var(--u)) 1fr;
+    column-gap: calc(40 * var(--u));
+    font-size: max(20px, calc(38 * var(--u)));
+    white-space: nowrap;
+  }
+}
+
+/* ================================================================== phones */
+@media (max-width: 1023.98px) {
+  /* the scene under the name, its walls falling away */
+  .qp .bl-hero-pic {
+    position: relative;
+    display: block;
+    inset: auto;
+    width: calc(100% + 40px);
+    margin: 14px -20px 0;
+  }
+  .qp .bl-glow {
+    inset: 120px -30% auto;
+  }
+
+  /* the four numbers, two by two */
+  .qp .bl-stats > div,
+  .qp .bl-stats > div:first-child {
+    grid-column: auto;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    gap: 8px;
+    padding: 18px 10px 18px 0;
+    border-bottom: 1px solid var(--c-line);
+  }
+  .qp .bl-stats > div:nth-child(even),
+  .qp .bl-stats > div:nth-child(n + 3):last-child {
+    padding-left: 18px;
+    border-left: 1px solid var(--c-line);
+  }
+  .qp .bl-stats dd {
+    font-size: 36px;
+    white-space: nowrap;
+  }
+  .qp .bl-stats dt {
+    max-width: none;
+    text-align: left;
+  }
+  .qp-by {
+    margin-top: 18px;
+    font-size: 11px;
+  }
+
+  /* the three problems, one under another: the card, then its words */
+  .qp-chal-k {
+    margin-top: 12px;
+    font-size: 19px;
+  }
+  .qp-probs {
+    grid-template-columns: 1fr;
+    gap: 44px;
+    margin-top: 36px;
+  }
+  .qp-probs > li:nth-child(n) {
+    margin-top: 0;
+  }
+  .qp-probs > li:nth-child(n) .qp-prob {
+    min-height: 0;
+    gap: 26px;
+    padding: 24px 22px 28px;
+    border-radius: 18px;
+  }
+  .qp-prob h3 {
+    gap: 14px;
+    font-size: 21px;
+  }
+  .qp-prob h3 span {
+    font-size: 11px;
+  }
+  .qp-probs > li > p {
+    margin-top: 16px;
+    font-size: 13.5px;
+  }
+  .qp-prob .qp-haystack {
+    width: 86%;
+  }
+  .qp-orb {
+    width: 120px;
+  }
+  .qp-ask {
+    padding: 12px 18px;
+    font-size: 14px;
+  }
+  .qp-gens {
+    gap: 12px;
+  }
+  .qp-gens li {
+    gap: 12px;
+    padding: 12px;
+    border-radius: 14px;
+  }
+  .qp-gens li > span:first-child {
+    width: 42px;
+    border-radius: 10px;
+  }
+  .qp-gens b {
+    font-size: 15px;
+  }
+  .qp-gens small {
+    font-size: 12px;
+  }
+
+  .qp-voices figcaption {
+    left: auto;
+    right: 14px;
+    bottom: 14px;
+    font-size: 11px;
+  }
+  .qp-hmw-bg {
+    display: none;
+  }
+  .qp-hmw-fg {
+    width: 110px;
+    margin-bottom: 22px;
+  }
+
+  .qp .qp-beh .bl-grad,
+  .qp .qp-ida .bl-grad {
+    max-width: 11em;
+  }
+  .qp-beh > .bl-mono {
+    margin-top: 16px;
+    font-size: 14px;
+  }
+  .qp-beh figure {
+    margin-top: 36px;
+  }
+
+  /* each idea as a card: its words over its picture */
+  .qp-ideas {
+    gap: 16px;
+    margin-top: 40px;
+  }
+  .qp-ideas li,
+  .qp-ideas li[data-span] {
+    width: 100%;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 18px;
+    background: #24141a;
+  }
+  .qp-idea-t,
+  .qp-idea-b {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip-path: none;
+    white-space: normal;
+  }
+  .qp-idea-t {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    padding: 22px 22px 0;
+    font-size: 21px;
+    font-weight: 500;
+    line-height: 1.2;
+    color: var(--c-fg);
+  }
+  .qp-idea-t span {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--c-accent);
+  }
+  .qp-idea-b {
+    padding: 8px 22px 0 45px;
+    font-size: 15px;
+    line-height: 1.45;
+    color: var(--c-body);
+  }
+  .qp-ideas .qp-idea-d {
+    display: none;
+  }
+  .qp-ideas .qp-idea-m {
+    display: block;
+    margin-top: 10px;
+    -webkit-mask-image: linear-gradient(transparent, #000 18%);
+    mask-image: linear-gradient(transparent, #000 18%);
+  }
+
+  /* Ida's three states as rows: the orb, then its name and line */
+  .qp-ida-sub {
+    margin-top: 16px;
+    font-size: 16px;
+  }
+  .qp-ida ul {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    margin-top: 36px;
+  }
+  .qp-ida li {
+    display: grid;
+    grid-template-columns: 96px 1fr;
+    column-gap: 16px;
+    align-items: center;
+    min-height: 0;
+    padding: 14px 18px 14px 10px;
+    border-radius: 18px;
+  }
+  .qp-ida video {
+    grid-row: 1 / 3;
+    width: 96px;
+    margin: 0;
+  }
+  .qp-ida h3 {
+    align-self: end;
+    margin: 0;
+    font-size: 19px;
+  }
+  .qp-ida li p {
+    align-self: start;
+    margin-top: 4px;
+    font-size: 14px;
+  }
+
+  /* each feature: its name and line, then the screen */
+  .qp-feat-h {
+    max-width: 11em;
+    font-size: 30px;
+  }
+  .qp-feat,
+  .qp-feat:first-of-type {
+    margin-top: 56px;
+  }
+  .qp-fhead {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .qp-fhead h3 {
+    font-size: 21px;
+  }
+  .qp-fhead p {
+    font-size: 15px;
+  }
+  .qp-feat figure {
+    margin-top: 18px;
+  }
+  .qp-feat video {
+    border-radius: 8px;
+  }
+
+  /* the outcomes two by two; the client's words under the stand */
+  .qp-out ul {
+    grid-template-columns: 1fr 1fr;
+    margin-top: 18px;
+  }
+  .qp-out li,
+  .qp-out li:first-child {
+    gap: 10px;
+    padding: 18px 10px 20px 0;
+    border-left: 0;
+    border-bottom: 1px solid var(--c-line);
+  }
+  .qp-out li:nth-child(even) {
+    padding-left: 18px;
+    border-left: 1px solid var(--c-line);
+  }
+  .qp-out strong {
+    font-size: 34px;
+  }
+  .qp-out span {
+    font-size: 13px;
+  }
+  .qp-tm {
+    grid-template-columns: 1fr;
+    margin-top: 56px;
+    border-radius: 18px;
+  }
+  .qp-tm img {
+    aspect-ratio: 4 / 3;
+  }
+  .qp-tm > div {
+    gap: 28px;
+    padding: 26px 22px 28px;
+  }
+  .qp-tm blockquote {
+    font-size: 22px;
+  }
+}
