@@ -3,6 +3,7 @@ import { Fragment, type CSSProperties } from "react";
 import { CaseImage } from "@/components/CaseImage";
 import { AadhaarWalk } from "@/components/work/AadhaarWalk";
 import { CaseChapterNav } from "@/components/work/CaseChapterNav";
+import { CenterRow } from "@/components/work/CenterRow";
 
 /**
  * Bengaluru International Airport (Pulse), in the 2026 case study language.
@@ -59,7 +60,7 @@ const NEEDS = [
 /* the live opportunity map, in its own picture's coordinates (2000 × 952): the curve, the stages along the
    foot, and each intervention's point (x, y) and card (cx, cy) */
 const CURVE =
-  "M236 600C262 552 290 526 318 503C372 462 425 436 486 430C500 428 515 428 530 428C590 428 640 474 682 515C740 570 790 608 858 608C880 608 895 604 915 600C985 582 1010 530 1040 465C1068 400 1095 360 1145 360C1188 360 1215 396 1242 438C1272 492 1300 539 1346 539C1412 539 1455 430 1519 359C1562 312 1612 286 1676 286";
+  "M236 600C262 552 290 526 318 503C372 462 425 436 486 430C500 428 515 428 530 428C590 428 640 474 682 515C740 570 790 608 858 608C880 608 895 604 915 600C985 582 1010 530 1040 465C1068 400 1095 360 1145 360C1188 360 1215 396 1242 438C1272 492 1300 539 1346 539C1412 539 1455 430 1519 359C1562 312 1612 286 1676 286C1720 286 1752 280 1782 272";
 const STAGES = [["Home", 278], ["Cab", 478], ["Kerb", 671], ["Check-in", 897], ["Security check", 1196], ["Boarding gate", 1534], ["Return", 1817]] as const;
 const MOMENTS = [
   { k: "Anxiety Reducer", t: "Assured Cabs", x: 318, y: 503, cx: 347, cy: 726 },
@@ -99,10 +100,10 @@ const PULSE = Array.from({ length: PER * 4 }, (_, i) => {
   return { t, h: +(100 * reach * ((1 - t) * jag + t * (0.72 + 0.28 * Math.sin(i * 0.4)))).toFixed(1) };
 });
 
-function PulseBars({ from }: { from: number }) {
+function PulseBars({ from, className = "bl-pulse" }: { from?: number; className?: string }) {
   return (
-    <div aria-hidden="true" className="bl-pulse">
-      {PULSE.slice(from * PER, (from + 1) * PER).map(({ t, h }, i) => (
+    <div aria-hidden="true" className={className}>
+      {(from === undefined ? PULSE : PULSE.slice(from * PER, (from + 1) * PER)).map(({ t, h }, i) => (
         <i key={i} style={{ "--h": `${h}%`, "--t": t.toFixed(3), "--k": i } as V} />
       ))}
     </div>
@@ -144,7 +145,7 @@ function OpportunityMap() {
           </g>
         );
       })}
-      <path className="bl-plane" transform="translate(1690 250) rotate(50) scale(2.1)" d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z" fill="#fff" />
+      <path className="bl-plane" transform="translate(1796 236) rotate(50) scale(2.1)" d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z" fill="#fff" />
       {STAGES.slice(0, -1).map(([s, x], i) => {
         const n = STAGES[i + 1], half = (t: string) => t.length * 5.9 + 16;
         return <path key={s} d={`M${x + half(s)} 884H${n[1] - half(n[0])}`} stroke="#fff" strokeOpacity="0.35" strokeDasharray="2 7" strokeLinecap="round" />;
@@ -349,6 +350,8 @@ export function BialCase() {
           </div>
           <div className="bl-needs" data-in="">
             <p aria-hidden="true" className="bl-axis"><span>Anxious</span><em>Anxiety axis</em><span>Calm</span></p>
+            {/* phones: the same pulse turned on its side, down beside the levels, settling as it goes */}
+            <PulseBars className="bl-vpulse" />
             <ol>
               {[...NEEDS].reverse().map((r) => (
                 <li key={r.t} style={{ "--i": r.n - 1 } as V}>
@@ -407,6 +410,10 @@ export function BialCase() {
               <h3>3 Axes of Personalisation</h3>
               <p>Personalised nudges based on who the <em>passenger</em> is, their <em>location</em> and <em>time</em> until flight.</p>
             </div>
+            {/* the three axes its own sentence names, set on the other side of the screen */}
+            <ol className="bl-axes-l" data-rv>
+              {["Passenger", "Location", "Time"].map((a, i) => <li key={a}><span>0{i + 1}</span>{a}</li>)}
+            </ol>
             <figure data-rv><CaseImage src={`${B}/personalisation.webp`} width={736} height={1640} alt="Pulse nudges on a lock screen, personalised to the passenger, their location and time to flight" sizes="(min-width: 1024px) 23vw, 70vw" /></figure>
           </div>
         </section>
@@ -428,7 +435,7 @@ export function BialCase() {
 
       <section aria-label="A destination" className="bl-col bl-sec bl-dest">
         <p data-rv className="bl-big"><span>See the airport as not just a pitstop,</span> but a destination to explore events, art, culture and more.</p>
-        <ul className="bl-three">
+        <CenterRow className="bl-three">
           {([["destination-2026", 841, 1871, "Explore art and culture", "Pulse airport amenities: Experience the Naurasa art at T2, with 314 artworks by 103 artists"], ["navigate", 736, 1640, "Navigate indoors", "Indoor map of the terminal with a walking route"], ["search-2026", 842, 1900, "Search", "Pulse BLR Duty Free: search premium brands by departure or arrival"]] as const).map(([f, w, h, t, alt]) => (
             <li key={f} data-rv>
               <h3>{t}</h3>
@@ -443,7 +450,7 @@ export function BialCase() {
               </figure>
             </li>
           ))}
-        </ul>
+        </CenterRow>
       </section>
 
       <section aria-labelledby="t-rew" className="bl-col bl-sec bl-rew">

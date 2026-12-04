@@ -601,6 +601,28 @@
 .bl-axes figure {
   height: calc(935 * var(--u));
 }
+.bl-vpulse {
+  display: none;
+}
+.bl-axes-l {
+  position: absolute;
+  right: 0;
+  top: calc(120 * var(--u));
+  display: grid;
+  gap: calc(22 * var(--u));
+  width: calc(424 * var(--u));
+  text-align: right;
+  font-size: max(19px, calc(34 * var(--u)));
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: #b18bff;
+}
+.bl-axes-l span {
+  margin-right: 0.8em;
+  font: 500 max(12px, calc(16 * var(--u))) / 1 var(--font-mono);
+  letter-spacing: 0.08em;
+  color: var(--c-muted);
+}
 .bl-axes em {
   font-style: normal;
   color: #b18bff;
@@ -1374,91 +1396,57 @@
   .bl-needs .bl-pulse {
     display: none;
   }
+  /* the pulse on its side down the left: long, uneven bars where the passenger is anxious, short and even where calm */
+  .bl-needs {
+    display: grid;
+    grid-template-columns: 46px 1fr;
+  }
+  .bl-needs > .bl-axis {
+    grid-column: 1 / -1;
+  }
+  .bl-vpulse {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    width: 34px;
+    margin: 18px 0 6px;
+  }
+  .bl-vpulse i {
+    width: max(3px, var(--h));
+    height: 3px;
+    border-radius: 3px;
+    background: color-mix(in oklab, color-mix(in oklab, #f07412, #ff91d7 calc(min(1, var(--t) * 2.4) * 100%)), #8f5cf0 calc(max(0, (var(--t) - 0.36) / 0.64) * 100%));
+  }
   .bl-needs > ol {
-    position: relative;
+    grid-template-columns: 1fr;
+    gap: 38px;
     margin-top: 18px;
-    padding: 6px 0 40px;
   }
-  /* the anxiety axis itself: orange where it races, to violet where it rests */
-  .bl-needs > ol::before {
-    content: "";
-    position: absolute;
-    left: 15px;
-    top: 0;
-    bottom: 28px;
-    width: 2px;
-    border-radius: 2px;
-    background: linear-gradient(#f07412, #ff91d7 40%, #8f5cf0);
+  .bl-needs > ol > li > :not(.bl-pulse) {
+    margin-right: 0;
   }
-  .bl-needs > ol::after {
+  .bl-num span,
+  .bl-needs ul::before {
+    display: none;
+  }
+  .bl-needs::after {
     content: "Calm";
-    position: absolute;
-    left: 0;
-    bottom: 0;
+    grid-column: 1 / -1;
+    margin-top: 12px;
     font: 500 12px/1 var(--font-mono);
     letter-spacing: 0.14em;
     text-transform: uppercase;
     color: #b79be6;
   }
-  .bl-num span {
-    display: none;
-  }
-  .bl-needs ul::before {
-    display: none;
-  }
-  .bl-needs > ol {
-    grid-template-columns: 1fr;
-    gap: 30px;
-  }
   .bl-needs > ol > li {
-    display: grid;
-    grid-template-columns: 50px 1fr;
-    align-items: baseline;
+    display: block;
   }
-  .bl-needs > ol > li > :not(.bl-pulse) {
-    grid-column: 2;
-    margin-right: 0;
-  }
-  /* each level a stop on the axis, coloured by where it sits */
   .bl-needs > ol > li > .bl-num {
-    grid-column: 1;
-    grid-row: 1 / span 3;
-    align-self: start;
-    display: grid;
-    place-items: center;
-    width: 32px;
-    height: 32px;
-    margin-top: -2px;
-    border: 1.5px solid var(--dot);
-    border-radius: 50%;
-    background: #111;
-    font-size: 12px;
-    letter-spacing: 0;
-    color: var(--c-fg);
-  }
-  .bl-needs > ol > li:nth-child(1) {
-    --dot: #f07412;
-  }
-  .bl-needs > ol > li:nth-child(2) {
-    --dot: #ff91d7;
-  }
-  .bl-needs > ol > li:nth-child(3) {
-    --dot: #c27df0;
-  }
-  .bl-needs > ol > li:nth-child(4) {
-    --dot: #8f5cf0;
-  }
-  .bl-pulse {
-    grid-column: 1 / -1;
-    justify-content: space-between;
-    height: calc(96px - var(--i) * 10px);
-    margin: 16px 0 calc(18px - var(--i) * 3px);
-  }
-  .bl-needs > ol > li + li .bl-pulse {
-    margin-top: 0;
-  }
-  .bl-pulse i {
-    width: 4px;
+    display: block;
+    margin-bottom: 6px;
+    font-size: 12.5px;
+    color: var(--c-muted);
   }
   .bl-needs h3 {
     margin-top: 2px;
@@ -1617,20 +1605,25 @@
     text-align: center;
     text-wrap: balance;
   }
-  /* each card swipes to the middle of the screen */
+  /* opens on the middle card, centred, its neighbours at the edges; the ends stop at the gutter, no blank past them */
   .bl-three {
-    --card: min(80%, 330px);
+    --card: min(74%, 330px);
+    position: relative;
     display: flex;
     gap: 12px;
     margin: 30px -20px 0;
+    padding: 0 20px;
     overflow-x: auto;
+    overscroll-behavior-x: contain;
     scroll-snap-type: x mandatory;
+    scroll-padding-inline: 20px;
     scrollbar-width: none;
   }
-  .bl-three::before,
-  .bl-three::after {
-    content: "";
-    flex: 0 0 calc((100% - var(--card)) / 2 - 12px);
+  .bl-three li:first-child {
+    scroll-snap-align: start;
+  }
+  .bl-three li:last-child {
+    scroll-snap-align: end;
   }
   .bl-three::-webkit-scrollbar {
     display: none;
@@ -2106,6 +2099,12 @@
   }
   .bl-rew-p figure:nth-child(2) {
     width: calc(370 * var(--u));
+  }
+  /* where a row splits left and right, the right-hand words end on the right edge */
+  .bl-head .bl-mono,
+  .bl-two .bl-mono,
+  .bl-feat li[data-side="r"] .bl-note {
+    text-align: right;
   }
   /* each shift: from at the left edge, the arrows in the middle, to at the right edge */
   .bl-shifts li {
