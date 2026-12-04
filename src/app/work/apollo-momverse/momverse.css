@@ -2437,7 +2437,4 @@
     grid-template-columns: 1fr calc(273 * var(--u)) 1fr;
     column-gap: calc(48 * var(--u));
   }
-  .mo-shifts strong {
-    text-align: end;
-  }
 }

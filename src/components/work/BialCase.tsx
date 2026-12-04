@@ -3,6 +3,7 @@ import { Fragment, type CSSProperties } from "react";
 import { CaseImage } from "@/components/CaseImage";
 import { AadhaarWalk } from "@/components/work/AadhaarWalk";
 import { CaseChapterNav } from "@/components/work/CaseChapterNav";
+import { CaseFlush } from "@/components/work/CaseFlush";
 import { CenterRow } from "@/components/work/CenterRow";
 
 /**
@@ -229,28 +230,17 @@ function Journey() {
   );
 }
 
-/* phones: each level as a heart-rate trace, fast, tall and spiky where the passenger is anxious, slow and nearly
-   flat where they are calm. An illustration of the axis, like the pulse on desktop, not measured data. */
-function Ecg({ n }: { n: number }) {
-  const W = 340, mid = 26;
-  const beats = [5, 4, 3, 2][n - 1], amp = [1, 0.66, 0.38, 0.14][n - 1], L = W / beats;
-  let d = `M0 ${mid}`;
-  for (let b = 0; b < beats; b++) {
-    const x = b * L, a = (f: number) => (x + f * L).toFixed(1), y = (v: number) => (mid - v * amp).toFixed(1);
-    d += `L${a(0.34)} ${mid}Q${a(0.39)} ${y(4)} ${a(0.44)} ${mid}L${a(0.5)} ${y(-5)}L${a(0.55)} ${y(23)}L${a(0.6)} ${y(-12)}L${a(0.64)} ${mid}Q${a(0.74)} ${y(7)} ${a(0.82)} ${mid}`;
-  }
-  return (
-    <svg viewBox={`0 0 ${W} 52`} preserveAspectRatio="none" aria-hidden="true" className="bl-ecg">
-      <path d={`${d}L${W} ${mid}`} pathLength={1} />
-    </svg>
-  );
-}
-
 /* ---------------------------------------------------------------- page */
+
+/* right-hand blocks whose longest line meets the right edge (CaseFlush) */
+const FLUSH = [".bl-head > .bl-mono", ".bl-two > .bl-mono", '.bl-feat li[data-side="r"] .bl-note', ".bl-axes-l"];
+const FLUSH_GROUPS = [".bl-shifts strong"];
+const FLUSH_INNER = [".bl-voices > li:nth-child(3)"];
 
 export function BialCase() {
   return (
     <div className="bl">
+      <CaseFlush blocks={FLUSH} groups={FLUSH_GROUPS} inner={FLUSH_INNER} />
       {/* =================== 1 / Hero =================== */}
       <section aria-labelledby="case-title" className="bl-hero">
         <span aria-hidden="true" className="bl-glow" />
@@ -371,7 +361,6 @@ export function BialCase() {
               {[...NEEDS].reverse().map((r) => (
                 <li key={r.t} style={{ "--i": r.n - 1 } as V}>
                   <PulseBars from={r.n - 1} />
-                  <Ecg n={r.n} />
                   <span className="bl-num">0{r.n}<span>Outcome</span></span>
                   <h3>{r.t}</h3>
                   <p>{r.b}</p>

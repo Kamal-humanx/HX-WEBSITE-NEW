@@ -601,9 +601,7 @@
 .bl-axes figure {
   height: calc(935 * var(--u));
 }
-.bl-ecg {
-  display: none;
-}
+
 .bl-axes-l {
   position: absolute;
   right: 0;
@@ -611,7 +609,6 @@
   display: grid;
   gap: calc(22 * var(--u));
   width: calc(424 * var(--u));
-  text-align: right;
   font-size: max(19px, calc(34 * var(--u)));
   line-height: 1.2;
   letter-spacing: -0.02em;
@@ -1397,63 +1394,90 @@
     display: none;
   }
   .bl-needs > ol {
-    grid-template-columns: 1fr;
-    gap: 38px;
+    position: relative;
     margin-top: 18px;
+    padding: 6px 0 40px;
   }
-  .bl-needs > ol > li > :not(.bl-pulse) {
-    margin-right: 0;
+  /* the anxiety axis itself: orange where it races, to violet where it rests */
+  .bl-needs > ol::before {
+    content: "";
+    position: absolute;
+    left: 15px;
+    top: 0;
+    bottom: 28px;
+    width: 2px;
+    border-radius: 2px;
+    background: linear-gradient(#f07412, #ff91d7 40%, #8f5cf0);
   }
-  .bl-num span,
-  .bl-needs ul::before {
-    display: none;
-  }
-  .bl-needs::after {
+  .bl-needs > ol::after {
     content: "Calm";
-    display: block;
-    margin-top: 26px;
+    position: absolute;
+    left: 0;
+    bottom: 0;
     font: 500 12px/1 var(--font-mono);
     letter-spacing: 0.14em;
     text-transform: uppercase;
     color: #b79be6;
   }
+  .bl-num span {
+    display: none;
+  }
+  .bl-needs ul::before {
+    display: none;
+  }
+  .bl-needs > ol {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
   .bl-needs > ol > li {
-    display: block;
+    display: grid;
+    grid-template-columns: 50px 1fr;
+    align-items: baseline;
   }
-  /* each level's trace, its colour from anxious orange to calm violet */
-  .bl-ecg {
-    display: block;
-    width: 100%;
-    height: 52px;
-    margin-bottom: 12px;
-    overflow: visible;
+  .bl-needs > ol > li > :not(.bl-pulse) {
+    grid-column: 2;
+    margin-right: 0;
   }
-  .bl-ecg path {
-    fill: none;
-    stroke: var(--ecg);
-    stroke-width: 2;
-    stroke-linejoin: round;
-    stroke-linecap: round;
-    vector-effect: non-scaling-stroke;
-    filter: drop-shadow(0 0 5px color-mix(in oklab, var(--ecg), transparent 45%));
+  /* each level a stop on the axis, coloured by where it sits */
+  .bl-needs > ol > li > .bl-num {
+    grid-column: 1;
+    grid-row: 1 / span 3;
+    align-self: start;
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    margin-top: -2px;
+    border: 1.5px solid var(--dot);
+    border-radius: 50%;
+    background: #111;
+    font-size: 12px;
+    letter-spacing: 0;
+    color: var(--c-fg);
   }
   .bl-needs > ol > li:nth-child(1) {
-    --ecg: #f07412;
+    --dot: #f07412;
   }
   .bl-needs > ol > li:nth-child(2) {
-    --ecg: #ff91d7;
+    --dot: #ff91d7;
   }
   .bl-needs > ol > li:nth-child(3) {
-    --ecg: #c27df0;
+    --dot: #c27df0;
   }
   .bl-needs > ol > li:nth-child(4) {
-    --ecg: #8f5cf0;
+    --dot: #8f5cf0;
   }
-  .bl-needs > ol > li > .bl-num {
-    display: block;
-    margin-bottom: 6px;
-    font-size: 12.5px;
-    color: var(--c-muted);
+  .bl-pulse {
+    grid-column: 1 / -1;
+    justify-content: space-between;
+    height: calc(96px - var(--i) * 10px);
+    margin: 16px 0 calc(18px - var(--i) * 3px);
+  }
+  .bl-needs > ol > li + li .bl-pulse {
+    margin-top: 0;
+  }
+  .bl-pulse i {
+    width: 4px;
   }
   .bl-needs h3 {
     margin-top: 2px;
@@ -1824,14 +1848,6 @@
 
 /* ================================================================== motion */
 @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
-  .bl-ecg path {
-    stroke-dasharray: 1;
-    stroke-dashoffset: 1;
-    transition: stroke-dashoffset 1.6s cubic-bezier(0.45, 0, 0.2, 1) calc(var(--i) * 0.25s);
-  }
-  .bl-needs.is-in .bl-ecg path {
-    stroke-dashoffset: 0;
-  }
   .bl-rule {
     transition: transform 1.4s cubic-bezier(0.22, 1, 0.36, 1);
   }
@@ -2115,12 +2131,6 @@
   .bl-rew-p figure:nth-child(2) {
     width: calc(370 * var(--u));
   }
-  /* where a row splits left and right, the right-hand words end on the right edge */
-  .bl-head .bl-mono,
-  .bl-two .bl-mono,
-  .bl-feat li[data-side="r"] .bl-note {
-    text-align: right;
-  }
   /* each shift: from at the left edge, the arrows in the middle, to at the right edge */
   .bl-shifts li {
     grid-template-columns: 1fr calc(273 * var(--u)) 1fr;
@@ -2128,6 +2138,5 @@
   }
   .bl-shifts strong {
     padding-left: 0;
-    text-align: end;
   }
 }

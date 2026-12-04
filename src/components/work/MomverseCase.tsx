@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { CSSProperties, ReactNode } from "react";
 import { CaseImage } from "@/components/CaseImage";
+import { CaseFlush } from "@/components/work/CaseFlush";
 import { CaseChapterNav } from "@/components/work/CaseChapterNav";
 
 /**
@@ -158,9 +159,13 @@ function Long({ f, w, h, alt, notes, fit }: { f: string; w: number; h: number; a
 
 /* ---------------------------------------------------------------- page */
 
+/* the shifts' "to" words: left-aligned, the longest ending on the right edge (CaseFlush) */
+const FLUSH_GROUPS = [".mo-shifts strong"];
+
 export function MomverseCase() {
   return (
     <div className="mo">
+      <CaseFlush groups={FLUSH_GROUPS} />
       {/* =================== 1 / Hero =================== */}
       <section aria-labelledby="case-title" className="mo-hero">
         <span aria-hidden="true" className="mo-glow" />
