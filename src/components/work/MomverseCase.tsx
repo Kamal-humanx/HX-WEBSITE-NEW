@@ -159,13 +159,15 @@ function Long({ f, w, h, alt, notes, fit }: { f: string; w: number; h: number; a
 
 /* ---------------------------------------------------------------- page */
 
-/* the shifts' "to" words: left-aligned, the longest ending on the right edge (CaseFlush) */
-const FLUSH_GROUPS = [".mo-shifts strong"];
+/* right-hand words stay left-aligned but sit so their longest line ends on the right edge (CaseFlush); a group
+   moves together so its lines keep one starting edge */
+const FLUSH = [".mo-two > .mo-mono:not(:first-child)", ".mo-head > .mo-mono:not(:first-child)", "#solution .mo-long > ol > li:nth-child(2) > .mo-note", "#credibility .mo-long > ol > li:nth-child(3) > .mo-note", ".mo-art > div:nth-child(4) > .mo-note"];
+const FLUSH_GROUPS = [".mo-shifts strong", ".mo-stats dt"];
 
 export function MomverseCase() {
   return (
     <div className="mo">
-      <CaseFlush groups={FLUSH_GROUPS} />
+      <CaseFlush blocks={FLUSH} groups={FLUSH_GROUPS} />
       {/* =================== 1 / Hero =================== */}
       <section aria-labelledby="case-title" className="mo-hero">
         <span aria-hidden="true" className="mo-glow" />

@@ -46,7 +46,14 @@ export function CaseFlush({ blocks = [], groups = [], inner = [] }: { blocks?: s
       });
     };
     const run = () => {
-      blocks.forEach((s) => document.querySelectorAll<HTMLElement>(s).forEach((el) => place([el])));
+      /* only blocks on the right-hand side; one that starts in the left half stays where it is */
+      blocks.forEach((s) =>
+        document.querySelectorAll<HTMLElement>(s).forEach((el) => {
+          el.style.left = "";
+          el.style.right = "";
+          if (el.getBoundingClientRect().left > innerWidth / 2) place([el]);
+        }),
+      );
       inner.forEach((s) => document.querySelectorAll<HTMLElement>(s).forEach((box) => place([...box.children] as HTMLElement[], box)));
       groups.forEach((s) => document.querySelectorAll<HTMLElement>(s).length && place([...document.querySelectorAll<HTMLElement>(s)]));
     };
