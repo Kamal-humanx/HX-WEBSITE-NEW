@@ -1670,10 +1670,12 @@
 /* Home hero box on desktop: grows with the window's height, up to 34vw (680px), but stops where the
    client-logo row below would drop out of the first screen. The heading and logo rows under it take
    about 30.5vw below 1440px (heading on two lines beside a wrapped intro) and 24vw from 1440px up
-   (no more than 466px). Never shorter than the old box, clamp(360px, 27.66vw, 531px). */
+   (no more than 466px). On short, wide windows (a 1080p Windows monitor, a laptop at 125% scaling)
+   that limit is lower than the old box, so the box shrinks to it too, but never below 24vw or 360px.
+   Macs are unaffected: their windows are tall enough that the limit sits above the old height. */
 @media (min-width: 1024px) {
-  .hero-media { height: max(clamp(360px, 27.66vw, 531px), min(34vw, 680px, calc(100svh - 30.5vw - 2px))); }
+  .hero-media { height: max(360px, 24vw, min(34vw, 680px, calc(100svh - 30.5vw - 2px))); }
 }
 @media (min-width: 1440px) {
-  .hero-media { height: max(clamp(360px, 27.66vw, 531px), min(34vw, 680px, calc(100svh - min(24vw, 466px) - 2px))); }
+  .hero-media { height: max(360px, 24vw, min(34vw, 680px, calc(100svh - min(24vw, 466px) - 2px))); }
 }
