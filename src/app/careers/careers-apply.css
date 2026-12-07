@@ -135,6 +135,7 @@
   background:var(--hx-pill);box-shadow:var(--hx-pill-glow);color:#fff;font:500 15px/1.5 var(--mono);cursor:pointer;transition:filter .3s}
 .hxc .ap-next:hover{filter:brightness(1.06) saturate(1.05)}
 .hxc .ap-done .ap-next{margin:32px 0 0}
+.hxc .ap-done .ap-sub{max-width:none}
 .hxc :is(.ap-close,.ap-back,.ap-as-head,.ap-dashes button,.ap-next):focus-visible{outline:2px solid #fff;outline-offset:4px}
 
 @media (max-width:560px){
