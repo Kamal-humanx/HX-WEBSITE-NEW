@@ -473,7 +473,7 @@ export default function ApplyDrawer({ open, onClose, spec }: { open: boolean; on
                 Specimen <span className="ap-id">{spec.id}</span> is in the lab.
               </h2>
               <p className="ap-sub">
-                Thanks, {values.first_name?.trim() || 'builder'}. Your strand is with us, and we’ll be in touch at {values.email?.trim()}.
+                Thanks, {values.first_name?.trim() || 'builder'}. We’ve got your full sequence, and a real human will read it. If your profile fits the role, you’ll hear back from us in a week at {values.email?.trim()}. If not, we’ll keep your sequence on file for the next one.
               </p>
               <button type="button" className="ap-next" onClick={onClose}>
                 Back to the page <span className="arr" aria-hidden="true"><Arrow /></span>
