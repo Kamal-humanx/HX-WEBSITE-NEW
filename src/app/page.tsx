@@ -35,12 +35,12 @@ export default function HomePage() {
         {/* ---------- Hero (5376:1439 image, 5376:1843 heading, 5376:1847 intro) ---------- */}
         <section aria-labelledby="hero-title" className="relative">
           <div className="hero-media relative h-[clamp(360px,27.66vw,531px)] w-full overflow-hidden bg-night">
-            {/* looping video in the hero's existing box; no play button, it plays by itself */}
+            {/* looping video; no play button, it plays by itself. Desktop height: .hero-media in globals.css */}
             <HeroVideo />
             <div aria-hidden="true" className="absolute inset-x-0 top-0 h-[127px] bg-gradient-to-b from-black/35 to-transparent" />
           </div>
 
-          <div className="container-page relative grid gap-6 pb-10 pt-[clamp(28px,3.1vw,60px)] lg:grid-cols-[1fr_auto] lg:items-start">
+          <div className="container-page relative grid gap-6 pb-10 pt-[clamp(28px,3.1vw,60px)] lg:pb-[clamp(16px,1.75vw,36px)] lg:grid-cols-[1fr_auto] lg:items-start">
             <HeroIntro line1={hero.heading.line1} line2={hero.heading.line2} intro={hero.intro} />
           </div>
         </section>
