@@ -6,12 +6,13 @@ import { JsonLd } from "@/components/JsonLd";
 import { CaseReveal } from "@/components/CaseReveal";
 import { FootTone } from "@/components/FootTone";
 import { AadhaarMotion } from "@/components/work/AadhaarMotion";
-import { MomverseCase } from "@/components/work/MomverseCase";
+import { ApolloCase } from "@/components/work/ApolloCase";
+import { NextMotion } from "@/components/work/NextMotion";
 import { caseStudy } from "@/content/caseStudies";
 import { ORG_ID, TWITTER_HANDLE, absoluteUrl } from "@/lib/seo";
-import "./momverse.css";
+import "./apollo.css";
 
-/* Apollo Momverse in the 2026 case study language, light, on its own route: MomverseCase.tsx */
+/* Apollo Momverse on BIAL's case study language, white: ApolloCase.tsx and apollo.css */
 
 const path = "/work/apollo-momverse";
 const c = caseStudy("apollo-momverse")!;
@@ -27,15 +28,15 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image", site: TWITTER_HANDLE, creator: TWITTER_HANDLE, title, description: c.metaDescription, images: [image] },
 };
 
-/* Figma "Apollo Momverse - New" (6368:90345): its white ground and ink; FootTone eases them to the footer's night */
+/* white ground and ink; Momverse's orange; FootTone eases them to the footer's night */
 const theme = {
   "--c-bg": "#ffffff",
-  "--c-fg": "#3a3a3a",
+  "--c-fg": "#515151",
   "--c-body": "#515151",
-  "--c-muted": "#737373",
-  "--c-line": "rgba(58,58,58,0.16)",
-  "--c-panel": "#fff3ea",
-  "--c-accent": "#d85d23",
+  "--c-muted": "#8a8a8a",
+  "--c-line": "rgba(0,0,0,0.12)",
+  "--c-panel": "#faf5f1",
+  "--c-accent": "#f36609",
   "--c-ink": "#b8460f",
   "--c-deep": "#4a2fb4",
 } as CSSProperties;
@@ -45,12 +46,13 @@ export default function MomversePage() {
     <div className="case-page bg-[var(--c-bg)] text-[var(--c-fg)]" style={theme} data-mode="light">
       <Header current="/work" theme="light" />
       <main id="main" className="overflow-x-clip bg-[var(--c-bg)] text-[var(--c-fg)]">
-        <MomverseCase />
+        <ApolloCase />
       </main>
       <Footer />
       <CaseReveal />
       <AadhaarMotion />
-      <FootTone />
+      <FootTone at=".ap-close" />
+      <NextMotion />
       <JsonLd
         data={[
           {

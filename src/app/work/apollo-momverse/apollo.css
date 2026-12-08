@@ -1,0 +1,3085 @@
+/* Apollo Momverse (draft), white: BIAL's case study language (bial.css) on a light ground. Numbers are the 1920 frame's,
+   scaled by --u; type has floors so it stays readable on laptops. Phones (under 1024px) have their own layout, at the end. */
+.ap {
+  --u: min(calc(100vw / 1920), 1px);
+  --mono: max(13.5px, calc(20 * var(--u)));
+  --grad: linear-gradient(95deg, #8b3f78 4%, #e46aa8 42%, #f07412 92%);
+  font-family: var(--font-sans);
+}
+.ap img {
+  display: block;
+}
+.ap b {
+  font-weight: 500;
+  color: var(--c-fg);
+}
+
+/* ---------- 1 / hero ---------- */
+.ap-hero {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-rows: auto 1fr auto auto;
+  min-height: calc(1003 * var(--u));
+  width: calc(1856 * var(--u));
+  margin-inline: auto;
+}
+/* Momverse's peach, warm behind the phones */
+.ap-glow {
+  position: absolute;
+  z-index: -1;
+  right: calc(-220 * var(--u));
+  top: calc(40 * var(--u));
+  width: calc(1500 * var(--u));
+  height: calc(860 * var(--u));
+  background:
+    radial-gradient(42% 48% at 70% 46%, rgba(247, 150, 104, 0.55), transparent),
+    radial-gradient(40% 40% at 40% 64%, rgba(241, 140, 190, 0.28), transparent);
+  filter: blur(calc(60 * var(--u)));
+}
+.ap-title {
+  margin: calc(44 * var(--u)) 0 0 calc(-9 * var(--u));
+  font-size: calc(150 * var(--u));
+  font-weight: 400;
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+  color: var(--c-fg);
+}
+.ap-hero-pic {
+  position: absolute;
+  right: calc(40 * var(--u));
+  top: calc(10 * var(--u));
+  width: calc(940 * var(--u));
+}
+.ap-hero-pic img {
+  width: 100%;
+  height: auto;
+}
+.ap-hero-foot {
+  align-self: end;
+  padding-bottom: calc(92 * var(--u));
+}
+.ap-crumb {
+  display: flex;
+  gap: 0.6ch;
+  font: 500 max(13px, calc(20 * var(--u))) / 1.2 var(--font-mono);
+  letter-spacing: -0.03em;
+  color: var(--c-fg);
+}
+.ap-crumb a {
+  display: inline-block;
+  padding-block: 10px;
+  margin-block: -10px;
+}
+.ap-crumb [aria-current] {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.ap-sub {
+  max-width: calc(480 * var(--u) + 40px);
+  margin-top: calc(34 * var(--u));
+  font-size: max(15px, calc(24 * var(--u)));
+  line-height: 1.35;
+  letter-spacing: -0.015em;
+  color: var(--c-fg);
+}
+.ap-facts {
+  display: grid;
+  grid-template-columns: 526fr 502fr 420fr auto;
+  padding-bottom: calc(24 * var(--u));
+  border-bottom: max(1px, calc(2 * var(--u))) solid rgba(0, 0, 0, 0.18);
+  font-family: var(--font-mono);
+}
+.ap-facts dt {
+  font-size: max(11px, calc(17.4 * var(--u)));
+  font-weight: 500;
+  text-transform: uppercase;
+  color: var(--c-muted);
+}
+.ap-facts dd {
+  margin-top: calc(5 * var(--u));
+  font-size: max(13px, calc(20.1 * var(--u)));
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--c-fg);
+}
+
+/* ---------- the column, the chapters beside it ---------- */
+.ap-body {
+  position: relative;
+}
+.ap-nav {
+  position: absolute;
+  left: calc(max(0px, 50% - 960 * var(--u)) + 32 * var(--u));
+  top: calc(140 * var(--u));
+  bottom: 0;
+}
+.ap-nav > nav {
+  position: sticky;
+  /* clear of the header's frosted band, so the first chapter never reads blurred */
+  top: calc(var(--header-h) * 2 + 24px);
+}
+.ap-col {
+  width: calc(1468 * var(--u));
+  margin-inline: calc(max(0px, 50% - 960 * var(--u)) + 228 * var(--u)) auto;
+}
+.ap-sec {
+  padding-top: calc(230 * var(--u));
+  /* a chapter link stops with the first line just under the header's frosted band (twice the header's height) */
+  scroll-margin-top: calc(var(--header-h) * 2 + 24px - 230 * var(--u));
+}
+.ap-h2 {
+  max-width: 13em;
+  font-size: max(32px, calc(60 * var(--u)));
+  font-weight: 400;
+  line-height: 1.12;
+  letter-spacing: -0.024em;
+  color: var(--c-fg);
+}
+.ap-mono {
+  font: 400 var(--mono) / 1.55 var(--font-mono);
+  text-wrap: pretty;
+  color: var(--c-body);
+}
+.ap-head {
+  display: grid;
+  grid-template-columns: 1fr calc(673 * var(--u));
+  gap: calc(60 * var(--u));
+  align-items: start;
+}
+.ap-head .ap-mono {
+  padding-top: calc(10 * var(--u));
+}
+.ap-rule {
+  height: 1px;
+  margin-top: calc(48 * var(--u));
+  background: var(--c-line);
+  transform-origin: left;
+}
+
+/* ---------- 2 / overview ---------- */
+.ap-over {
+  /* the words at left, the four figures flush with the column's right edge, tops aligned */
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding-top: calc(130 * var(--u));
+  scroll-margin-top: calc(var(--header-h) * 2 + 24px - 130 * var(--u));
+}
+.ap-lead {
+  width: calc(880 * var(--u));
+  font: 400 max(14px, calc(23 * var(--u))) / 1.4 var(--font-mono);
+  color: var(--c-body);
+}
+.ap-lead p {
+  text-wrap: balance;
+}
+.ap-lead p + p {
+  margin-top: 1.4em;
+}
+.ap-over-pic {
+  flex: none;
+  width: calc(503 * var(--u));
+  height: auto;
+  margin-top: calc(6 * var(--u));
+}
+/* ---------- 3 / the X mark and the statement ---------- */
+.ap-state {
+  position: relative;
+  /* the X whole, just under the header */
+  scroll-margin-top: var(--header-h);
+  padding: calc(292 * var(--u)) 0 calc(90 * var(--u)) calc(195 * var(--u));
+}
+/* the X, built as BIAL's: the glowing mark exported from Figma (6875:28453, 2x, on white) so it stays sharp; the
+   X itself 491 wide from the column's left edge, as in Figma 6881:36876 and on BIAL; faded towards the foot by the
+   white ellipse that lies over its lower arms, and the words over it */
+.ap-mark {
+  position: absolute;
+  left: calc(-108 * var(--u));
+  top: calc(12 * var(--u));
+  width: calc(708 * var(--u));
+  mix-blend-mode: multiply;
+  max-width: none;
+  height: auto;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(180deg, #000 34%, rgba(0, 0, 0, 0.35) 46%, transparent 62%);
+  mask-image: linear-gradient(180deg, #000 34%, rgba(0, 0, 0, 0.35) 46%, transparent 62%);
+}
+.ap-state p {
+  position: relative;
+  width: calc(1202 * var(--u));
+  text-wrap: balance;
+  font-size: max(34px, calc(60 * var(--u)));
+  line-height: 1.18;
+  font-weight: 500;
+  color: var(--c-fg);
+}
+
+
+/* ---------- discovery: three mothers, cards bottom-aligned, each with its insight beneath (Figma 6875:28449) ---------- */
+.ap-voices {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  column-gap: calc(68 * var(--u));
+  align-items: end;
+  margin-top: calc(18 * var(--u));
+}
+.ap-card {
+  position: relative;
+  overflow: hidden;
+  border: max(1px, calc(2 * var(--u))) solid #ffebda;
+  border-radius: calc(22.5 * var(--u));
+  background: rgba(255, 182, 124, 0.28);
+}
+.ap-card-pic {
+  position: absolute;
+}
+.ap-card-pic img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+/* the dark wash at the foot, so the white words read */
+.ap-card::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: calc(120 * var(--u));
+  background: linear-gradient(180deg, transparent, rgba(0, 0, 0, 0.28));
+  pointer-events: none;
+}
+/* who she is, in the Figma's frosted grey pill at the card's top left (no shimmer) */
+.ap-chip {
+  position: absolute;
+  z-index: 1;
+  left: calc(16 * var(--u));
+  top: calc(14 * var(--u));
+  display: flex;
+  align-items: center;
+  height: max(24px, calc(31 * var(--u)));
+  padding-inline: calc(16 * var(--u));
+  border-radius: 999px;
+  background: linear-gradient(94deg, rgba(70, 70, 70, 0.714) 12.8%, rgba(134, 131, 131, 0.391) 99.7%);
+  box-shadow: inset 0 0 calc(9.1 * var(--u)) #fff;
+  font: 500 max(10px, calc(12 * var(--u))) / 1 var(--font-mono);
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: #fff;
+}
+/* the quote on a frosted, peach-tinted panel at the card's foot */
+.ap-card blockquote {
+  position: absolute;
+  z-index: 1;
+  inset: auto 0 0;
+  min-height: calc(140 * var(--u));
+  padding: calc(30 * var(--u)) calc(20 * var(--u)) calc(28 * var(--u));
+  border-radius: calc(23 * var(--u));
+  background: rgba(255, 158, 84, 0.29);
+  -webkit-backdrop-filter: blur(calc(24 * var(--u)));
+  backdrop-filter: blur(calc(24 * var(--u)));
+  font-size: max(14px, calc(21 * var(--u)));
+  line-height: 1.22;
+  text-wrap: pretty;
+  color: #fff;
+}
+.ap-insight {
+  display: flex;
+  align-items: center;
+  gap: calc(8 * var(--u));
+  margin-top: calc(32 * var(--u));
+  font-size: max(11px, calc(14 * var(--u)));
+  font-weight: 500;
+  line-height: 1.22;
+  text-transform: uppercase;
+  color: #8b8b8b;
+}
+.ap-insight::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--c-line);
+}
+.ap-take {
+  display: flex;
+  align-items: baseline;
+  gap: calc(24 * var(--u));
+  margin-top: calc(26 * var(--u));
+  font-size: max(18px, calc(30 * var(--u)));
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: var(--c-fg);
+}
+.ap-take span {
+  position: relative;
+  top: calc(-10 * var(--u));
+  font: 600 max(12px, calc(16 * var(--u))) / 1 var(--font-mono);
+  color: #d85d23;
+}
+
+/* ---------- insight: one paragraph in two mono columns, the right one meeting the column's right edge ---------- */
+/* spacing per the review picture: 43 under the interview cards, the question 123 under this, the pillars 203 under it */
+.ap-ins {
+  padding-top: calc(43 * var(--u));
+  scroll-margin-top: calc(var(--header-h) * 2 + 24px - 43 * var(--u));
+}
+#strategy.ap-sec {
+  padding-top: calc(203 * var(--u));
+  scroll-margin-top: calc(var(--header-h) * 2 + 24px - 203 * var(--u));
+}
+.ap-split {
+  column-count: 2;
+  column-gap: calc(122 * var(--u));
+}
+
+/* ---------- the one question ---------- */
+.ap-hmw {
+  padding-top: calc(123 * var(--u));
+  text-align: center;
+}
+.ap-eye {
+  margin-bottom: calc(22 * var(--u));
+  font: 500 max(13px, calc(20 * var(--u))) / 1 var(--font-mono);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--c-accent);
+}
+.ap-q,
+.ap-grad {
+  background: var(--grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.ap-q {
+  width: fit-content;
+  max-width: calc(1120 * var(--u));
+  margin-inline: auto;
+  padding-bottom: 0.18em;
+  font-size: max(38px, calc(84 * var(--u)));
+  font-weight: 300;
+  line-height: 1.04;
+  letter-spacing: -0.042em;
+  text-wrap: balance;
+}
+/* ---------- pillars: samagra's pictures, each in the drop from Momverse's logo, the words centred under them ---------- */
+.ap-pillars {
+  display: grid;
+  grid-template-columns: repeat(3, calc(424 * var(--u)));
+  justify-content: space-between;
+  align-items: start;
+  margin-top: calc(200 * var(--u));
+  text-align: center;
+}
+.ap-pillars figure {
+  width: calc(350 * var(--u));
+  aspect-ratio: 1;
+  margin-inline: auto;
+  border-radius: 13% 50% 50% 50%;
+}
+.ap-pillars > li:not(:nth-child(2)) figure {
+  overflow: hidden;
+}
+.ap-pillars img {
+  width: 100%;
+  height: auto;
+}
+/* the doctor's picture is the drop with her head above it */
+.ap-pillars > li:nth-child(2) img {
+  margin-top: -34.01%;
+}
+.ap-pillars h3 {
+  margin-top: calc(44 * var(--u));
+  font-size: max(22px, calc(42 * var(--u)));
+  font-weight: 400;
+  line-height: 1.16;
+  letter-spacing: -0.028em;
+  text-wrap: balance;
+  color: var(--c-fg);
+}
+.ap-pillars p {
+  max-width: calc(300 * var(--u));
+  margin: calc(16 * var(--u)) auto 0;
+  font: 400 max(13px, calc(19 * var(--u))) / 1.55 var(--font-mono);
+  text-wrap: balance;
+  color: var(--c-body);
+}
+
+/* ---------- support every step of the way: samagra's band and buttons ---------- */
+.ap-stages {
+  position: relative;
+  height: calc(1060 * var(--u));
+  margin-top: calc(220 * var(--u));
+  overflow: hidden;
+  background: linear-gradient(180deg, #fff 0, #c3cbfa 16%, #bcb4e6 36%, #df958f 62%, #fb8460 84%, #ffb08f 93%, #fff 100%);
+}
+.ap-stages h2 {
+  position: relative;
+  z-index: 1;
+  margin-top: calc(130 * var(--u));
+  font-size: max(34px, calc(80 * var(--u)));
+  font-weight: 300;
+  line-height: 1.05;
+  letter-spacing: -0.042em;
+  text-align: center;
+  color: #2b2440;
+}
+.ap-stages > div {
+  position: absolute;
+  left: 50%;
+  top: calc(250 * var(--u));
+  width: calc(620 * var(--u));
+  aspect-ratio: 1;
+  translate: -50% 0;
+}
+.ap-stages svg {
+  position: absolute;
+  left: -50%;
+  top: -50%;
+  width: 200%;
+  max-width: none;
+  height: 200%;
+}
+.ap-stages img {
+  position: relative;
+  width: 100%;
+  height: auto;
+  -webkit-mask-image: radial-gradient(closest-side, #000 78%, transparent 90%);
+  mask-image: radial-gradient(closest-side, #000 78%, transparent 90%);
+}
+/* the stages as samagra's buttons: outlined white pills, the one she's in filled dark */
+.ap-stages li {
+  position: absolute;
+  padding: 0.62em 1.2em;
+  border: 1px solid #2b2440;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.92);
+  font-size: max(15px, calc(27 * var(--u)));
+  line-height: 1.1;
+  white-space: nowrap;
+  color: #1c1c1c;
+  translate: -50% -50%;
+}
+.ap-stages li:nth-child(1) {
+  left: -36%;
+  top: 46%;
+}
+.ap-stages li:nth-child(2) {
+  left: 50%;
+  top: 101%;
+  background: #151515;
+  color: #fff;
+}
+.ap-stages li:nth-child(3) {
+  left: 136%;
+  top: 46%;
+}
+
+/* ================================================================== phones */
+@media (max-width: 1023.98px) {
+  .ap {
+    --mono: 15px;
+  }
+  .ap-nav {
+    display: none;
+  }
+  .ap-col,
+  .ap-hero {
+    width: auto;
+    max-width: 680px;
+    margin-inline: auto;
+    padding-inline: 20px;
+  }
+  .ap-sec,
+  .ap-sec-t {
+    padding-top: 104px;
+    scroll-margin-top: 0;
+  }
+  .ap-h2 {
+    font-size: 34px;
+  }
+  .ap-head {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  .ap-head .ap-mono {
+    padding-top: 0;
+  }
+
+  /* hero: the name, the scene, then the line and the facts as ruled rows */
+  .ap-hero {
+    display: block;
+    min-height: 0;
+    padding-top: 18px;
+  }
+  .ap-glow {
+    inset: 140px -30% auto;
+    width: auto;
+    height: 420px;
+    filter: blur(26px);
+  }
+  .ap-title {
+    margin: 0 0 0 -3px;
+    font-size: min(17vw, 72px);
+  }
+  .ap-hero-pic {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    margin-top: 20px;
+  }
+  .ap-hero-foot {
+    padding: 30px 0 34px;
+  }
+  .ap-crumb {
+    font-size: 14px;
+  }
+  .ap-sub {
+    max-width: 19em;
+    margin-top: 16px;
+    font-size: 21px;
+  }
+  .ap-facts {
+    display: block;
+    padding: 0;
+    border: 0;
+    border-top: 1px solid var(--c-line);
+  }
+  .ap-facts > div {
+    display: grid;
+    grid-template-columns: 92px 1fr;
+    align-items: baseline;
+    column-gap: 14px;
+    padding: 13px 0;
+    border-bottom: 1px solid var(--c-line);
+  }
+  .ap-facts dt {
+    font-size: 12.5px;
+  }
+  .ap-facts dd {
+    margin: 0;
+    font-size: 14.5px;
+  }
+
+  .ap-over {
+    display: block;
+    padding-top: 72px;
+  }
+  .ap-over-pic {
+    width: 100%;
+    margin-top: 40px;
+  }
+  .ap-lead {
+    width: auto;
+    font-size: 15px;
+  }
+  .ap-lead p:first-child {
+    font: 400 22px/1.36 var(--font-sans);
+    letter-spacing: -0.015em;
+    color: var(--c-fg);
+  }
+
+  .ap-state {
+    display: grid;
+    place-items: center;
+    margin-top: 48px;
+    padding: 122px 20px 0;
+    text-align: center;
+  }
+  .ap-mark {
+    left: calc(50% - 200px);
+    top: 0;
+    width: 400px;
+  }
+  .ap-state p {
+    width: auto;
+    max-width: 345px;
+    font-size: 28px;
+    text-shadow: 0 0 24px #fff;
+  }
+  .ap-state + .ap-sec {
+    padding-top: 72px;
+  }
+
+  .ap-goals {
+    grid-template-columns: 1fr;
+    gap: 10px;
+    margin-top: 26px;
+  }
+  .ap-goals li {
+    min-height: 0;
+    gap: 18px;
+    padding: 20px 18px;
+    border-radius: 16px;
+    font-size: min(6vw, 25px);
+  }
+
+  .ap-rule {
+    margin-top: 24px;
+  }
+
+  .ap-big {
+    font-size: min(5.8vw, 25px);
+  }
+  .ap-hmw {
+    padding-top: 72px;
+  }
+  .ap-eye {
+    margin-bottom: 12px;
+    font-size: 14px;
+  }
+  .ap-q {
+    font-size: min(9.6vw, 42px);
+    line-height: 1.08;
+  }
+  .ap-calm,
+  .ap-ends {
+    width: 100%;
+  }
+  .ap-calm {
+    margin-top: 28px;
+  }
+  .ap-ends {
+    font-size: 11px;
+    letter-spacing: 0.08em;
+  }
+
+  .ap-grad {
+    margin-left: 0;
+    max-width: none;
+    font-size: 40px;
+  }
+  .ap-grad span {
+    margin-bottom: 10px;
+    font-size: 13px;
+  }
+  /* the long screens: myAadhaar's walkthrough instead */
+  .ap-feat {
+    display: none;
+  }
+  .ap-note h3 {
+    font-size: 23px;
+  }
+  .ap-note p {
+    margin-top: 6px;
+    font-size: 16.5px;
+  }
+  .ap-note ul {
+    margin-top: 14px;
+    font-size: 15px;
+  }
+  .ap-note li {
+    padding: 10px 0 10px 20px;
+  }
+  .ap-note li::before {
+    top: calc(10px + 0.55em);
+  }
+
+  /* the note, then the screen with its detail laid over its corner */
+  .ap-axes {
+    display: grid;
+    margin-top: 72px;
+  }
+  .ap-axes-n,
+  .ap-axes[data-flip] .ap-axes-n {
+    position: static;
+    width: auto;
+  }
+  .ap-axes figure {
+    width: 76%;
+    height: auto;
+    max-height: 560px;
+    margin: 28px auto 0;
+    border-radius: 24px 24px 0 0;
+  }
+  .ap-axes-s,
+  .ap-axes[data-flip] .ap-axes-s {
+    position: relative;
+    left: auto;
+    right: auto;
+    top: auto;
+    width: 62%;
+    margin: -46% 0 0 auto;
+  }
+  /* the close-up only repeats what its screen already shows at this size */
+  .ap-axes[data-flip] .ap-axes-s {
+    display: none;
+  }
+
+  .ap-row {
+    display: block;
+    margin-top: 72px;
+  }
+  .ap-row .ap-note {
+    padding: 0;
+  }
+  /* the middle screen centred, its neighbours past the edges */
+  .ap-row-p {
+    justify-content: center;
+    gap: 12px;
+    margin: 30px -20px 0;
+    overflow: hidden;
+  }
+  .ap-row-p figure {
+    width: 44%;
+    max-width: 230px;
+    border-radius: 18px;
+  }
+  .ap-row-p figure:nth-child(2) {
+    width: 52%;
+    max-width: 270px;
+  }
+
+  .ap-band {
+    margin-top: 104px;
+    padding: 20px 0 72px;
+  }
+  .ap-band h2 {
+    max-width: 680px;
+    padding-inline: 20px;
+    font-size: 33px;
+    text-align: left;
+  }
+  .ap-fan {
+    justify-content: flex-start;
+    align-items: flex-end;
+    gap: 12px;
+    margin-top: 30px;
+    padding: 0 20px 6px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 20px;
+    scrollbar-width: none;
+  }
+  .ap-fan::-webkit-scrollbar {
+    display: none;
+  }
+  .ap-fan li,
+  .ap-fan li:nth-child(n) {
+    width: min(56vw, 230px);
+    scroll-snap-align: center;
+  }
+  .ap-fan figure {
+    border-radius: 18px;
+  }
+  .ap-fan span {
+    margin-top: 12px;
+    font-size: 13.5px;
+  }
+
+  /* shifts: from over to, the arrows between, each a ruled row */
+  .ap-shifts {
+    margin-top: 34px;
+  }
+  .ap-shifts li {
+    grid-template-columns: 1fr;
+    row-gap: 10px;
+    min-height: 0;
+    padding: 20px 0;
+    font-size: 19px;
+  }
+  .ap-shifts svg {
+    width: 150px;
+  }
+
+  .ap-said {
+    margin-top: 110px;
+    text-align: left;
+  }
+  .ap-said blockquote {
+    font-size: min(6.8vw, 30px);
+    letter-spacing: -0.025em;
+  }
+  .ap-said figcaption {
+    margin-top: 28px;
+  }
+
+  .ap-next {
+    padding-block: 104px 96px;
+  }
+  .ap-next-h a {
+    flex: none;
+    padding: 0 18px;
+  }
+  .ap-next-r {
+    margin-top: 24px;
+  }
+  .ap-peek {
+    display: none;
+  }
+  .ap-next-c {
+    border-radius: 16px;
+  }
+  .ap-next-c > span {
+    right: 14px;
+    bottom: 14px;
+    padding: 0 18px;
+  }
+  .ap-next-r img {
+    aspect-ratio: 353 / 230;
+  }
+  .ap-next-f {
+    display: block;
+    margin-top: 18px;
+  }
+  .ap-next-f p + p {
+    margin-top: 8px;
+  }
+}
+
+/* small laptops: the type floors meet the scaled columns */
+@media (min-width: 1024px) and (max-width: 1279.98px) {
+  .ap-nav a {
+    font-size: 11px;
+  }
+  .ap-facts {
+    grid-template-columns: 420fr 560fr 360fr auto;
+  }
+  .ap-facts dd {
+    font-size: 12px;
+  }
+}
+
+/* ================================================================== motion (BIAL's) */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .ap-rule {
+    transition: transform 1.4s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .ap-rule:not(.is-in) {
+    transform: scaleX(0);
+  }
+  /* the rings round the pregnancy ring turn slowly, as on samagra's page */
+  .ap-stages svg {
+    animation: ap-spin 90s linear infinite;
+  }
+  .ap-shifts strong {
+    transition: opacity 0.7s ease 0.9s;
+  }
+}
+
+@keyframes ap-spin {
+  to {
+    rotate: 360deg;
+  }
+}
+
+/* ================================================================== samagra's folds after "Support every step of the way"
+   copied from momverse.css (desktop), am- renamed am- so they never touch his page or ours */
+.am-col {
+  width: calc(1468 * var(--u));
+  /* the 1920 frame stays centred on wider screens */
+  margin-inline: calc(max(0px, 50% - 960 * var(--u)) + 228 * var(--u)) auto;
+}
+.am-sec {
+  padding-top: calc(230 * var(--u));
+  /* a chapter link stops with the first line just under the header's frosted band (twice the header's height) */
+  scroll-margin-top: calc(var(--header-h) * 2 + 24px - 230 * var(--u));
+}
+.am-h2 {
+  max-width: 13em;
+  font-size: max(32px, calc(55 * var(--u)));
+  font-weight: 400;
+  line-height: 1.12;
+  letter-spacing: -0.024em;
+  color: var(--c-fg);
+}
+.am-mono {
+  font: 400 var(--mono) / 1.55 var(--font-mono);
+  text-wrap: pretty;
+  color: var(--c-body);
+}
+.am-head {
+  display: grid;
+  grid-template-columns: 1fr calc(673 * var(--u));
+  gap: calc(60 * var(--u));
+  align-items: start;
+}
+.am-head .am-mono {
+  padding-top: calc(10 * var(--u));
+}
+/* as BIAL's "Features that deliver outcomes": left-aligned on the phone's left edge */
+.am-chap {
+  width: fit-content;
+  margin-left: calc(521 * var(--u));
+  padding-bottom: 0.16em;
+  background: linear-gradient(95deg, #e45fb4 8%, #f07412 92%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  font-size: max(34px, calc(60 * var(--u)));
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: transparent;
+}
+/* consumable: on the article's left edge, its first phone */
+#consumable .am-chap {
+  margin-left: calc((1468 - 1344) / 3 * var(--u) + 306 * var(--u));
+}
+.am-chap small {
+  display: block;
+  font-size: inherit;
+}
+.am-note h3 {
+  font-size: max(18px, calc(30 * var(--u)));
+  font-weight: 700;
+  line-height: 1.22;
+  letter-spacing: -0.025em;
+  color: var(--c-fg);
+  text-wrap: balance;
+}
+.am-note p {
+  margin-top: calc(14 * var(--u));
+  font-size: max(15px, calc(25 * var(--u)));
+  line-height: 1.4;
+  letter-spacing: -0.02em;
+  text-wrap: pretty;
+  color: var(--c-body);
+}
+.am-screen {
+  position: relative;
+  overflow: hidden;
+  background: #fff;
+}
+.am-screen img {
+  width: 100%;
+  height: auto;
+}
+.am-long {
+  position: relative;
+  margin-top: calc(110 * var(--u));
+}
+.am-long[data-fit] {
+  margin-top: calc(200 * var(--u));
+}
+.am-long .am-screen {
+  width: calc(424 * var(--u));
+  margin-left: calc(521 * var(--u));
+  border-radius: calc(28 * var(--u));
+  box-shadow:
+    0 0 0 1px rgba(60, 30, 15, 0.05),
+    0 calc(20 * var(--u)) calc(52 * var(--u)) rgba(60, 30, 15, 0.2);
+}
+.am-long ol {
+  position: absolute;
+  inset: 0;
+}
+.am-long li {
+  position: absolute;
+  top: calc(var(--at) * 1%);
+  left: 0;
+  width: calc(389 * var(--u));
+}
+.am-long li[data-side="r"] {
+  right: 0;
+  left: auto;
+  width: calc(368 * var(--u));
+}
+.am-crop {
+  display: none;
+}
+.am-band {
+  margin-top: calc(240 * var(--u));
+  padding: calc(40 * var(--u)) 0 calc(220 * var(--u));
+  background: linear-gradient(180deg, rgba(85, 57, 126, 0) 0, rgba(140, 110, 190, 0.2) 22%, rgba(247, 128, 93, 0.72) 62%, rgba(247, 128, 93, 0.5) 78%, rgba(247, 128, 93, 0) 100%);
+}
+.am-band h2 {
+  max-width: 15em;
+  margin-inline: auto;
+  font-size: max(32px, calc(60 * var(--u)));
+  font-weight: 400;
+  line-height: 1.12;
+  letter-spacing: -0.024em;
+  text-align: center;
+  color: var(--c-fg);
+}
+.am-fan {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: calc(80 * var(--u));
+}
+.am-fan figure {
+  position: relative;
+  width: calc(325 * var(--u));
+}
+.am-fan figure img {
+  border-radius: calc(20 * var(--u)) 0 0 calc(20 * var(--u));
+}
+.am-fan figure:nth-child(2) {
+  z-index: 2;
+  width: calc(423 * var(--u));
+}
+.am-fan figure:nth-child(2) img {
+  border-radius: calc(24 * var(--u));
+  box-shadow: 0 calc(16 * var(--u)) calc(60 * var(--u)) rgba(70, 30, 12, 0.34);
+}
+.am-fan figure:nth-child(3) {
+  z-index: 1;
+  width: calc(370 * var(--u));
+  margin-left: calc(-14 * var(--u));
+}
+.am-fan figure:nth-child(3) img {
+  border-radius: 0 calc(24 * var(--u)) calc(24 * var(--u)) 0;
+  box-shadow: 0 calc(16 * var(--u)) calc(60 * var(--u)) rgba(70, 30, 12, 0.26);
+}
+.am-fan figure:nth-child(4) {
+  width: calc(323 * var(--u));
+}
+.am-fan figure:nth-child(4) img {
+  border-radius: 0 calc(20 * var(--u)) calc(20 * var(--u)) 0;
+}
+.am-fan figcaption {
+  position: absolute;
+  inset: calc(100% + 26 * var(--u)) 0 auto;
+  font-size: max(14px, calc(24 * var(--u)));
+  line-height: 1.3;
+  text-align: center;
+  color: #2a2a2a;
+}
+.am-band img {
+  width: 100%;
+  height: auto;
+}
+.am-band ul {
+  display: none;
+}
+.am-art {
+  display: grid;
+  grid-template-columns: calc(306 * var(--u)) calc(366 * var(--u)) calc(366 * var(--u)) calc(306 * var(--u));
+  justify-content: space-between;
+  margin-top: calc(70 * var(--u));
+}
+.am-art > div:first-child {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: calc(60 * var(--u)) 0 calc(70 * var(--u));
+}
+.am-art > div:last-child {
+  align-self: center;
+}
+.am-art .am-screen {
+  border-radius: calc(26 * var(--u));
+  box-shadow:
+    0 0 0 1px rgba(60, 30, 15, 0.05),
+    0 calc(20 * var(--u)) calc(52 * var(--u)) rgba(60, 30, 15, 0.18);
+}
+.am-sheet {
+  width: 100%;
+  height: auto;
+  border-radius: calc(12 * var(--u));
+  box-shadow: 0 calc(14 * var(--u)) calc(44 * var(--u)) rgba(60, 30, 15, 0.16);
+}
+.am-lift {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: calc(430 * var(--u)) calc(392 * var(--u)) calc(430 * var(--u));
+  justify-content: space-between;
+  margin-top: calc(80 * var(--u));
+}
+.am-lift::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 2% 4% -4%;
+  background:
+    radial-gradient(40% 46% at 38% 36%, rgba(188, 198, 246, 0.85), transparent),
+    radial-gradient(44% 46% at 62% 64%, rgba(247, 151, 110, 0.5), transparent);
+  filter: blur(calc(30 * var(--u)));
+}
+.am-lift .am-screen {
+  grid-column: 2;
+  grid-row: 1;
+  z-index: 1;
+  border-radius: calc(28 * var(--u));
+  box-shadow:
+    0 0 0 1px rgba(60, 30, 15, 0.05),
+    0 calc(24 * var(--u)) calc(64 * var(--u)) rgba(60, 30, 15, 0.22);
+}
+.am-lift > div {
+  position: relative;
+  grid-row: 1;
+  align-self: start;
+  margin-top: calc(96 * var(--u));
+}
+.am-lift > div[data-side="r"] {
+  align-self: end;
+  margin: 0 0 calc(110 * var(--u));
+}
+.am-lift h3 {
+  margin-bottom: calc(22 * var(--u));
+  font-size: max(19px, calc(34 * var(--u)));
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--c-accent);
+}
+.am-lift > div img {
+  width: 100%;
+  height: auto;
+  border-radius: calc(20 * var(--u));
+  box-shadow:
+    0 0 0 1px rgba(60, 30, 15, 0.06),
+    0 calc(16 * var(--u)) calc(46 * var(--u)) rgba(60, 30, 15, 0.15);
+}
+.am-lift > div::before,
+.am-lift > div::after {
+  content: "";
+  position: absolute;
+  top: 54%;
+  left: 100%;
+  width: calc(108 * var(--u));
+  height: 1px;
+  background: #d85d23;
+  transform-origin: right;
+}
+.am-lift > div::after {
+  width: 9px;
+  height: 9px;
+  margin: -4px 0 0 -4px;
+  border-radius: 50%;
+  box-shadow: 0 0 0 5px rgba(216, 93, 35, 0.16);
+}
+.am-lift > div[data-side="r"]::before {
+  right: 100%;
+  left: auto;
+  transform-origin: left;
+}
+.am-lift > div[data-side="r"]::after {
+  left: 0;
+}
+.am-shifts {
+  margin-top: calc(70 * var(--u));
+  border-bottom: 1px solid var(--c-line);
+}
+.am-shifts li {
+  display: grid;
+  grid-template-columns: calc(590 * var(--u)) calc(273 * var(--u)) 1fr;
+  column-gap: calc(34 * var(--u));
+  align-items: center;
+  min-height: calc(176 * var(--u));
+  border-top: 1px solid var(--c-line);
+  font-size: max(24px, calc(48 * var(--u)));
+  line-height: 1.18;
+  letter-spacing: -0.02em;
+  color: var(--c-muted);
+}
+.am-shifts svg {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.am-shifts strong {
+  font-weight: 400;
+  color: #e25c05;
+}
+.am-next {
+  padding-block: calc(230 * var(--u)) calc(200 * var(--u));
+}
+.am-next-h {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.am-next-h h2 {
+  font-size: max(28px, calc(50 * var(--u)));
+  font-weight: 500;
+  line-height: 1.12;
+  letter-spacing: -0.028em;
+  color: var(--c-fg);
+}
+.am-next-r {
+  position: relative;
+  margin-top: calc(56 * var(--u));
+}
+.am-next-c,
+.am-peek {
+  display: block;
+  overflow: hidden;
+  border-radius: calc(20 * var(--u));
+}
+.am-next-c {
+  position: relative;
+}
+.am-peek {
+  position: absolute;
+  top: calc(62 * var(--u));
+  width: calc(1235 * var(--u));
+  opacity: 0.55;
+}
+.am-peek:first-child {
+  right: calc(100% + 68 * var(--u));
+}
+.am-peek:last-child {
+  left: calc(100% + 66 * var(--u));
+}
+.am-next-r img {
+  width: 104%;
+  max-width: none;
+  margin: -1% 0 -1% -2%;
+  aspect-ratio: 1467 / 775;
+  object-fit: cover;
+}
+.am-next-c > span {
+  position: absolute;
+  right: calc(37 * var(--u));
+  bottom: calc(52 * var(--u));
+  display: grid;
+  place-items: center;
+  height: max(38px, calc(54 * var(--u)));
+  padding: 0 calc(27 * var(--u));
+  border-radius: 99px;
+  background: rgba(40, 40, 40, 0.72);
+  font: 400 max(13px, calc(19 * var(--u))) / 1 var(--font-mono);
+  color: #fff;
+}
+.am-next-f {
+  display: grid;
+  grid-template-columns: calc(480 * var(--u)) 1fr;
+  align-items: end;
+  margin-top: calc(34 * var(--u));
+  font-size: max(16px, calc(26 * var(--u)));
+  line-height: 1.4;
+  letter-spacing: -0.015em;
+  color: var(--c-body);
+}
+.am-next-f p:first-child {
+  font-size: max(22px, calc(38 * var(--u)));
+  line-height: 1.2;
+  color: var(--c-fg);
+}
+.am-next-f span {
+  display: block;
+  margin-bottom: 6px;
+  font: 500 max(11px, calc(15 * var(--u))) / 1 var(--font-mono);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--c-muted);
+}
+.am-star {
+  width: calc(340 * var(--u));
+  margin-bottom: calc(28 * var(--u));
+  padding: calc(22 * var(--u)) calc(22 * var(--u)) calc(14 * var(--u));
+  border-radius: calc(20 * var(--u));
+  background: #fff;
+  box-shadow:
+    0 0 0 1px rgba(60, 30, 15, 0.06),
+    0 calc(16 * var(--u)) calc(46 * var(--u)) rgba(60, 30, 15, 0.14);
+}
+.am-star img {
+  width: 100%;
+  height: auto;
+}
+.am-star img:first-child,
+.am-star picture:first-child img {
+  width: 82%;
+  margin-inline: auto;
+}
+.am-comm {
+  margin-top: calc(220 * var(--u));
+  padding: calc(120 * var(--u)) 0 calc(130 * var(--u));
+  background: linear-gradient(180deg, #fff, #e3e6ff 18%, #d4daff 60%, #eeeaff 84%, #fff);
+}
+.am-mono b {
+  font-weight: 600;
+  color: var(--c-fg);
+}
+.am-comm {
+  overflow: hidden;
+}
+.am-hub {
+  position: relative;
+  isolation: isolate;
+  margin-top: calc(90 * var(--u));
+}
+.am-hub > svg {
+  position: absolute;
+  z-index: -1;
+  left: 50%;
+  top: 50%;
+  width: calc(1640 * var(--u));
+  max-width: none;
+  height: auto;
+  translate: -50% -50%;
+}
+.am-hub .am-screen {
+  width: calc(450 * var(--u));
+  margin-inline: auto;
+  border-radius: calc(30 * var(--u));
+  box-shadow: 0 calc(30 * var(--u)) calc(90 * var(--u)) rgba(60, 60, 140, 0.32);
+}
+.am-hub > ol > li {
+  position: absolute;
+  left: 0;
+  width: calc(474 * var(--u));
+}
+.am-hub > ol > li:nth-child(even) {
+  right: 0;
+  left: auto;
+}
+.am-hub > ol > li:nth-child(1) {
+  top: 5%;
+}
+.am-hub > ol > li:nth-child(2) {
+  top: 13%;
+}
+.am-hub > ol > li:nth-child(3) {
+  top: 53%;
+}
+.am-hub > ol > li:nth-child(4) {
+  top: 58%;
+}
+.am-hub h3 {
+  width: calc(470 * var(--u));
+  margin-bottom: calc(24 * var(--u));
+  font-size: max(16px, calc(29 * var(--u)));
+  font-weight: 400;
+  line-height: 1.26;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+  color: #2b2746;
+}
+.am-card {
+  display: grid;
+  gap: calc(20 * var(--u));
+  padding: calc(28 * var(--u));
+  border-radius: calc(22 * var(--u));
+  background: #fff;
+  box-shadow: 0 calc(18 * var(--u)) calc(56 * var(--u)) rgba(60, 60, 140, 0.24);
+  font: 400 max(12px, calc(19 * var(--u))) / 1.4 var(--font-inter);
+  color: #4b4b52;
+}
+.am-card b {
+  font-weight: 500;
+  color: #17171c;
+}
+.am-tabs {
+  display: flex;
+  gap: calc(26 * var(--u));
+  padding-bottom: calc(16 * var(--u));
+  border-bottom: 1px solid #ececf2;
+  white-space: nowrap;
+  color: #85858d;
+}
+.am-tabs b {
+  color: #d1500f;
+  margin-bottom: calc(-16 * var(--u) - 1px);
+  padding-bottom: calc(16 * var(--u));
+  border-bottom: 2px solid #d1500f;
+}
+.am-line {
+  display: flex;
+  align-items: center;
+  gap: calc(18 * var(--u));
+}
+.am-line img {
+  flex: none;
+  width: max(36px, calc(62 * var(--u)));
+  height: auto;
+  border-radius: 13% 50% 50% 50%;
+}
+.am-ask {
+  background: #b3bdfb;
+}
+.am-field {
+  padding: calc(22 * var(--u));
+  border-radius: calc(14 * var(--u));
+  background: #fff;
+  color: #17171c;
+}
+.am-field i {
+  display: inline-block;
+  width: 1.5px;
+  height: 1.1em;
+  margin-left: 4px;
+  background: #ee6a30;
+  vertical-align: -0.16em;
+}
+.am-anon {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: calc(14 * var(--u));
+  color: #17171c;
+}
+.am-anon span {
+  position: relative;
+  width: 2.4em;
+  height: 1.35em;
+  border-radius: 99px;
+  background: #ee6a30;
+}
+.am-anon span::before {
+  content: "";
+  position: absolute;
+  left: 0.16em;
+  top: 0.16em;
+  width: 1.03em;
+  height: 1.03em;
+  border-radius: 50%;
+  background: #fff;
+  translate: 1.05em 0;
+}
+/* the community's banner is for phones only */
+.am-safe {
+  display: none;
+}
+/* ---------- wide screens: each shift from at the left edge, arrows in the middle, to at the right edge ---------- */
+@media (min-width: 1024px) {
+  .am-shifts li {
+    grid-template-columns: 1fr calc(273 * var(--u)) 1fr;
+    column-gap: calc(48 * var(--u));
+  }
+}
+
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .am-lift > div {
+    transition:
+      opacity 0.9s ease 0.35s,
+      translate 1.2s cubic-bezier(0.22, 1, 0.36, 1) 0.35s;
+  }
+  .am-lift > div::before {
+    transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1) 1s;
+  }
+  .am-lift:not(.is-in) > div {
+    opacity: 0;
+    translate: 90px 0;
+  }
+  .am-lift:not(.is-in) > div[data-side="r"] {
+    translate: -90px 0;
+  }
+  .am-lift:not(.is-in) > div::before {
+    transform: scale(0);
+  }
+  .am-hub > svg {
+    animation: am-spin 120s linear infinite;
+  }
+  .am-hub > ol > li {
+    transition:
+      opacity 0.8s ease calc(var(--i) * 0.18s + 0.3s),
+      translate 1.1s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--i) * 0.18s + 0.3s);
+  }
+  .am-hub:not(.is-in) > ol > li {
+    opacity: 0;
+    translate: 0 34px;
+  }
+  .am-field i {
+    animation: am-caret 1.1s steps(1) infinite;
+  }
+  .am-anon span {
+    animation: am-on 7s ease infinite;
+  }
+  .am-anon span::before {
+    animation: am-knob 7s ease infinite;
+  }
+  .am-shifts path {
+    transition: opacity 0.4s ease calc(var(--j) * 0.08s + 0.1s);
+  }
+  .am-shifts li:not(.is-in) path {
+    opacity: 0;
+  }
+  .am-shifts strong {
+    transition: opacity 0.8s ease 0.5s;
+  }
+  .am-shifts li:not(.is-in) strong {
+    opacity: 0;
+  }
+}
+@keyframes am-spin {
+  to { rotate: 360deg; }
+}
+@keyframes am-caret {
+  50% { opacity: 0; }
+}
+@keyframes am-on {
+  0%, 22% { background: #8c91ad; }
+  28%, 92% { background: #ee6a30; }
+  100% { background: #8c91ad; }
+}
+@keyframes am-knob {
+  0%, 22% { translate: 0 0; }
+  28%, 92% { translate: 1.05em 0; }
+  100% { translate: 0 0; }
+}
+
+/* ---------- the quote, as myAadhaar's (aadhaar.css "the closing quote"), on white: the speaker's column, a hairline, the words ---------- */
+.ap-close {
+  position: relative;
+  min-height: calc(380 * var(--u));
+}
+.ap-close-rule {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 1px;
+  background: var(--c-line);
+  transform-origin: left;
+}
+.ap-who {
+  position: absolute;
+  left: 0;
+  top: calc(72 * var(--u));
+  width: calc(420 * var(--u));
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: calc(24 * var(--u));
+  align-items: start;
+}
+.ap-who-disc {
+  grid-row: 1 / span 3;
+  display: grid;
+  place-items: center;
+  width: calc(88 * var(--u));
+  height: calc(88 * var(--u));
+  border-radius: 50%;
+  border: max(1px, calc(1.5 * var(--u))) solid #f36609;
+  background: radial-gradient(circle at 30% 25%, rgba(243, 102, 9, 0.16), rgba(243, 102, 9, 0.03) 70%);
+  box-shadow: 0 0 calc(40 * var(--u)) rgba(243, 102, 9, 0.14);
+  color: #f36609;
+  font-size: max(15px, calc(24 * var(--u)));
+  font-weight: 500;
+  letter-spacing: 0.04em;
+}
+.ap-who-name {
+  font-size: max(20px, calc(34 * var(--u)));
+  font-weight: 500;
+  line-height: 1.18;
+  letter-spacing: -0.02em;
+  color: var(--c-fg);
+}
+.ap-who-role,
+.ap-who-org {
+  font: 500 max(11px, calc(15 * var(--u))) / 1.47 var(--font-mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.ap-who-role {
+  margin-top: calc(18 * var(--u));
+  color: #f36609;
+}
+.ap-who-org {
+  margin-top: calc(4 * var(--u));
+  font-weight: 400;
+  color: var(--c-muted);
+}
+.ap-close-split {
+  position: absolute;
+  left: calc(470 * var(--u));
+  top: calc(72 * var(--u));
+  bottom: calc(40 * var(--u));
+  width: 1px;
+  background: linear-gradient(180deg, var(--c-line), transparent);
+}
+/* in the flow (not absolute), so the fold grows to hold all the words and the next fold starts below them */
+.ap-close-text {
+  margin-left: calc(520 * var(--u));
+  padding-top: calc(64 * var(--u));
+  font-size: max(24px, calc(46 * var(--u)));
+  font-weight: 500;
+  line-height: 1.26;
+  letter-spacing: -0.015em;
+  color: var(--c-fg);
+  transition: color 0.9s ease;
+}
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  /* the hairline draws in, the speaker rises in */
+  .ap-close .ap-close-rule {
+    transform: scaleX(0);
+    transition: transform 1.6s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .ap-close.is-in .ap-close-rule {
+    transform: none;
+  }
+  .ap-who,
+  .ap-close-split {
+    opacity: 0;
+    translate: 0 calc(18 * var(--u));
+    transition:
+      opacity 0.9s ease 0.4s,
+      translate 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.4s;
+  }
+  .ap-close.is-in .ap-who,
+  .ap-close.is-in .ap-close-split {
+    opacity: 1;
+    translate: 0 0;
+  }
+  /* the statement under the X: every word starts muted and takes the full ink as it scrolls up */
+  .ap-state p.is-scrub > span {
+    color: #d4d4d4;
+    transition: color 0.45s ease;
+  }
+  .ap-state p.is-scrub > span.on {
+    color: var(--c-fg);
+  }
+}
+
+/* web stories, as the long phones above: the story screen on the column's centre (am-long), its words at left, the
+   week's guide card at right */
+.am-story {
+  margin-top: 0;
+}
+.am-story .am-guide {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* ================================================================== phone: samagra's phone rules for his folds (momverse.css), am- renamed */
+@media (max-width: 1023.98px) {
+  .am-col {
+    width: auto;
+    max-width: 680px;
+    margin-inline: auto;
+    padding-inline: 20px;
+  }
+  .am-sec {
+    padding-top: 100px;
+    scroll-margin-top: 0;
+  }
+  .am-h2 {
+    font-size: 34px;
+  }
+  .am-head {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .am-head .am-mono {
+    padding-top: 0;
+  }
+  .am-next {
+    padding-block: 104px 96px;
+  }
+  .am-next-r {
+    margin-top: 24px;
+  }
+  .am-peek {
+    display: none;
+  }
+  .am-next-c {
+    border-radius: 16px;
+  }
+  .am-next-c > span {
+    right: 14px;
+    bottom: 14px;
+    padding: 0 18px;
+  }
+  .am-next-r img {
+    aspect-ratio: 353 / 230;
+  }
+  .am-next-f {
+    display: block;
+    margin-top: 18px;
+  }
+  .am-next-f p + p {
+    margin-top: 8px;
+  }
+  .am-chap {
+    margin-inline: 0;
+    text-align: left;
+    font-size: min(9.6vw, 46px);
+    line-height: 1.04;
+  }
+  .am-chap small {
+    color: var(--c-muted);
+    font: 500 13px/1 var(--font-mono);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .am-note h3 {
+    font-size: 22px;
+  }
+  .am-note p {
+    margin-top: 6px;
+    font-size: 16px;
+  }
+  /* the long phone comes apart: each note, then the part of the screen it is about */
+  .am-long,
+  .am-long[data-fit] {
+    margin-top: 32px;
+  }
+  .am-long + .am-long[data-fit] {
+    margin-top: 52px;
+  }
+  .am-long > .am-screen {
+    display: none;
+  }
+  .am-long ol {
+    position: static;
+    display: grid;
+    gap: 52px;
+  }
+  .am-long li:nth-child(n) {
+    position: static;
+    display: flex;
+    flex-direction: column;
+    width: auto;
+  }
+  .am-crop {
+    position: relative;
+    display: block;
+    aspect-ratio: var(--ar);
+    margin-top: 18px;
+    overflow: hidden;
+    border-radius: 20px;
+    box-shadow:
+      0 0 0 1px rgba(60, 30, 15, 0.07),
+      0 14px 36px rgba(60, 30, 15, 0.14);
+  }
+  .am-crop img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: auto;
+    translate: 0 calc(var(--y) * -1%);
+  }
+  .am-band {
+    margin-top: 90px;
+    padding: 30px 0 76px;
+  }
+  .am-band h2 {
+    max-width: 680px;
+    padding-inline: 20px;
+    font-size: 33px;
+    text-align: left;
+  }
+  .am-fan {
+    display: none;
+  }
+  .am-band ul {
+    display: flex;
+    gap: 14px;
+    margin-top: 30px;
+    padding: 0 20px 10px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 20px;
+    scrollbar-width: none;
+  }
+  .am-band ul::-webkit-scrollbar {
+    display: none;
+  }
+  .am-band li {
+    flex: none;
+    scroll-snap-align: start;
+  }
+  .am-band li img {
+    height: 400px;
+    border-radius: 18px;
+    object-fit: cover;
+    object-position: top;
+    background: #fff;
+  }
+  .am-band li span {
+    display: block;
+    margin-top: 14px;
+    font-size: 16px;
+    line-height: 1.2;
+    color: #2a2a2a;
+  }
+  .am-story {
+    margin-top: 90px;
+  }
+  .am-story::before {
+    background: linear-gradient(180deg, rgba(34, 29, 26, 0.9), rgba(34, 29, 26, 0.62) 50%, rgba(34, 29, 26, 0.4));
+  }
+  .am-story .am-col {
+    height: auto;
+    padding-block: 72px 0;
+  }
+  .am-story h2,
+  .am-story p {
+    width: auto;
+  }
+  .am-story h2 {
+    font-size: min(10.6vw, 52px);
+  }
+  .am-story p {
+    margin-top: 14px;
+    font-size: 17px;
+  }
+  .am-story .am-screen {
+    /* down to the photograph's foot, short of its words */
+    position: relative;
+    right: auto;
+    top: auto;
+    width: 78%;
+    max-width: 320px;
+    aspect-ratio: 300 / 396;
+    margin: 34px 0 0 auto;
+    border-radius: 22px;
+  }
+  .am-story .am-guide {
+    position: relative;
+    right: auto;
+    bottom: auto;
+    width: 88%;
+    max-width: 350px;
+    margin: -84px 0 24px -16px;
+  }
+  .am-star {
+    order: 2;
+    width: 100%;
+    max-width: 360px;
+    margin: 18px auto 0;
+    padding: 20px 18px 12px;
+    border-radius: 20px;
+  }
+  /* community: each thing it does with its piece of the feed, then the feed itself */
+  .am-comm {
+    margin-top: 90px;
+    padding: 70px 0 80px;
+  }
+  .am-hub {
+    display: flex;
+    flex-direction: column;
+    margin-top: 34px;
+  }
+  .am-hub > svg {
+    top: 250px;
+    width: 720px;
+  }
+  .am-hub .am-screen {
+    width: 80%;
+    max-width: 310px;
+    aspect-ratio: 300 / 440;
+    border-radius: 24px;
+  }
+  .am-hub > ol {
+    display: grid;
+    gap: 34px;
+    margin-top: 44px;
+  }
+  .am-hub > ol > li:nth-child(n) {
+    position: static;
+    width: auto;
+  }
+  .am-hub > ol > li:nth-child(n) h3 {
+    width: auto;
+    margin: 0 0 14px;
+    font-size: 20px;
+  }
+  .am-card {
+    gap: 14px;
+    padding: 18px;
+    border-radius: 18px;
+    font-size: 15px;
+  }
+  .am-tabs {
+    gap: 20px;
+    padding-bottom: 12px;
+  }
+  .am-tabs b {
+    margin-bottom: -13px;
+    padding-bottom: 12px;
+  }
+  .am-line {
+    gap: 12px;
+  }
+  .am-line img {
+    width: 44px;
+  }
+  .am-field {
+    padding: 15px;
+    border-radius: 12px;
+  }
+  .am-anon {
+    gap: 10px;
+  }
+  /* the content, then each way on from it, on one line down the page */
+  .am-lift {
+    display: block;
+    margin-top: 28px;
+  }
+  .am-lift::before {
+    inset: 0 -20px;
+    filter: blur(20px);
+  }
+  .am-lift .am-screen {
+    width: 84%;
+    max-width: 340px;
+    margin-inline: auto;
+    aspect-ratio: 300 / 448;
+    border-radius: 22px;
+  }
+  .am-lift > div,
+  .am-lift > div[data-side="r"] {
+    max-width: 480px;
+    margin: 0 auto;
+    padding-top: 66px;
+  }
+  .am-lift h3 {
+    margin-bottom: 14px;
+    font-size: 22px;
+    text-align: center;
+  }
+  .am-lift > div img {
+    border-radius: 18px;
+  }
+  .am-lift > div:nth-child(n)::before {
+    top: 0;
+    left: 50%;
+    right: auto;
+    width: 1px;
+    height: 46px;
+    transform-origin: top;
+  }
+  .am-lift > div:nth-child(n)::after {
+    top: 46px;
+    left: 50%;
+  }
+  /* the article, its guide lifted over its foot; then the tips under their note */
+  .am-art {
+    display: flex;
+    flex-direction: column;
+    margin-top: 32px;
+  }
+  .am-art > div:first-child {
+    display: contents;
+  }
+  .am-art > div:nth-child(2) {
+    order: 1;
+    width: 82%;
+    margin: 22px 0 0 auto;
+  }
+  .am-art .am-screen {
+    aspect-ratio: 300 / 480;
+    border-radius: 20px;
+  }
+  .am-sheet {
+    position: relative;
+    z-index: 1;
+    order: 2;
+    width: 78%;
+    max-width: 320px;
+    margin-top: -240px;
+  }
+  .am-art > div:last-child {
+    order: 3;
+    align-self: stretch;
+    margin-top: 52px;
+  }
+  .am-art > div:nth-child(3) {
+    order: 4;
+    margin-top: 18px;
+  }
+  .am-art > div:nth-child(3) .am-screen {
+    aspect-ratio: 0.92;
+  }
+  .am-art > div:nth-child(3) img {
+    translate: 0 -34% !important;
+  }
+  /* shifts: a worry crossed off, leading down to its answer ticked */
+  .am-shifts {
+    display: grid;
+    gap: 34px;
+    margin-top: 32px;
+    border: 0;
+  }
+  .am-shifts li {
+    position: relative;
+    display: block;
+    min-height: 0;
+    padding-left: 54px;
+    border: 0;
+    font-size: 17px;
+    line-height: 1.3;
+  }
+  .am-shifts svg {
+    display: none;
+  }
+  .am-shifts li > span:first-child {
+    display: block;
+    padding-top: 4px;
+  }
+  .am-shifts strong {
+    display: block;
+    margin-top: 26px;
+    font-size: min(6.9vw, 31px);
+    line-height: 1.16;
+    letter-spacing: -0.025em;
+  }
+  .am-shifts li::before,
+  .am-shifts strong::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: center / 14px no-repeat;
+  }
+  .am-shifts li::before {
+    top: 0;
+    background-color: #ededf0;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14' fill='none' stroke='%23737373' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath d='M3 3l8 8M11 3l-8 8'/%3E%3C/svg%3E");
+  }
+  .am-shifts strong::before {
+    margin-top: 1px;
+    background-color: #ee6a30;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14' fill='none' stroke='%23fff' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.500 7.500l3 3 6-7'/%3E%3C/svg%3E");
+  }
+  .am-shifts li::after {
+    content: "";
+    position: absolute;
+    left: 15.5px;
+    top: 35px;
+    width: 1px;
+    height: 16px;
+    background: linear-gradient(180deg, #c9c9ce, #ee6a30);
+  }
+  .am-sec {
+    padding-top: 76px;
+  }
+  /* the long phones: their parts side by side to swipe, one height, the note under each */
+  .am-long,
+  .am-long[data-fit] {
+    margin-top: 24px;
+  }
+  .am-long ol {
+    display: flex;
+    gap: 14px;
+    margin-inline: -20px;
+    padding: 2px 20px 24px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 20px;
+    scrollbar-width: none;
+  }
+  .am-long ol::-webkit-scrollbar {
+    display: none;
+  }
+  .am-long li:nth-child(n) {
+    flex: 0 0 84%;
+    max-width: 350px;
+    scroll-snap-align: start;
+  }
+  .am-long .am-crop,
+  .am-long .am-star {
+    order: -1;
+    width: 100%;
+    height: min(94vw, 390px);
+    margin: 0 0 18px;
+    aspect-ratio: auto;
+  }
+  .am-star {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    overflow: hidden;
+  }
+  .am-star img:first-child,
+  .am-star picture:first-child img {
+    width: 54%;
+  }
+  .am-story {
+    margin-top: 64px;
+  }
+  .am-story .am-col {
+    padding-top: 56px;
+  }
+  .am-story .am-guide {
+    left: auto;
+    z-index: 2;
+  }
+  .am-band {
+    margin-top: 40px;
+  }
+  /* each format whole: the cards take their pictures' own shapes */
+  .am-band li:last-child img {
+    object-fit: contain;
+    object-position: center;
+  }
+  /* community: its four cards are the feed */
+  .am-comm {
+    margin-top: 50px;
+    padding: 56px 0 60px;
+  }
+  .am-hub {
+    margin-top: 28px;
+  }
+  .am-hub .am-screen {
+    display: none;
+  }
+  .am-hub > ol {
+    gap: 26px;
+    margin-top: 0;
+  }
+  .am-hub > ol > li:nth-child(n) h3 {
+    margin-bottom: 11px;
+    font-size: 18px;
+  }
+  .am-art .am-screen {
+    aspect-ratio: 300 / 400;
+  }
+  .am-sheet {
+    width: 70%;
+    margin-top: -210px;
+  }
+  .am-art > div:last-child {
+    margin-top: 40px;
+  }
+  .am-art > div:nth-child(3) .am-screen {
+    aspect-ratio: 1.08;
+  }
+  .am-lift .am-screen {
+    aspect-ratio: 300 / 250;
+  }
+  .am-lift > div,
+  .am-lift > div[data-side="r"] {
+    padding-top: 56px;
+  }
+  .am-lift > div:nth-child(n)::before {
+    height: 36px;
+  }
+  .am-lift > div:nth-child(n)::after {
+    top: 36px;
+  }
+  .am-next {
+    padding-block: 76px 70px;
+  }
+  .am-hub {
+    max-width: 480px;
+    margin-inline: auto;
+    overflow: hidden;
+    border-radius: 24px;
+    background: #fff;
+    box-shadow: 0 22px 60px rgba(60, 60, 140, 0.24);
+  }
+  .am-hub > svg {
+    display: none;
+  }
+  .am-safe {
+    display: block;
+  }
+  .am-safe img {
+    width: 100%;
+    height: auto;
+  }
+  .am-hub > ol,
+  .am-hub .am-card {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .am-hub > ol {
+    gap: 0;
+  }
+  .am-hub .am-line img {
+    border-radius: 50%;
+  }
+  .am-hub > ol > li:nth-child(n) {
+    padding: 22px 18px;
+  }
+  .am-hub > ol > li + li {
+    border-top: 1px solid #e4e6f6;
+  }
+  .am-hub > ol > li:nth-child(n) h3 {
+    margin-bottom: 14px;
+    font-size: 19px;
+    line-height: 1.28;
+  }
+  .am-hub .am-card {
+    gap: 12px;
+    padding: 14px;
+    border-radius: 16px;
+    background: #f1f2ff;
+    box-shadow: none;
+    font-size: 14.5px;
+  }
+  .am-hub .am-card.am-ask {
+    background: #b3bdfb;
+  }
+  .am-hub .am-tabs {
+    gap: min(4vw, 18px);
+    font-size: min(3.7vw, 14.5px);
+    border-color: #d9dcf5;
+  }
+}
+
+/* ================================================================== phone: our own folds (the ones not from samagra) */
+@media (max-width: 1023.98px) {
+  /* discovery: the three cards one under another, each its full width, the insight under it */
+  .ap-voices {
+    grid-template-columns: 1fr;
+    row-gap: 44px;
+    margin-top: 30px;
+  }
+  .ap-card {
+    height: auto !important;
+    aspect-ratio: 4 / 4.4;
+    border-width: 1px;
+    border-radius: 18px;
+  }
+  .ap-card::after {
+    height: 90px;
+  }
+  .ap-chip {
+    left: 14px;
+    top: 14px;
+    padding-inline: 12px;
+    box-shadow: inset 0 0 6px #fff;
+  }
+  .ap-card blockquote {
+    min-height: 0;
+    padding: 18px 18px 20px;
+    border-radius: 18px;
+    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(16px);
+    font-size: 17px;
+    line-height: 1.3;
+  }
+  .ap-insight {
+    gap: 8px;
+    margin-top: 18px;
+    font-size: 11px;
+  }
+  .ap-take {
+    gap: 12px;
+    margin-top: 12px;
+    font-size: 22px;
+  }
+  .ap-take span {
+    top: -4px;
+    font-size: 12px;
+  }
+
+  /* insight: one column */
+  /* the review picture's tighter rhythm round the question, on the phone's own scale */
+  .ap-ins {
+    padding-top: 40px;
+  }
+  .ap-ins .ap-hmw {
+    padding-top: 64px;
+  }
+  #strategy.ap-sec {
+    padding-top: 96px;
+    scroll-margin-top: 0;
+  }
+  .ap-split {
+    column-count: 1;
+  }
+
+  /* pillars, as samagra's on phones: the picture at left, its words beside it */
+  .ap-pillars {
+    grid-template-columns: 1fr;
+    gap: 40px;
+    margin-top: 44px;
+    text-align: left;
+  }
+  .ap-pillars > li {
+    display: grid;
+    grid-template-columns: 112px 1fr;
+    column-gap: 20px;
+    align-items: center;
+  }
+  .ap-pillars > li > figure {
+    grid-row: 1 / span 2;
+    width: 112px;
+  }
+  .ap-pillars > li:nth-child(2) {
+    margin-top: 30px;
+  }
+  .ap-pillars h3 {
+    align-self: end;
+    margin: 0;
+    font-size: 23px;
+  }
+  .ap-pillars p {
+    align-self: start;
+    max-width: none;
+    margin: 6px 0 0;
+    font-size: 14px;
+    line-height: 1.45;
+  }
+
+  /* support every step of the way, as samagra's on phones: the words at the top left, the ring under them */
+  .ap-stages {
+    height: 640px;
+    margin-top: 80px;
+  }
+  .ap-stages h2 {
+    max-width: 680px;
+    margin: 84px auto 0;
+    padding-inline: 20px;
+    font-size: min(10.6vw, 52px);
+    text-align: left;
+  }
+  .ap-stages > div {
+    top: 232px;
+    width: min(66vw, 290px);
+  }
+  .ap-stages li:nth-child(1) {
+    left: 8%;
+    top: -2%;
+  }
+  .ap-stages li:nth-child(2) {
+    top: 99%;
+  }
+  .ap-stages li:nth-child(3) {
+    left: 96%;
+    top: 6%;
+  }
+
+  /* web stories: the words, the story screen, then the week's guide card */
+  .am-long.am-story {
+    display: flex;
+    flex-direction: column;
+    margin-top: 0;
+  }
+  .am-long.am-story > .am-screen {
+    display: block;
+    order: 2;
+    position: relative;
+    inset: auto;
+    width: 72%;
+    max-width: 300px;
+    height: auto;
+    aspect-ratio: auto;
+    margin: 28px auto 0;
+    translate: none;
+  }
+  .am-long.am-story > .am-screen img {
+    width: 100%;
+    height: auto;
+  }
+  .am-long.am-story ol {
+    display: contents;
+  }
+  .am-long.am-story li:nth-child(n) {
+    position: static;
+    flex: none;
+    width: auto;
+    max-width: none;
+  }
+  .am-long.am-story li:first-child {
+    order: 1;
+  }
+  .am-long.am-story li:last-child {
+    order: 3;
+    margin-top: 28px;
+  }
+  .am-long.am-story .am-guide {
+    width: 100%;
+    max-width: 420px;
+    margin: 0 auto;
+  }
+
+  /* the chapter headings at the column's left edge, as the others on phones */
+  #consumable .am-chap {
+    margin-left: 0;
+  }
+
+  /* the quote: who said it, a hairline, then the words */
+  .ap-close {
+    display: flex;
+    flex-direction: column;
+    height: auto;
+    padding-top: 36px;
+  }
+  .ap-who {
+    position: static;
+    width: auto;
+    column-gap: 16px;
+  }
+  .ap-who-disc {
+    width: 64px;
+    height: 64px;
+    font-size: 18px;
+  }
+  .ap-who-role {
+    margin-top: 10px;
+  }
+  .ap-close-split {
+    position: static;
+    width: 100%;
+    height: 1px;
+    margin: 28px 0;
+    background: var(--c-line);
+  }
+  .ap-close-text {
+    position: static;
+    margin-left: 0;
+    padding-top: 0;
+    font-size: 24px;
+    line-height: 1.3;
+  }
+}
+
+/* ================================================================== more from HumanX (Figma 6974:69083): on the
+   night, wider than the text column (36 of 1920 in from each side), the title top left and See All Work at its
+   foot on the right, then two dark cards side by side, each drawn in its own 910 x 378 frame: --p is one Figma
+   pixel of it */
+.am-next.am-next {
+  padding: calc(160 * var(--u)) calc(36 * var(--u)) calc(228 * var(--u));
+}
+.am-next .am-next-h {
+  align-items: flex-end;
+}
+.am-next .am-next-h h2 {
+  font-size: max(34px, calc(70 * var(--u)));
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--c-fg);
+}
+.am-all {
+  flex: none;
+  margin-bottom: calc(6 * var(--u));
+  font-size: max(15px, calc(18 * var(--u)));
+  line-height: 1.5;
+  text-transform: capitalize;
+  color: var(--c-fg);
+  transition: color 0.9s ease;
+}
+.case-page[data-foot="on"] .am-all {
+  color: #efefef;
+}
+.am-all .arrow {
+  filter: brightness(0);
+  transition: filter 0.9s ease;
+}
+.case-page[data-foot="on"] .am-all .arrow {
+  filter: brightness(0) invert(1);
+}
+.am-nxs {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: calc(28 * var(--u));
+  margin-top: calc(116 * var(--u));
+}
+.am-nx {
+  --p: calc(100cqw / 910);
+  position: relative;
+  display: block;
+  container-type: inline-size;
+  aspect-ratio: 910 / 378;
+  overflow: hidden;
+  border-radius: 27px;
+  background: #1b1b1b;
+  font-weight: 400;
+  letter-spacing: normal;
+  color: #fff;
+}
+/* cqw needs the card as its container: the parts inside measure from it */
+.am-nx > * {
+  --p: calc(100cqw / 910);
+}
+/* the Work page's edge light (globals.css .wk-media::after), drawn over the card's rim: white here */
+.am-nx::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  padding: 2px;
+  border-radius: inherit;
+  pointer-events: none;
+  background:
+    radial-gradient(90px circle at var(--mx, -999px) var(--my, -999px), rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0) 100%),
+    radial-gradient(
+      380px circle at var(--mx, -999px) var(--my, -999px),
+      rgba(var(--glow, 255, 255, 255), 1),
+      rgba(var(--glow, 255, 255, 255), 0.75) 45%,
+      rgba(var(--glow, 255, 255, 255), 0) 78%
+    );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+  opacity: var(--spot, 0);
+  transition: opacity 0.4s ease;
+}
+/* the picture panel, flush right: a 9.5px dark rim round a window, the window's ground (.nxp-bg) and then
+   the mockups (.am-nx-mk), each a box at its Figma place inside the window (ApolloCase.tsx Layer) */
+.am-nx-art {
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: calc(479 * var(--p));
+  transform-origin: 50% 100%;
+}
+.nxp {
+  box-sizing: border-box;
+  height: calc(378 * var(--p));
+  overflow: hidden;
+  border: calc(9.52 * var(--p)) solid #1b1b1b;
+  border-radius: calc(32.63 * var(--p));
+  background: #d9d9d9;
+}
+.nxp-bg,
+.am-nx-mk,
+.nxl {
+  position: absolute;
+  display: block;
+}
+.am-nx-mk {
+  inset: 0;
+}
+.nxl:has(> img) {
+  overflow: hidden;
+}
+.nxl > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+}
+.nxl > img.nxl-crop {
+  position: absolute;
+}
+.nxl-shade {
+  filter: drop-shadow(0 calc(5.88 * var(--p)) calc(17.64 * var(--p)) rgba(0, 0, 0, 0.25));
+}
+/* the lilac ground, lit from below, and its soft white inner light */
+.nxp-bial .nxp-bg {
+  left: calc(-9.52 * var(--p));
+  top: calc(-9.52 * var(--p));
+  width: calc(682.58 * var(--p));
+  height: calc(410.63 * var(--p));
+  border-radius: calc(16.32 * var(--p));
+  background: url("data:image/svg+xml;utf8,<svg viewBox='0 0 682.58 410.63' xmlns='http://www.w3.org/2000/svg' preserveAspectRatio='none'><rect x='0' y='0' height='100%' width='100%' fill='url(%23g)'/><defs><radialGradient id='g' gradientUnits='userSpaceOnUse' cx='0' cy='0' r='10' gradientTransform='matrix(1.3777e-7 -27.058 56.305 -0.43315 341.29 395.68)'><stop stop-color='rgb(232,188,241)' offset='0.042'/><stop stop-color='rgb(202,157,228)' offset='0.17078'/><stop stop-color='rgb(172,127,216)' offset='0.29956'/><stop stop-color='rgb(142,96,203)' offset='0.42834'/><stop stop-color='rgb(111,66,190)' offset='0.55711'/><stop stop-color='rgb(80,46,140)' offset='0.74243'/><stop stop-color='rgb(49,25,90)' offset='0.92775'/></radialGradient></defs></svg>")
+    0 0 / 100% 100%;
+  box-shadow: inset 0 0 calc(48.41 * var(--p)) calc(5.44 * var(--p)) rgba(255, 255, 255, 0.3);
+}
+.am-nx-logo {
+  position: absolute;
+  left: calc(27.2 * var(--p));
+  top: calc(29 * var(--p));
+  width: calc(69.75 * var(--p));
+  height: auto;
+}
+/* the words, their foot level with the Contact Us pill's (33.7 up from the card's foot) */
+.am-nx-t {
+  position: absolute;
+  left: calc(27.2 * var(--p));
+  bottom: calc(33.68 * var(--p));
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: calc(405 * var(--p));
+}
+.am-nx-k {
+  font: 300 max(10px, calc(16.32 * var(--p))) / normal var(--font-mono);
+  text-transform: uppercase;
+  color: #a1a1a1;
+}
+.am-nx-n {
+  max-width: calc(398 * var(--p));
+  margin-top: calc(5.44 * var(--p));
+  font-size: max(17px, calc(42 * var(--p)));
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: #fff;
+}
+.am-nx-n + * {
+  margin-top: calc(21.76 * var(--p));
+}
+.am-nx-more {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(8.16 * var(--p));
+  font-size: 18px; /* the site's CTA size, at every width (16 under 768, as the site's Read More) */
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: -0.02em;
+  color: #f36712;
+}
+.am-nx-more .arrow {
+  width: max(9px, calc(10.67 * var(--p)));
+  height: auto;
+}
+/* have a project in mind? The X (Figma 6974:69265) is ApolloCase.tsx XMark at 1.504x: 524.6 wide, reaching past
+   the card's right edge and foot, where the card cuts the spheres */
+.am-nx-art:has(.amx) {
+  right: auto;
+  left: calc(408.14 * var(--p));
+  top: calc(-28.66 * var(--p));
+  width: calc(524.6 * var(--p));
+}
+.amx {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+/* the two spheres drift in towards the X on hover, and back out when the pointer leaves */
+.amx-c1,
+.amx-c2 {
+  transition: transform 1.3s cubic-bezier(0.33, 1, 0.68, 1);
+}
+/* they drift toward each other until their edges all but meet: centres 158 apart, the radii 80.8 + 75.5 (svg units) */
+.am-nx:is(:hover, :focus-visible) .amx-c1 {
+  transform: translate(19.4px, -11.7px);
+}
+.am-nx:is(:hover, :focus-visible) .amx-c2 {
+  transform: translate(-17.5px, 18.8px);
+}
+.am-nx-q {
+  position: absolute;
+  left: calc(32.72 * var(--p));
+  top: calc(30 * var(--p));
+  width: calc(369.46 * var(--p));
+  font-size: max(22px, calc(52 * var(--p)));
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: #fff;
+}
+/* Contact Us: the site's orange CTA pill (globals.css .btn-pill): lifts a touch, a sheen sweeps across, the
+   arrow steps forward */
+.am-nx-pill {
+  position: absolute;
+  left: calc(32.72 * var(--p));
+  bottom: calc(34.37 * var(--p)); /* level with Know More's foot */
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: calc(21.81 * var(--p));
+  min-width: calc(190.86 * var(--p));
+  height: max(44px, calc(51.63 * var(--p)));
+  padding: 0 max(18px, calc(28.63 * var(--p)));
+  overflow: hidden;
+  isolation: isolate;
+  border: 0.68px solid #fff;
+  border-radius: 500px;
+  background: linear-gradient(180deg, #ff821f, #eba772);
+  box-shadow: inset calc(-1.36 * var(--p)) calc(-1.36 * var(--p)) calc(16.77 * var(--p)) calc(4.09 * var(--p)) #fff;
+  font: 500 16px / normal var(--font-mono); /* the site's CTA size (14 under 768, as the site's pills) */
+  color: #fff;
+}
+.am-nx-pill::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(105deg, transparent 30%, rgba(255, 255, 255, 0.32) 50%, transparent 70%);
+  transform: translateX(-110%);
+  pointer-events: none;
+}
+.am-nx-pill img {
+  width: max(8px, calc(10.9 * var(--p)));
+  height: auto;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.am-nx-ask:is(:hover, :focus-visible) .am-nx-pill {
+  filter: brightness(1.05);
+}
+.am-nx-ask:is(:hover, :focus-visible) .am-nx-pill::after {
+  transform: translateX(110%);
+  transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.am-nx-ask:is(:hover, :focus-visible) .am-nx-pill img {
+  transform: translate(3px, -3px);
+}
+/* hover: only the mockups inside the picture rise a little; the panel, the logo and the words stay put
+   (Contact Us lifts a touch, as the site's pill) */
+@media (prefers-reduced-motion: no-preference) {
+  .am-nx-mk,
+  .am-nx-pill {
+    transition:
+      translate 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+      filter 0.3s ease;
+  }
+  .am-nx:is(:hover, :focus-visible) .am-nx-mk {
+    translate: 0 calc(-10 * var(--p));
+  }
+  .am-nx-ask:is(:hover, :focus-visible) .am-nx-pill {
+    translate: 0 -1px;
+  }
+}
+
+/* tablets and phones: one card under the other, every row as tall as the tallest, so both cards are the same
+   height; See All Work under the heading, as the homepage on phones */
+@media (max-width: 1023.98px) {
+  .am-next.am-next {
+    padding: 76px 20px 28px;
+  }
+  .am-next .am-next-h {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+  }
+  .am-nxs {
+    grid-template-columns: 1fr;
+    grid-auto-rows: 1fr;
+    gap: 16px;
+    margin-top: 32px;
+  }
+  .am-nxs > li {
+    display: flex;
+  }
+  .am-nxs .am-nx {
+    flex: 1;
+  }
+  /* the footer here sizes to its content instead of filling the screen, so it follows the cards closely */
+  .case-page:has(.ap) footer > .container-page {
+    min-height: 0;
+    padding-top: 40px;
+  }
+}
+
+/* under 768: the site's own CTA sizes, Read More's 16 and the orange pill's 14 */
+@media (max-width: 767.98px) {
+  .am-nx-more {
+    font-size: 16px;
+  }
+  .am-nx-pill {
+    font-size: 14px;
+  }
+}
+
+/* phones: BIAL as the Work page's phone cards (thumbnail 912 x 640 with 16px corners, then the name and its
+   category); the contact card the thumbnail's size and corners, drawn in its own 353 x 204 frame (--p) as the
+   reference, its X kept at the reference's size and bottom so the taller card only adds room above it */
+.am-wk {
+  display: none;
+}
+@media (max-width: 599.98px) {
+  .am-nxs {
+    grid-auto-rows: auto;
+    gap: 40px;
+  }
+  .am-nxs > li {
+    display: block;
+  }
+  .am-nxs li > .am-nx:not(.am-nx-ask) {
+    display: none;
+  }
+  .am-wk {
+    display: block;
+  }
+  .am-wk-media {
+    position: relative;
+    display: block;
+    aspect-ratio: 912 / 640;
+    overflow: hidden;
+    border-radius: var(--radius-panel, 16px);
+    background: #1b1b1b;
+  }
+  .am-wk-media img {
+    position: absolute;
+    max-width: none;
+    object-fit: fill;
+  }
+  /* BIAL's thumbnail on the desktop card's own ground, the lilac glow and its soft white inner light */
+  .am-wk-bial {
+    container-type: inline-size;
+    background: url("data:image/svg+xml;utf8,<svg viewBox='0 0 502 302' xmlns='http://www.w3.org/2000/svg' preserveAspectRatio='none'><rect x='0' y='0' height='100%' width='100%' fill='url(%23g)'/><defs><radialGradient id='g' gradientUnits='userSpaceOnUse' cx='0' cy='0' r='10' gradientTransform='matrix(1.0132e-7 -19.9 41.409 -0.31856 251 291)'><stop stop-color='rgb(232,188,241)' offset='0.042'/><stop stop-color='rgb(202,157,228)' offset='0.17078'/><stop stop-color='rgb(172,127,216)' offset='0.29956'/><stop stop-color='rgb(142,96,203)' offset='0.42834'/><stop stop-color='rgb(111,66,190)' offset='0.55711'/><stop stop-color='rgb(80,46,140)' offset='0.74243'/><stop stop-color='rgb(49,25,90)' offset='0.92775'/></radialGradient></defs></svg>")
+      0 0 / 100% 100%;
+    box-shadow: inset 0 0 calc(35.6 / 502 * 100cqw) calc(4 / 502 * 100cqw) rgba(255, 255, 255, 0.63);
+  }
+  .am-wk-cap {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px 16px;
+    margin-top: 20px;
+  }
+  .am-wk-n {
+    font-family: var(--font-hanken), sans-serif;
+    font-size: 20px;
+    font-weight: 500;
+    line-height: 1.286;
+    color: #fafaf8;
+  }
+  .am-wk-c {
+    font: 400 15px/1.2 var(--font-mono);
+    color: #9e9e9e;
+  }
+  .am-nx-ask,
+  .am-nx-ask > * {
+    --p: calc(100cqw / 353);
+  }
+  .am-nx-ask {
+    aspect-ratio: 912 / 640;
+    border-radius: var(--radius-panel, 16px);
+  }
+  /* text, button and X placed as the reference picture (706 x 494, i.e. 353 wide at 2x): the X's arms from 220
+     to 353 across, the lilac sphere cut by the right edge, the amber one low under the X */
+  .am-nx-ask .am-nx-art:has(.amx) {
+    left: calc(144.7 * var(--p));
+    top: calc(27.5 * var(--p));
+    bottom: auto;
+    width: calc(245.4 * var(--p));
+  }
+  /* the lilac sphere tucked in behind the X so it ends at the card's edge (svg units); held there on a tap */
+  .am-nx-ask .amx-c2,
+  .am-nx-ask:is(:hover, :focus-visible) .amx-c2 {
+    transform: translate(-28px, 0);
+  }
+  .am-nx-ask:is(:hover, :focus-visible) .amx-c1 {
+    transform: none;
+  }
+  /* a light inner glow round the card's edge */
+  .am-nx-ask::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    border-radius: inherit;
+    box-shadow: inset 0 0 22px 2px rgba(255, 255, 255, 0.16);
+    pointer-events: none;
+  }
+  .am-nx-q {
+    left: calc(19 * var(--p));
+    top: calc(13 * var(--p));
+    width: auto;
+    font-size: calc(28.66 * var(--p));
+    line-height: 1.2;
+  }
+  .am-nx-pill {
+    left: calc(19 * var(--p));
+    top: auto;
+    bottom: calc(22.5 * var(--p));
+    min-width: 0;
+    height: calc(38 * var(--p));
+    padding: 0 calc(13.5 * var(--p)) 0 calc(16 * var(--p));
+    gap: calc(15.5 * var(--p));
+  }
+  .am-nx-pill img {
+    width: 9px;
+  }
+}
+
+/* ================================================================== phone: BIAL / myAadhaar's patterns */
+@media (max-width: 1023.98px) {
+  /* discovery: the number and "Insight" over the take, the hairline under it, then the next card */
+  .ap-insight {
+    padding-left: 30px;
+  }
+  .ap-insight::after {
+    display: none;
+  }
+  .ap-take {
+    position: relative;
+    display: block;
+    padding-bottom: 22px;
+    border-bottom: 1px solid var(--c-line);
+  }
+  .ap-take span {
+    position: absolute;
+    left: 0;
+    top: -24px;
+  }
+
+  /* the question in a panel of its own, lit from the right, as BIAL's (in the page's light) */
+  .ap-ins .ap-hmw {
+    text-align: left;
+  }
+  .ap-hmw {
+    padding: 24px 20px 26px;
+    border-radius: 20px;
+    background:
+      radial-gradient(90% 120% at 100% 0%, rgba(255, 145, 215, 0.22), transparent 72%),
+      radial-gradient(80% 90% at 0% 100%, rgba(240, 116, 18, 0.08), transparent 70%),
+      #faf7f5;
+    box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.07);
+  }
+  /* the question held close, the same space above and below it */
+  .ap-ins .ap-hmw {
+    margin-top: 56px;
+    padding-top: 24px;
+  }
+  #strategy.ap-sec {
+    padding-top: 56px;
+  }
+  .ap-q {
+    max-width: none;
+    margin-inline: 0;
+    padding-bottom: 0.1em;
+    font-size: min(9.2vw, 40px);
+  }
+
+  .am-long ol {
+    padding-bottom: 12px;
+  }
+
+  /* formats: one whole screen per slide, centred, the next one peeking in at the side so it reads as a row to swipe */
+  .am-band ul {
+    gap: 14px;
+    padding: 10px 19vw 24px;
+    scroll-padding-inline: 19vw;
+  }
+  .am-band li {
+    flex: 0 0 62vw;
+    width: auto !important;
+    max-width: 300px;
+    scroll-snap-align: center;
+    scroll-snap-stop: always;
+  }
+  .am-band li > div :is(picture, img) {
+    display: block;
+  }
+  /* no frame: the screen alone on a very faint light glow */
+  .am-band li:nth-child(n) img {
+    width: 100%;
+    height: auto;
+    border-radius: 16px;
+    object-fit: initial;
+    background: #fff;
+    box-shadow:
+      0 0 0 1px rgba(0, 0, 0, 0.05),
+      0 0 46px 6px rgba(255, 255, 255, 0.55);
+  }
+  .am-band li span {
+    text-align: center;
+  }
+
+  /* the question: no dark end to its gradient here, it starts at the pink from its middle */
+  .ap-q {
+    background-image: linear-gradient(95deg, #e46aa8 4%, #f07412 92%);
+  }
+
+  /* Personalising, Credibility: BIAL's walk-through in the page's light; the old swiped crops give way to it */
+  .am-long[data-walk] > ol {
+    display: none;
+  }
+  .ap .aa-walk {
+    max-width: 480px;
+    margin: 28px auto 0;
+  }
+  .ap .aa-walk-device {
+    position: relative;
+    padding: 9px 9px 0;
+    border-radius: 34px 34px 0 0;
+    background: #161616;
+    box-shadow: 0 -24px 70px -40px rgba(228, 106, 168, 0.7);
+  }
+  .ap .aa-walk-window {
+    position: relative;
+    overflow: hidden;
+    border-radius: 26px 26px 0 0;
+    background: #fff;
+  }
+  .ap .aa-walk-screen {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    transition: transform 0.9s cubic-bezier(0.65, 0, 0.35, 1);
+  }
+  .ap .aa-walk-spot {
+    position: absolute;
+    border-radius: 14px;
+    box-shadow:
+      0 0 0 1.5px #f36609,
+      0 0 0 2000px rgba(30, 20, 14, 0.5);
+    /* the outgoing box fades as the screen starts to pan; the next one fades in once it has arrived */
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+  .ap .aa-walk-spot[data-on] {
+    opacity: 1;
+    transition: opacity 0.45s ease 0.6s;
+  }
+  .ap .aa-walk-alt {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: #faf5f1;
+    opacity: 0;
+    transition: opacity 0.45s ease;
+  }
+  .ap .aa-walk-alt[data-on] {
+    opacity: 1;
+  }
+  .am-walk-alt .am-star {
+    height: auto;
+    width: 100%;
+  }
+  .ap .am-long .aa-walk-row {
+    gap: 0;
+    margin-inline: 0;
+    padding: 0;
+  }
+  .ap .am-long .aa-walk-card:nth-child(n) {
+    flex: 0 0 100%;
+    max-width: none;
+  }
+  .ap .aa-walk-row {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    overscroll-behavior-x: contain;
+    border-radius: 0 0 22px 22px;
+    background: #faf7f5;
+    box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.08);
+  }
+  .ap .aa-walk-row::-webkit-scrollbar {
+    display: none;
+  }
+  .ap .aa-walk-card {
+    flex: 0 0 100%;
+    min-height: 128px;
+    padding: 22px 20px 20px;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+  }
+  .ap .aa-walk-card[data-on] {
+    opacity: 1;
+  }
+  .ap .aa-walk-card h3 {
+    color: #2a2a2a;
+  }
+  .ap .aa-walk-card p {
+    color: #515151;
+  }
+  .ap .aa-walk .font-mono {
+    color: #8b8b8b;
+  }
+  .ap .aa-walk button {
+    border-color: rgba(0, 0, 0, 0.18);
+    color: #2a2a2a;
+  }
+}
+
+/* ---------- phones: the walk-throughs and the formats carousel always fit the screen the browser leaves
+   visible. svh is the height with the address bar and toolbars showing, so the arrows never fall behind
+   them; the phone narrows (and so shortens) to make room, everything in it scaling with it. ---------- */
+@media (max-width: 1023.98px) {
+  /* only the phone narrows (its window is 620 tall per 424 wide); the card and the arrows under it keep the
+     full width, so their words never squeeze. ~280px is left for them, the gaps and a breath above */
+  .ap .aa-walk {
+    --walk-room: calc(100vh - var(--header-h) - 280px);
+  }
+  .ap .aa-walk-device {
+    max-width: max(180px, calc(var(--walk-room) * 424 / 620 + 18px));
+    margin-inline: auto;
+  }
+  .ap .aa-walk-row {
+    border-radius: 22px;
+  }
+  .ap .aa-walk-device + .aa-walk-row {
+    margin-top: -1px;
+  }
+  /* the formats: the screen at most what is left under the header, its caption and the peek's margin */
+  .am-band ul {
+    --fmt-room: calc(100vh - var(--header-h) - 130px);
+    --fw: min(62vw, 300px, calc(var(--fmt-room) / 2.3));
+    padding-inline: calc(50vw - var(--fw) / 2);
+    scroll-padding-inline: calc(50vw - var(--fw) / 2);
+  }
+  .am-band li {
+    flex: 0 0 var(--fw);
+    max-width: none;
+  }
+}
+@supports (height: 100svh) {
+  @media (max-width: 1023.98px) {
+    .ap .aa-walk {
+      --walk-room: calc(100svh - var(--header-h) - 300px);
+    }
+    .am-band ul {
+      --fmt-room: calc(100svh - var(--header-h) - 130px);
+    }
+  }
+}
+

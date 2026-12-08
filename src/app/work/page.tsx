@@ -377,7 +377,7 @@ export default function WorksPage() {
               return (
               /* data-soon: "Coming Soon" — not clickable, so no hover (WorksMotion) */
               <li key={`${p.name}-${i}`} data-tags={gridTags(p).join("|")} data-tags-phone={phoneTags(p)} hidden={!gridTags(p).includes("All")} data-soon={soon ? "" : undefined} className="wk-item">
-                <article>
+                <article className="flex h-full flex-col">
                   {/* thumbnail 912×640, r16 — built from its Figma layers so each can float on its own.
                       With a project page, the thumbnail and the name both open it (the name is the
                       link screen readers and keyboards use). */}
@@ -405,6 +405,15 @@ export default function WorksPage() {
                     {/* its category (the filter it's under); the design's old tags only if it has none yet */}
                     <p className="whitespace-pre font-mono text-[15px] text-gray-2">{(p.cats.length ? p.cats : p.tags).join(" · ")}</p>
                   </div>
+                  {/* the one-line description (Figma 6424:43418): Uncut 22/34 at 90% white, 20px under the name, then a
+                      hairline 16px under it. The hairline sits at the card's foot, so the two in a row line up
+                      when one description runs to two lines */}
+                  {p.line && (
+                    <div className="wk-desc mt-5 flex flex-1 flex-col">
+                      <p className="mb-4 text-[clamp(16px,1.146vw,22px)] leading-[1.545] text-white/90 max-md:leading-[1.5]">{p.line}</p>
+                      <div aria-hidden="true" className="mt-auto h-px bg-white/[0.16]" />
+                    </div>
+                  )}
                 </article>
               </li>
               );

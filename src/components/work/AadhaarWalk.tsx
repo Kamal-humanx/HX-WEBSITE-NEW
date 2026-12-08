@@ -12,9 +12,9 @@ export type WalkPoint = { t: string; b: string; x: number; y: number; w: number;
 
 const SCREEN_W = 423;
 const SCREEN_H = 4004;
-const VIEW_H = 420; /* how much of the screen the window shows */
+const VIEW_H = 420; /* how much of the screen the window shows (`view` for another case's own) */
 
-export function AadhaarWalk({ points, screen, size = [SCREEN_W, SCREEN_H] }: { points: readonly WalkPoint[]; screen: ReactNode; size?: readonly [number, number] }) {
+export function AadhaarWalk({ points, screen, size = [SCREEN_W, SCREEN_H], view = VIEW_H, fade = false }: { points: readonly WalkPoint[]; screen: ReactNode; size?: readonly [number, number]; view?: number; fade?: boolean }) {
   const [screenW, screenH] = size;
   const row = useRef<HTMLOListElement>(null);
   const [i, setI] = useState(0);
@@ -51,26 +51,41 @@ export function AadhaarWalk({ points, screen, size = [SCREEN_W, SCREEN_H] }: { p
 
   const p = points[i];
   /* the lit part sits in the middle of the window, short of running past either end of the screen */
-  const top = Math.max(0, Math.min(screenH - VIEW_H, p.y + p.h / 2 - VIEW_H / 2));
+  const top = Math.max(0, Math.min(screenH - view, p.y + p.h / 2 - view / 2));
 
   return (
     <div className="aa-walk lg:hidden">
       <div className="aa-walk-device">
-        <div className="aa-walk-window" style={{ aspectRatio: `${screenW} / ${VIEW_H}` }}>
+        <div className="aa-walk-window" style={{ aspectRatio: `${screenW} / ${view}` }}>
           <div className="aa-walk-screen" style={{ aspectRatio: `${screenW} / ${screenH}`, transform: `translateY(${(-top / screenH) * 100}%)` }}>
             {screen}
-            <span
-              aria-hidden="true"
-              className="aa-walk-spot"
-              style={
-                {
-                  left: `${(p.x / screenW) * 100}%`,
-                  top: `${(p.y / screenH) * 100}%`,
-                  width: `${(p.w / screenW) * 100}%`,
-                  height: `${(p.h / screenH) * 100}%`,
-                } as CSSProperties
-              }
-            />
+            {fade ? (
+              /* `fade`: each point keeps a box of its own, which only fades out and in as the screen pans */
+              points.map((pt, n) =>
+                pt.w ? (
+                  <span
+                    key={pt.t}
+                    aria-hidden="true"
+                    className="aa-walk-spot"
+                    data-on={n === i ? "" : undefined}
+                    style={{ left: `${(pt.x / screenW) * 100}%`, top: `${(pt.y / screenH) * 100}%`, width: `${(pt.w / screenW) * 100}%`, height: `${(pt.h / screenH) * 100}%` }}
+                  />
+                ) : null,
+              )
+            ) : (
+              <span
+                aria-hidden="true"
+                className="aa-walk-spot"
+                style={
+                  {
+                    left: `${(p.x / screenW) * 100}%`,
+                    top: `${(p.y / screenH) * 100}%`,
+                    width: `${(p.w / screenW) * 100}%`,
+                    height: `${(p.h / screenH) * 100}%`,
+                  } as CSSProperties
+                }
+              />
+            )}
           </div>
           {/* a point with a screen of its own fades it in over the long one */}
           {points.map((pt, n) => pt.alt && <div key={pt.t} aria-hidden="true" className="aa-walk-alt" data-on={n === i ? "" : undefined}>{pt.alt}</div>)}
