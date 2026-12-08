@@ -131,12 +131,13 @@ const FLUSH_GROUPS = [".am-shifts strong"];
    Every box is placed in Figma pixels of the panel's inside (inside its dark rim), as --p */
 const px = (n: number) => `calc(${n} * var(--p))`;
 /** a positioned box; `crop` places the picture inside it as Figma's image crop does (left, top, width, height in %) */
+/* the card's layers load with the page (about 100 KB): lazy, they could still be on their way the first time someone scrolls straight down */
 function Layer({ src, x, y, w, h, crop, className, style }: { src?: string; x: number; y: number; w: number; h: number; crop?: [number, number, number, number]; className?: string; style?: CSSProperties }) {
   return (
     <span className={`nxl${className ? ` ${className}` : ""}`} style={{ left: px(x), top: px(y), width: px(w), height: px(h), ...style }}>
       {src && (
         // eslint-disable-next-line @next/next/no-img-element -- a crop of a Figma layer, sized by its box
-        <img src={`${A}/${src}`} alt="" loading="lazy" decoding="async" style={crop ? { left: `${crop[0]}%`, top: `${crop[1]}%`, width: `${crop[2]}%`, height: `${crop[3]}%` } : undefined} className={crop ? "nxl-crop" : undefined} />
+        <img src={`${A}/${src}`} alt="" loading="eager" decoding="async" style={crop ? { left: `${crop[0]}%`, top: `${crop[1]}%`, width: `${crop[2]}%`, height: `${crop[3]}%` } : undefined} className={crop ? "nxl-crop" : undefined} />
       )}
     </span>
   );
@@ -610,7 +611,7 @@ export function ApolloCase() {
             <WorkCard />
             <Link href={NEXT.href} className="am-nx link-arrow">
               <BialArt />
-              <CaseImage className="am-nx-logo" src={`${A}/${NEXT.logo}`} width={206} height={206} alt="" sizes="70px" />
+              <CaseImage className="am-nx-logo" src={`${A}/${NEXT.logo}`} width={206} height={206} alt="" sizes="70px" loading="eager" />
               <span className="am-nx-t">
                 <span className="am-nx-k">{NEXT.kind}</span>
                 <span className="am-nx-n">{NEXT.name}</span>
