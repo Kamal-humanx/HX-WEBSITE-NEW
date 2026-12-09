@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { MoreWork } from "@/components/work/MoreWork";
 import { Fragment, type CSSProperties } from "react";
 import { CaseImage } from "@/components/CaseImage";
 import { AadhaarWalk } from "@/components/work/AadhaarWalk";
@@ -514,25 +515,8 @@ export function BialCase() {
       {/* the chapters run beside everything up to here */}
       </div>
 
-      {/* =================== Next project =================== */}
-      <section aria-labelledby="t-next" className="bl-col bl-next">
-        <div className="bl-next-h">
-          <h2 id="t-next" data-rv>Explore our Next Project</h2>
-          <Link href="/work" data-rv>View all</Link>
-        </div>
-        <div className="bl-next-r">
-          <span aria-hidden="true" className="bl-peek"><CaseImage unoptimized src="/images/work/w-aadhaar-2026-v2.webp" width={998} height={604} alt="" sizes="65vw" /></span>
-          <Link href="/work/minitv" className="bl-next-c" aria-label="Next project: Amazon Mini TV">
-          <CaseImage unoptimized src="/images/work/minitv-thumb-2026.webp" width={998} height={604} alt="Amazon miniTV app: the Your Honor home screen, a zodiac show finder, Mini Laughs memes and a show notification" sizes="77vw" />
-          <span aria-hidden="true">Read More</span>
-        </Link>
-        <span aria-hidden="true" className="bl-peek"><CaseImage unoptimized src="/images/work/w-uno-bank-2026.webp" width={998} height={604} alt="" sizes="65vw" /></span>
-        </div>
-        <div className="bl-next-f">
-          <p><span>Media</span>Amazon Mini TV</p>
-          <p>Reimagining entertainment streaming with smarter content discovery and experiences that drive engagement.</p>
-        </div>
-      </section>
+      {/* =================== More from HumanX: a project picked at random and the contact card (MoreWork) =================== */}
+      <MoreWork current="bial" />
     </div>
   );
 }

@@ -4,8 +4,7 @@ import { CaseImage } from "@/components/CaseImage";
 import { CaseChapterNav } from "@/components/work/CaseChapterNav";
 import { CaseFlush } from "@/components/work/CaseFlush";
 import { AadhaarWalk } from "@/components/work/AadhaarWalk";
-import { WORKS } from "@/content/works";
-import { WORK_LAYERS } from "@/content/workLayers";
+import { MoreWork } from "@/components/work/MoreWork";
 
 /**
  * Apollo Momverse, rebuilt from scratch in BIAL's 2026 case study language, as a white page
@@ -65,9 +64,6 @@ const SHIFTS = [
 /* grey to orange, on white */
 const CHEV = ["#e2e0de", "#dccfc7", "#d8beb0", "#d6ad99", "#d69b82", "#d8896a", "#dc7752", "#e2683b", "#ea6224", "#f36609"];
 
-/* the other project (Figma 6974:69155), measured in the card's own 910-wide frame (--p) */
-const NEXT = { href: "/work/bengaluru-international-airport", kind: "Impact", name: "Bengaluru International Airport", logo: "next-tile-bial.webp" } as const;
-
 /* ---------------------------------------------------------------- pieces */
 
 /* ---------------------------------------------------------------- samagra's pieces, for the folds after "Support every step of the way" */
@@ -126,170 +122,6 @@ function Long({ id, f, w, h, alt, notes, fit }: { id: string; f: string; w: numb
 const FLUSH = [".ap-head > .ap-mono", ".ap-two > .ap-mono", ".am-head > .am-mono:not(:first-child)", "#solution .am-long > ol > li:nth-child(2) > .am-note", "#credibility .am-long > ol > li:nth-child(3) > .am-note", ".am-art > div:nth-child(4) > .am-note"];
 const FLUSH_GROUPS = [".am-shifts strong"];
 
-/* ---------------------------------------------------------------- the other project's picture, rebuilt from its
-   Figma layers (6974:69156) so that only the mockups (.am-nx-mk) rise on hover while the panel stays put.
-   Every box is placed in Figma pixels of the panel's inside (inside its dark rim), as --p */
-const px = (n: number) => `calc(${n} * var(--p))`;
-/** a positioned box; `crop` places the picture inside it as Figma's image crop does (left, top, width, height in %) */
-/* the card's layers load with the page (about 100 KB): lazy, they could still be on their way the first time someone scrolls straight down */
-function Layer({ src, x, y, w, h, crop, className, style }: { src?: string; x: number; y: number; w: number; h: number; crop?: [number, number, number, number]; className?: string; style?: CSSProperties }) {
-  return (
-    <span className={`nxl${className ? ` ${className}` : ""}`} style={{ left: px(x), top: px(y), width: px(w), height: px(h), ...style }}>
-      {src && (
-        // eslint-disable-next-line @next/next/no-img-element -- a crop of a Figma layer, sized by its box
-        <img src={`${A}/${src}`} alt="" loading="eager" decoding="async" style={crop ? { left: `${crop[0]}%`, top: `${crop[1]}%`, width: `${crop[2]}%`, height: `${crop[3]}%` } : undefined} className={crop ? "nxl-crop" : undefined} />
-      )}
-    </span>
-  );
-}
-function BialArt() {
-  /* Figma 6974:69156: a 479 x 378 panel with a 9.5px dark rim; its ground and mockups placed from the panel's
-     outer corner, so inside the rim each sits 9.52 further up and left */
-  return (
-    <span className="am-nx-art nxp nxp-bial">
-      <span className="nxp-bg" />
-      <span className="am-nx-mk">
-        {/* the phone (70% opaque, as Figma), its frame then its screen */}
-        <span className="nxl" style={{ left: px(149.82), top: px(68.48), width: px(207.89), height: px(448.29), opacity: 0.7 }}>
-          <Layer src="nx-phone.webp" x={-7.21} y={-14.44} w={223.37} h={480.27} crop={[-95.18, -10.74, 400.42, 121.27]} className="nxl-shade" />
-          <Layer src="nx-bial-screen.webp" x={-0.03} y={0} w={208.08} h={341.22} crop={[-0.04, 0, 100.08, 94.97]} />
-        </span>
-        <Layer src="nx-bial-care.webp" x={273.48} y={111.48} w={168.37} h={76.34} style={{ borderRadius: px(7.13) }} />
-        <Layer src="nx-bial-ezpass.webp" x={28.58} y={207.48} w={237.08} h={92.89} style={{ borderRadius: px(11.09) }} />
-      </span>
-    </span>
-  );
-}
-
-/** the contact card's mark (Figma 6953:65764): two lit spheres behind a frosted-glass X. The glass is a blurred
-    copy of the spheres clipped to the X, under the X's own tint and inner light (both lighter than Figma's
-    numbers, which in the browser filled the thin arms and hid the spheres); on hover both spheres drift in
-    towards the X and back out when the pointer leaves (apollo.css .amx-c1/.amx-c2) */
-const XPATH = "M226.187 70.3899L218.757 77.7927C208.758 87.7544 203.759 92.7352 197.547 92.7507C191.335 92.7663 186.31 87.8105 176.262 77.8989L168.542 70.2836C164.192 65.993 162.017 63.8477 159.265 62.7188C156.513 61.5898 153.458 61.5898 147.348 61.5898H135.039C120.812 61.5898 113.698 61.5898 109.279 66.0096C104.859 70.4294 104.859 77.5429 104.859 91.77V104.847C104.859 111.031 104.859 114.123 106.013 116.902C107.167 119.68 109.357 121.863 113.738 126.227L121.233 133.695C131.346 143.77 136.403 148.808 136.403 155.075C136.403 161.342 131.346 166.38 121.233 176.455L112.42 185.236C108.04 189.6 105.849 191.782 104.695 194.561C103.541 197.34 103.541 200.432 103.541 206.616V219.13C103.541 233.357 103.541 240.471 107.961 244.891C112.381 249.31 119.494 249.31 133.721 249.31H147.26C153.412 249.31 156.488 249.31 159.256 248.167C162.023 247.024 164.202 244.853 168.561 240.51L176.355 232.745L176.355 232.744C186.4 222.737 191.422 217.733 197.656 217.733C203.89 217.733 208.913 222.737 218.957 232.744L218.957 232.745L226.752 240.51C231.11 244.853 233.289 247.024 236.057 248.167C238.824 249.31 241.901 249.31 248.053 249.31H261.685C275.912 249.31 283.026 249.31 287.446 244.891C291.865 240.471 291.865 233.357 291.865 219.13V205.303C291.865 199.119 291.865 196.027 290.711 193.248C289.557 190.47 287.367 188.287 282.986 183.923L275.491 176.455C265.378 166.38 260.321 161.342 260.321 155.075C260.321 148.808 265.378 143.77 275.491 133.695L282.986 126.227C287.367 121.863 289.557 119.68 290.711 116.902C291.865 114.123 291.865 111.031 291.865 104.847V91.77C291.865 77.5429 291.865 70.4294 287.446 66.0096C283.026 61.5898 275.912 61.5898 261.685 61.5898H247.488C241.336 61.5898 238.26 61.5898 235.492 62.7332C232.725 63.8765 230.546 66.0476 226.187 70.3898L226.187 70.3899Z";
-/* phones: BIAL as the Work page's grid shows it: its thumbnail (from its layers, still, without the aeroplane
-   behind the phone, on the desktop card's lilac ground), the name, then its category in mono */
-function WorkCard() {
-  const p = WORKS.projects.find((x) => x.key === "bial")!;
-  const L = WORK_LAYERS.bial;
-  return (
-    <Link href={NEXT.href} className="am-wk">
-      <span role="img" aria-label={p.alt} className="am-wk-media am-wk-bial">
-        {L.layers.filter((l) => !l.src.includes("bial-plane")).map((l) => (
-          // eslint-disable-next-line @next/next/no-img-element -- the Work page's own layer files, placed in %
-          <img key={l.src} src={l.src} alt="" style={{ left: `${l.x}%`, top: `${l.y}%`, width: `${l.w}%`, height: `${l.h}%` }} />
-        ))}
-      </span>
-      <span className="am-wk-cap">
-        <span className="am-wk-n">{p.name}</span>
-        <span className="am-wk-c">{p.cats.join(" · ")}</span>
-      </span>
-    </Link>
-  );
-}
-
-function XMark() {
-  const spheres = (
-    <>
-      <g className="amx-c1">
-        <circle cx="113.849" cy="205.691" r="80.8364" fill="url(#amx-p0)" filter="url(#amx-f0)" />
-      </g>
-      <g className="amx-c2">
-        <circle cx="273.303" cy="75.5" r="75.5" fill="url(#amx-p1)" filter="url(#amx-f1)" />
-      </g>
-    </>
-  );
-  return (
-    <svg aria-hidden="true" className="amx" viewBox="0 0 348.803 319.539" width="348.803" height="319.539" fill="none">
-      <defs>
-        <linearGradient id="amx-p0" x1="72.6116" y1="278.644" x2="159.32" y2="150.393" gradientUnits="userSpaceOnUse">
-          <stop stopColor="#535252" />
-          <stop offset="0.326389" stopColor="#905B32" />
-          <stop offset="1" stopColor="#CFB57A" />
-        </linearGradient>
-        <linearGradient id="amx-p1" x1="335.299" y1="0" x2="204.5" y2="123.618" gradientUnits="userSpaceOnUse">
-          <stop offset="0.135529" stopColor="#535252" />
-          <stop offset="0.613183" stopColor="#B65DA1" />
-          <stop offset="1" stopColor="#D9C4FF" />
-        </linearGradient>
-        <filter id="amx-f0" x="0" y="0" width="348.803" height="340" filterUnits="userSpaceOnUse" colorInterpolationFilters="sRGB">
-          <feColorMatrix in="SourceAlpha" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="a" />
-          <feOffset dy="1.81868" />
-          <feGaussianBlur stdDeviation="5.31965" />
-          <feComposite in2="a" operator="arithmetic" k2="-1" k3="1" />
-          <feColorMatrix values="0 0 0 0 0.49076 0 0 0 0 0.475479 0 0 0 0 0.475479 0 0 0 1 0" />
-          <feBlend in2="SourceGraphic" />
-        </filter>
-        <filter id="amx-f1" x="0" y="-40" width="348.803" height="340" filterUnits="userSpaceOnUse" colorInterpolationFilters="sRGB">
-          <feColorMatrix in="SourceAlpha" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="a" />
-          <feMorphology radius="2.27335" operator="erode" in="SourceAlpha" />
-          <feOffset dy="1.81868" />
-          <feGaussianBlur stdDeviation="6.82006" />
-          <feComposite in2="a" operator="arithmetic" k2="-1" k3="1" />
-          <feColorMatrix values="0 0 0 0 0.390268 0 0 0 0 0.390268 0 0 0 0 0.390268 0 0 0 1 0" />
-          <feBlend in2="SourceGraphic" />
-        </filter>
-        {/* the glass: what is behind it frosted a touch, and split into its three colours, each magnified a little
-            differently, so the spheres' edges bend and fringe through the X as in Figma (refraction, dispersion) */}
-        {(["1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0", "0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 1 0", "0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 1 0"] as const).map((m, i) => (
-          <filter key={m} id={`amx-glass${i}`} x="0" y="-40" width="348.803" height="360" filterUnits="userSpaceOnUse" colorInterpolationFilters="sRGB">
-            <feGaussianBlur stdDeviation="2" />
-            <feColorMatrix values={m} />
-          </filter>
-        ))}
-        <filter id="amx-f2" x="84.5412" y="36.5898" width="226.324" height="225.721" filterUnits="userSpaceOnUse" colorInterpolationFilters="sRGB">
-          <feFlood floodOpacity="0" result="BackgroundImageFix" />
-          <feColorMatrix in="SourceAlpha" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha" />
-          <feOffset dy="-6" />
-          <feGaussianBlur stdDeviation="9.5" />
-          <feComposite in2="hardAlpha" operator="out" />
-          <feColorMatrix values="0 0 0 0 0.61807 0 0 0 0 0.61807 0 0 0 0 0.61807 0 0 0 0.39 0" />
-          <feBlend in2="BackgroundImageFix" result="e1" />
-          <feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape" />
-          <feColorMatrix in="SourceAlpha" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha" />
-          <feOffset dy="0.687189" />
-          <feGaussianBlur stdDeviation="33.0195" />
-          <feComposite in2="hardAlpha" operator="arithmetic" k2="-1" k3="1" />
-          <feColorMatrix values="0 0 0 0 0.982441 0 0 0 0 0.462604 0 0 0 0 0.887137 0 0 0 0.55 0" />
-          <feBlend in2="shape" result="e2" />
-          <feColorMatrix in="SourceAlpha" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha" />
-          <feOffset dy="-13.1863" />
-          <feGaussianBlur stdDeviation="25.0252" />
-          <feComposite in2="hardAlpha" operator="arithmetic" k2="-1" k3="1" />
-          <feColorMatrix values="0 0 0 0 0.658099 0 0 0 0 0.38915 0 0 0 0 0.773362 0 0 0 0.55 0" />
-          <feBlend in2="e2" result="e3" />
-          <feColorMatrix in="SourceAlpha" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha" />
-          <feGaussianBlur stdDeviation="20.9" />
-          <feComposite in2="hardAlpha" operator="arithmetic" k2="-1" k3="1" />
-          <feColorMatrix values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.3 0" />
-          <feBlend in2="e3" result="e4" />
-          <feColorMatrix in="SourceAlpha" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha" />
-          <feOffset dy="5.96519" />
-          <feGaussianBlur stdDeviation="6.15693" />
-          <feComposite in2="hardAlpha" operator="arithmetic" k2="-1" k3="1" />
-          <feColorMatrix values="0 0 0 0 0.777663 0 0 0 0 0.777663 0 0 0 0 0.777663 0 0 0 1 0" />
-          <feBlend in2="e4" result="e5" />
-          <feBlend in="e5" in2="e1" />
-        </filter>
-        <clipPath id="amx-clip">
-          <path d={XPATH} />
-        </clipPath>
-      </defs>
-      {spheres}
-      <g clipPath="url(#amx-clip)">
-        <rect x="100" y="58" width="196" height="196" fill="#000" />
-        <g style={{ isolation: "isolate" }}>
-          <rect x="100" y="58" width="196" height="196" fill="#282828" />
-          {[1.07, 1.12, 1.17].map((k, i) => (
-            <g key={k} style={{ mixBlendMode: "screen" }} transform={`translate(197.7 155.45) scale(${k}) translate(-197.7 -155.45)`}>
-              <g filter={`url(#amx-glass${i})`}>{spheres}</g>
-            </g>
-          ))}
-        </g>
-      </g>
-      <path d={XPATH} fill="#B573AE" fillOpacity="0.35" filter="url(#amx-f2)" />
-    </svg>
-  );
-}
 
 export function ApolloCase() {
   return (
@@ -592,52 +424,8 @@ export function ApolloCase() {
         </section>
       </div>
 
-      {/* =================== More from HumanX (Figma 6974:69083): the title and See All Work, then two dark cards of
-          equal height: BIAL and an invitation to get in touch. The page turns to night as this fold arrives
-          (FootTone); the cards build in and light their edges on hover as on the Work page (NextMotion) =================== */}
-      <section aria-labelledby="t-next" className="am-next">
-        <div className="am-next-h">
-          <h2 id="t-next" data-rv>
-            More From HumanX
-          </h2>
-          <Link href="/work" data-rv className="link-arrow am-all">
-            <span className="la">See All Work</span>
-            {/* eslint-disable-next-line @next/next/no-img-element -- the homepage's arrow */}
-            <img className="arrow" src="/images/icons/arrow-orange.svg" alt="" width={9} height={9} />
-          </Link>
-        </div>
-        <ul className="am-nxs">
-          <li>
-            <WorkCard />
-            <Link href={NEXT.href} className="am-nx link-arrow">
-              <BialArt />
-              <CaseImage className="am-nx-logo" src={`${A}/${NEXT.logo}`} width={206} height={206} alt="" sizes="70px" loading="eager" />
-              <span className="am-nx-t">
-                <span className="am-nx-k">{NEXT.kind}</span>
-                <span className="am-nx-n">{NEXT.name}</span>
-                <span className="am-nx-more">
-                  <span className="la">Know More</span>
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img className="arrow" src="/images/icons/arrow-orange.svg" alt="" width={11} height={11} />
-                </span>
-              </span>
-            </Link>
-          </li>
-          <li>
-            <Link href="/contact" className="am-nx am-nx-ask">
-              <span className="am-nx-art">
-                <XMark />
-              </span>
-              <span className="am-nx-q">Have a project <br />in mind?</span>
-              <span className="am-nx-pill">
-                Contact Us
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="/images/icons/arrow-white-sm.svg" alt="" width={11} height={11} />
-              </span>
-            </Link>
-          </li>
-        </ul>
-      </section>
+      {/* =================== More from HumanX: a project picked at random and the contact card (MoreWork) =================== */}
+      <MoreWork current="momverse" />
     </div>
   );
 }

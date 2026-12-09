@@ -6,7 +6,9 @@ import { JsonLd } from "@/components/JsonLd";
 import { CaseReveal } from "@/components/CaseReveal";
 import { FootTone } from "@/components/FootTone";
 import { AadhaarCase } from "@/components/work/AadhaarCase";
+import { MoreWork } from "@/components/work/MoreWork";
 import { AadhaarMotion } from "@/components/work/AadhaarMotion";
+import { NextMotion } from "@/components/work/NextMotion";
 import { ORG_ID, TWITTER_HANDLE, absoluteUrl } from "@/lib/seo";
 import "./aadhaar.css";
 
@@ -45,11 +47,13 @@ export default function MyAadhaarPage() {
       <Header current="/work" theme="dark" />
       <main id="main" className="overflow-x-clip bg-[var(--c-bg)] text-[var(--c-fg)]">
         <AadhaarCase />
+        <MoreWork current="aadhaar" />
       </main>
       <Footer />
       <CaseReveal />
       <AadhaarMotion />
       <FootTone />
+      <NextMotion />
       <JsonLd
         data={[
           {

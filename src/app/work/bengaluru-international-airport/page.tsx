@@ -6,6 +6,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { CaseReveal } from "@/components/CaseReveal";
 import { FootTone } from "@/components/FootTone";
 import { AadhaarMotion } from "@/components/work/AadhaarMotion";
+import { NextMotion } from "@/components/work/NextMotion";
 import { BialCase } from "@/components/work/BialCase";
 import { caseStudy } from "@/content/caseStudies";
 import { ORG_ID, TWITTER_HANDLE, absoluteUrl } from "@/lib/seo";
@@ -51,6 +52,7 @@ export default function BialPage() {
       <CaseReveal />
       <AadhaarMotion />
       <FootTone />
+      <NextMotion />
       <JsonLd
         data={[
           {
