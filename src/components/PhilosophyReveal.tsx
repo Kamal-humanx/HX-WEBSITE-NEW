@@ -30,7 +30,7 @@ const SEGS: Seg[] = [
   { br: true },
   { t: " to shape " },
   { o: "new behaviours", icon: { kind: "cross", src: "/images/icons/cross.svg", w: 47, h: 47, className: "h-[0.6em]" } },
-  { t: ". To tell a new story," },
+  { t: ", to tell a new story." },
   { br: true },
   { t: " you need a new kind of partner, a " },
   { o: "co-conspirator", icon: { kind: "co", src: "/images/icons/co-conspirator.svg", w: 92, h: 92, className: "h-[1em] align-[-0.2em]" } },
