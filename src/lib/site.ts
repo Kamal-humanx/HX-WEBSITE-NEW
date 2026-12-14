@@ -49,4 +49,12 @@ export const FOOTER_COPY = {
   copyright: "© 2026 Human Experience Pvt. Ltd. All Rights Reserved",
   /* not in Figma: the link to /privacy, added with that page (Nov 2026) */
   privacy: { label: "Privacy Policy", href: "/privacy" },
+  /* not in Figma: the link to the Art of Persuasion masterclass (Dec 2026), in the words the
+     previous site's menu used for it */
+  masterclass: {
+    title: "Art of Persuasion",
+    line: "A curated series of talks from experts",
+    cta: "Explore Course",
+    href: "/communicationfordesigners",
+  },
 };

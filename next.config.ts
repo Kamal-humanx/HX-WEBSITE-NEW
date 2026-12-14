@@ -47,7 +47,9 @@ const nextConfig: NextConfig = {
       ...["/work-with-us", "/thank-you"].map(to("/contact")),
       ...["/team"].map(to("/about")),
       // the podcast now lives in the home page's learning section
-      ...["/podcast", "/podcast/:path*", "/communicationfordesigners"].map(to("/")),
+      ...["/podcast", "/podcast/:path*"].map(to("/")),
+      // the masterclass kept its old address (src/app/communicationfordesigners); the one-m spelling lands on it
+      ...["/comunicationfordesigners"].map(to("/communicationfordesigners")),
     ];
   },
   async headers() {

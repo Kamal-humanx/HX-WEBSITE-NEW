@@ -71,8 +71,23 @@ export function Footer({ variant }: { variant?: "careers" } = {}) {
           </p>
         </div>
 
+        {/* The masterclass (not in Figma): on desktop in the empty top-right of the footer, above the
+            wordmark, set against the right edge; on phones between Let’s talk and the wordmark. Type
+            follows the footer's own: the manifesto's sans for the title, Chivo Mono for the rest. */}
+        <div className="relative flex flex-col items-start gap-1 max-lg:mt-14 lg:items-end lg:justify-self-end lg:text-right">
+          <p className="text-lg leading-[1.6] text-white/90 max-lg:text-[16px]">{FOOTER_COPY.masterclass.title}</p>
+          <p className="font-mono text-[14px] leading-[1.5] tracking-[-0.01em] text-white/60 max-lg:text-[12px]">{FOOTER_COPY.masterclass.line}</p>
+          <Link
+            href={FOOTER_COPY.masterclass.href}
+            className="link-arrow -mb-2 mt-1 min-h-0 py-2 font-mono text-base font-medium leading-[1.5] tracking-[-0.02em] text-white underline underline-offset-4 max-lg:text-[16px]"
+          >
+            {FOOTER_COPY.masterclass.cta}
+            <Image className="arrow" src="/images/icons/arrow-white.svg" alt="" width={11} height={11} />
+          </Link>
+        </div>
+
         {/* Wordmark — 5376:2928 (1218×311, right 45px); phones: the full column width (352 of 393) */}
-        <div className="relative max-lg:mt-[129px] lg:pointer-events-none lg:absolute lg:bottom-[11%] lg:right-[max(var(--gutter),2.35%)] lg:w-[63.4%] lg:max-w-[1218px]">
+        <div className="relative max-lg:mt-[72px] lg:pointer-events-none lg:absolute lg:bottom-[11%] lg:right-[max(var(--gutter),2.35%)] lg:w-[63.4%] lg:max-w-[1218px]">
           <Image
             src="/images/brand/humanx-wordmark.webp"
             alt="HumanX"

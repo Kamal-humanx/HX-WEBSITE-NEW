@@ -11,6 +11,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     changeFrequency: "monthly",
     priority: priority[p.path] ?? 0.5,
   }));
+  /* the Art of Persuasion masterclass, carried over from the previous site (not in PAGE_META: it has no written description) */
+  pages.push({ url: `${SITE_URL}/communicationfordesigners`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.5 });
   /* project detail pages */
   return pages.concat(
     /* myAadhaar has a page of its own, outside CASE_STUDIES */

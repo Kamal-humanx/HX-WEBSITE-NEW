@@ -1,0 +1,119 @@
+/*
+ * The Art of Persuasion masterclass (/communicationfordesigners). Not layered, so these rules win
+ * over the site's Tailwind base inside .hxp and nowhere else.
+ *
+ * 1. Base styles the page had on the previous (Webflow) site: that site's stylesheet set these on
+ *    bare elements, and the masterclass's inline styles were written on top of them. They are
+ *    re-stated here for the page's own wrapper so it renders as it did. :where() keeps them at
+ *    the weight of a bare element selector, as they were, so the class rules below still win.
+ */
+.hxp {
+  font-family: "General Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  background: #ffffff;
+  color: #0e0e10;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 28px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: auto;
+}
+:where(.hxp) h1,
+:where(.hxp) h2,
+:where(.hxp) h3 {
+  margin-top: 0;
+  font-weight: 400;
+}
+:where(.hxp) h1 {
+  margin-bottom: 0;
+  font-family: "Playfair Display", sans-serif;
+  font-size: 62px;
+  line-height: 70px;
+  letter-spacing: -0.5px;
+}
+@media screen and (max-width: 479px) {
+  :where(.hxp) h1 {
+    font-size: 36px;
+    line-height: 52px;
+  }
+}
+:where(.hxp) h2 {
+  margin-bottom: 0;
+  font-size: 36px;
+  line-height: 1.2;
+}
+:where(.hxp) h3 {
+  margin-bottom: 16px;
+  font-size: 30px;
+  line-height: 1.5;
+}
+:where(.hxp) p {
+  margin-top: 0;
+  margin-bottom: 10px;
+}
+:where(.hxp) a {
+  color: #1a1b1f;
+  text-decoration: underline;
+  transition: opacity 0.2s;
+  display: block;
+  background-color: transparent;
+}
+:where(.hxp) a:hover {
+  color: #32343a;
+}
+:where(.hxp) a:active {
+  color: #43464d;
+}
+:where(.hxp) img {
+  border: 0;
+  vertical-align: middle;
+  max-width: 100%;
+  display: block;
+}
+:where(.hxp) svg {
+  display: inline;
+  vertical-align: baseline;
+  max-width: none;
+}
+:where(.hxp) button {
+  color: inherit;
+  font: inherit;
+  margin: 0;
+  overflow: visible;
+  text-transform: none;
+  cursor: pointer;
+  border: 0;
+  padding: 1px 6px; /* the browser's own button padding, which the old site never reset */
+}
+
+/* 2. The masterclass's own styles, as written in its embed. */
+.hx-body{font-family:'General Sans',-apple-system,BlinkMacSystemFont,sans-serif;font-feature-settings:"ss01"}
+.hx-display{font-family:'General Sans',-apple-system,BlinkMacSystemFont,sans-serif;font-weight:600;letter-spacing:-0.03em}
+.hx-italic{font-family:'Playfair Display',Georgia,serif;font-style:italic;font-weight:500;letter-spacing:-0.01em}
+.hx-grad-text{background:linear-gradient(95deg,#6B2D7A 0%,#E8377F 35%,#F25C2B 70%,#F9C84B 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.hx-grad-bg{background:linear-gradient(95deg,#6B2D7A 0%,#E8377F 35%,#F25C2B 70%,#F9C84B 100%)}
+.hx-rule{background:#0E0E10;height:1px}
+.hx-card{background:#FFFFFF;border:1px solid #E5E2DD;transition:border-color 0.2s ease,transform 0.2s ease}
+.hx-card:hover{border-color:#0E0E10}
+.hx-card-clickable:hover{transform:translateY(-2px)}
+.hx-video{transition:border-color 0.2s ease}
+.hx-video:hover{border-color:#0E0E10}
+.hx-play{transition:transform 0.2s ease}
+.hx-video:hover .hx-play{transform:scale(1.08)}
+.hx-btn-primary{background:#0E0E10;color:#FFFFFF;font-family:'General Sans',sans-serif;font-weight:500;font-size:15px;letter-spacing:-0.005em;padding:14px 24px;border:1px solid #0E0E10;border-radius:999px;cursor:pointer;transition:all 0.2s ease;display:inline-flex;align-items:center;gap:8px}
+.hx-btn-primary:hover{background:#FFFFFF;color:#0E0E10}
+.hx-btn-secondary{background:transparent;color:#0E0E10;font-family:'General Sans',sans-serif;font-weight:500;font-size:15px;letter-spacing:-0.005em;padding:14px 24px;border:1px solid #0E0E10;border-radius:999px;cursor:pointer;transition:all 0.2s ease;display:inline-flex;align-items:center;gap:8px}
+.hx-btn-secondary:hover{background:#0E0E10;color:#FFFFFF}
+.hx-quiz-option{border:1px solid #E5E2DD;background:#FFFFFF;padding:18px 22px;cursor:pointer;text-align:left;font-family:'General Sans',sans-serif;font-size:16px;color:#0E0E10;width:100%;transition:all 0.15s ease;line-height:1.55;border-radius:4px}
+.hx-quiz-option:hover{border-color:#0E0E10;transform:translateX(4px)}
+.hx-eyebrow{font-family:'General Sans',sans-serif;font-weight:500;font-size:12px;letter-spacing:0.08em;text-transform:uppercase;color:#6B6B70}
+.hx-checklist-item{display:flex;gap:16px;padding:18px 0;border-bottom:1px solid #E5E2DD;cursor:pointer;transition:padding-left 0.15s ease}
+.hx-checklist-item:hover{padding-left:8px}
+.hx-checklist-item:last-child{border-bottom:none}
+@keyframes hxpFadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.hx-fade{animation:hxpFadeUp 0.5s ease forwards} @media(max-width: 590px){
+.hx-btn-primary{ width: 100% !important; justify-content: center !important;}
+.hx-btn-secondary{ width: 100% !important; justify-content: center !important;}
+.comunication-logo{height: auto !important; width: 100% !important;}
+.perception-btn svg{display: none;}
+.perception-btn{padding-left: 20px;}}
