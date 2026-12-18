@@ -14,7 +14,7 @@ import { Arrow } from './Arrow'
 export type Specimen = { id: string; adj: string; noun: string; phenotype: string; years: string; yearName: string }
 
 type Field = { name: string; label: string; type?: 'text' | 'email' | 'tel' | 'url' | 'number' | 'area'; required?: boolean; auto?: string; size?: number }
-type Locus = { tag: string; ask: string; sub?: string; fields: Field[] }
+type Locus = { tag: string; ask: string; sub?: string; optional?: boolean; fields: Field[] }
 
 const LOCI: Locus[] = [
   {
@@ -29,6 +29,7 @@ const LOCI: Locus[] = [
   {
     tag: 'More Time',
     ask: 'What would you improve in it if you had more time?',
+    optional: true /* the one step that can be left blank; every other step has a required answer */,
     fields: [{ name: 'work_improve', label: 'Your answer', type: 'area' }],
   },
   {
@@ -36,7 +37,7 @@ const LOCI: Locus[] = [
     ask: 'What’s a resource or skill that’s made a real difference in your workflow lately?',
     sub: 'Share the link, if there is one, and tell us what made it useful.',
     fields: [
-      { name: 'resource', label: 'What made it useful', type: 'area' },
+      { name: 'resource', label: 'What made it useful', type: 'area', required: true },
       { name: 'resource_link', label: 'Its link', type: 'url' },
     ],
   },
@@ -484,6 +485,7 @@ export default function ApplyDrawer({ open, onClose, spec }: { open: boolean; on
               <section className="ap-locus" key={at}>
                 <p className="ap-tag mono">
                   Locus 0{at + 1} <i>/ 0{LOCI.length}</i> <b>—</b> <span>{L.tag}</span>
+                  {L.optional && <em>(Optional)</em>}
                 </p>
                 <h2 className={'ap-ask' + (L.ask.length < 26 ? ' is-short' : '')} id="ap-title">
                   {L.ask}

@@ -92,6 +92,7 @@
 .hxc .ap-tag i{font-style:normal;color:#fff}
 .hxc .ap-tag b{font-weight:400;color:var(--x)}
 .hxc .ap-tag span{color:#fff}
+.hxc .ap-tag em{font-style:normal;color:var(--g3)}
 .hxc .ap-ask{margin:16px 0 0;max-width:13em;font:400 clamp(42px,3.6vw,60px)/.98 var(--sans);letter-spacing:-.04em;text-wrap:balance;outline:none}
 .hxc .ap-ask.is-short{max-width:7.2em}
 .hxc .ap-sub{margin:20px 0 0;max-width:27em;font:400 clamp(15px,1.1vw,17.5px)/1.55 var(--sans);color:var(--g2)}
