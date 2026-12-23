@@ -42,7 +42,7 @@ export const WORKS = {
     { name: "Apollo Momverse", meta: "AI · Enterprise  ·  2025", cats: ["Health"], soon: false, key: "momverse", href: "/work/apollo-momverse", image: "/images/work/w-momverse.webp", alt: "Apollo Momverse brand and app: a pregnant woman on her phone beside the community post screen",
       description: "A personalised parenting companion with trusted advice for every stage.",
       line: "Helping parents navigate early parenthood with greater confidence" },
-    { name: "Amazon Now", meta: "AI · Consumer  ·  2025", cats: ["Consumer", "Impact"], key: "amazon-now", image: "/images/work/w-amazon-now.webp", alt: "Amazon Now quick-commerce app on a phone among groceries, with an “Arriving in 10 mins” card",
+    { name: "Amazon Now", meta: "AI · Consumer  ·  2025", cats: ["Consumer", "Impact"], soon: false, key: "amazon-now", href: "/work/amazon-now", image: "/images/work/w-amazon-now.webp", alt: "Amazon Now quick-commerce app on a phone among groceries, with an “Arriving in 10 mins” card",
       description: "Making quick commerce simpler with effortless discovery and shopping journeys.",
       line: "Bringing Amazon’s quick-commerce vision to life from the ground up" },
     { name: "Juice AI", meta: "Consumer · Brand  ·  2025", cats: ["AI"], key: "juice-ai", image: "/images/work/juice-ai-editor.webp", alt: "Juice AI video editor: a clip on the canvas above a timeline with Cutter, Layers, Captions and Sound tools, on a yellow ground",

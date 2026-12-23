@@ -15,7 +15,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   pages.push({ url: `${SITE_URL}/communicationfordesigners`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.5 });
   /* project detail pages */
   return pages.concat(
-    /* myAadhaar has a page of its own, outside CASE_STUDIES */
-    [...CASE_STUDIES, { slug: "myaadhaar" }].map((c) => ({ url: `${SITE_URL}/work/${c.slug}`, lastModified: new Date(), changeFrequency: "monthly" as const, priority: 0.7 })),
+    /* myAadhaar and Amazon Now have pages of their own, outside CASE_STUDIES */
+    [...CASE_STUDIES, { slug: "myaadhaar" }, { slug: "amazon-now" }].map((c) => ({ url: `${SITE_URL}/work/${c.slug}`, lastModified: new Date(), changeFrequency: "monthly" as const, priority: 0.7 })),
   );
 }

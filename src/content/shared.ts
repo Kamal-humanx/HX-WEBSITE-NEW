@@ -7,15 +7,15 @@ export const CAPABILITIES = {
     {
       title: "Design",
       columns: [
-        ["AI Powered Design Systems", "AI Products & Agent Interfaces", "Commerce & Brand Websites", "Mobile Apps"],
-        ["SaaS & Web Platforms", "Data Dashboard & Internal Tools", "Multi Screen Experiences", "Brand Identity Systems"],
+        ["AI Powered Design Systems", "AI Products & Agent Interfaces", "D2C & Brand Websites", "Mobile Apps", "E-commerce & Marketplaces"],
+        ["SaaS & Web Platforms", "Data Dashboard & Internal Tools", "Omni-channel Experiences", "Brand Identity Systems", "Content Management Systems"],
       ],
     },
     {
       title: "Innovation\n& Strategy",
       columns: [
-        ["Experience Strategy", "UX Research", "Product Discovery"],
-        ["Innovation Workshops", "Design Thinking Training", "AI for Design Teams"],
+        ["CX Strategy", "UX Research", "CX Audit", "Product Discovery"],
+        ["Innovation Workshops", "Design Thinking Training", "User Journey Design", "AI for Design Teams"],
       ],
     },
   ],

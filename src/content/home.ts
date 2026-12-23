@@ -51,7 +51,7 @@ export const HOME = {
         href: "/work/bengaluru-international-airport",
       },
       {
-        /* replaced Amazon Now (no case study yet) — Figma 5253:31411, without its Coming Soon pill */
+        /* in Amazon Now's place since before it had a case study — Figma 5253:31411, without its Coming Soon pill */
         label: "Media",
         title: "Amazon Mini TV",
         description: "Reimagining entertainment streaming with smarter content discovery and experiences that drive engagement.",

@@ -1503,6 +1503,26 @@
   }
 }
 
+/* The held list on Home and About, nine lines tall since Dec 2026: on a screen short for its width its lines
+   close up, so the title always stays clear of the header. */
+@media (min-width: 768px) {
+  .swap-stage.swap-on .swap-a .group li,
+  .about-caps-stick .group li {
+    line-height: clamp(1.25em, 3.8vh, 1.67em) !important;
+  }
+}
+@media (min-width: 768px) and (max-height: 700px) {
+  .swap-stage.swap-on .swap-a .container-page > div:nth-child(2),
+  .about-caps-stick .container-page > div:nth-child(2) {
+    margin-top: 2.5vh !important;
+  }
+  .swap-stage.swap-on .swap-a .group li,
+  .about-caps-stick .group li {
+    padding-top: 0.15vh !important;
+    padding-bottom: 0.15vh !important;
+  }
+}
+
 /* Phones only: in the homepage's held screen the capabilities rows are sized from the viewport
    height for desktop; on a phone keep the compact row padding set in sections.tsx so both groups
    and the title fit one screen. */

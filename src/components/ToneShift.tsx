@@ -128,8 +128,10 @@ export function ToneShift() {
         fadeIn(r.label, smooth(ramp(e, base + 0.04, base + 0.32)));
         /* items, after the reference recording: in visual order (row by row across both columns),
            each item's divider draws in right → left, then its text fades in where it sits */
+        /* the beat closes up for a longer list, so its last item is always fully in by the end of the hold */
+        const beat = Math.min(0.03, (0.73 - base) / Math.max(1, r.order.length - 1));
         r.order.forEach((li, k) => {
-          const a = base + 0.02 + k * 0.03;
+          const a = base + 0.02 + k * beat;
           li.style.setProperty("--line", smooth(ramp(e, a, a + 0.18)).toFixed(4));
           const txt = li.querySelector<HTMLElement>(".cap-txt");
           const t = smooth(ramp(e, a + 0.06, a + 0.24));

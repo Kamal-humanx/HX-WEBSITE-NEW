@@ -6,7 +6,7 @@ import { MorePick, type MoreItem } from "@/components/work/MorePick";
 import "./more-work.css";
 
 /**
- * More From HumanX (Figma 6974:69083), shared by the 2026 case studies (BIAL, myAadhaar, Apollo Momverse): the
+ * More From HumanX (Figma 6974:69083), shared by the 2026 case studies (BIAL, myAadhaar, Apollo Momverse, Amazon Now): the
  * title and See All Work, then two dark cards of equal height: another project and an invitation to get in
  * touch. The project is picked at random on each visit (MorePick) from the projects that have a page of their
  * own, never a Coming Soon one and never the page itself. The cards build in and light their edges on hover
@@ -19,6 +19,8 @@ const LOGO: Record<string, string> = {
   bial: "/images/work/more/bial-logo.webp",
   aadhaar: "/images/clients/aadhaar.png",
   momverse: "/images/work/apollo-momverse/wordmark-2.svg",
+  /* Amazon Now: its white lettering made dark for the white tile */
+  "amazon-now": "/images/work/more/amazon-now-logo.svg",
 };
 /* logos drawn in white (the case studies show them on dark grounds): turned dark for the white tile, their
    colours kept */
