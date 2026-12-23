@@ -56,6 +56,8 @@ export const HOME = {
         title: "Amazon Now",
         description: "Making quick commerce simpler through effortless discovery and intuitive shopping journeys.",
         image: "/images/work/amazon-now-thumb-2026.webp",
+        /* served as it is: the live image optimizer refuses new pictures (402, allowance used up) */
+        raw: true,
         alt: "Amazon Now app on a phone held in hand, beside a second app screen and an “11 orders placed so far” card",
         w: 1940,
         h: 1160,
