@@ -51,15 +51,15 @@ export const HOME = {
         href: "/work/bengaluru-international-airport",
       },
       {
-        /* in Amazon Now's place since before it had a case study — Figma 5253:31411, without its Coming Soon pill */
-        label: "Media",
-        title: "Amazon Mini TV",
-        description: "Reimagining entertainment streaming with smarter content discovery and experiences that drive engagement.",
-        image: "/images/work/minitv-thumb-2026.webp",
-        alt: "Amazon miniTV app: the Your Honor home screen, a zodiac show finder, Mini Laughs memes and a show notification",
-        w: 998,
-        h: 604,
-        href: "/work/minitv",
+        /* Figma 7987:60735 (Dec 2026), in Amazon Mini TV's place */
+        label: "Quick Commerce",
+        title: "Amazon Now",
+        description: "Making quick commerce simpler through effortless discovery and intuitive shopping journeys.",
+        image: "/images/work/amazon-now-thumb-2026.webp",
+        alt: "Amazon Now app on a phone held in hand, beside a second app screen and an “11 orders placed so far” card",
+        w: 1940,
+        h: 1160,
+        href: "/work/amazon-now",
       },
       {
         label: "Creative Intelligence",

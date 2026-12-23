@@ -996,6 +996,13 @@
   transform: scaleX(var(--line, 1));
   transform-origin: 100% 50%;
 }
+/* none under the last item of each column: the group's own full-width line closes the list (phones, one
+   column, keep the line between the two lists — below) */
+@media (min-width: 768px) {
+  .caps-grid > ul > .cap-item:last-child::after {
+    display: none;
+  }
+}
 .cap-item .cap-txt {
   display: inline-block;
 }
