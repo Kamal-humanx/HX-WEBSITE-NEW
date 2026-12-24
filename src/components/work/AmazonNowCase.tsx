@@ -596,7 +596,7 @@ export function AmazonNowCase() {
 
         {/* =================== Impact =================== */}
         <section id="impact" data-ch="impact" aria-labelledby="t-imp" className="bl-col nw-sec nw-imp">
-          <h2 id="t-imp" data-rv className="bl-h2">Key Impacts</h2>
+          <h2 id="t-imp" data-rv className="bl-h2">Key Outcomes</h2>
           <ol>
             <li data-rv className="nw-card">
               <span>01</span>
