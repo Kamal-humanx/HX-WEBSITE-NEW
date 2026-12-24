@@ -579,9 +579,9 @@ export function AmazonNowCase() {
               label="Operations mobile app, three screens"
               sizes="(min-width: 1024px) 15vw, 66vw"
               shots={[
-                ["ops-1.webp", 720, 1120, "Stow: point the scanner at an item’s barcode"],
-                ["ops-2.webp", 720, 1120, "Stow: a carton of milk’s exact bay and bin, B3, marked on the shelf plan"],
-                ["ops-3.webp", 720, 1120, "Validate items: expected, stowed and missing quantities, with a reason for the gap"],
+                ["ops-1-soft.webp", 720, 1120, "Stow: point the scanner at an item’s barcode"],
+                ["ops-2-soft.webp", 720, 1120, "Stow: a carton of milk’s exact bay and bin, B3, marked on the shelf plan"],
+                ["ops-3-soft.webp", 720, 1120, "Validate items: expected, stowed and missing quantities, with a reason for the gap"],
               ]}
             />
           </div>
@@ -590,7 +590,7 @@ export function AmazonNowCase() {
               <h3 className="nw-h3">Operations desktop dashboard</h3>
               <p className="bl-mono">For dark store managers</p>
             </div>
-            <figure data-rv><CaseImage src={`${N}/dashboard.webp`} width={2320} height={1570} alt="Dark store dashboard: today’s priorities, 58 active orders by stage, and the actions needed first" sizes="(min-width: 1024px) 48vw, 92vw" /></figure>
+            <figure data-rv><CaseImage src={`${N}/dashboard-soft.webp`} width={2320} height={1570} alt="Dark store dashboard: today’s priorities, 58 active orders by stage, and the actions needed first" sizes="(min-width: 1024px) 48vw, 92vw" /></figure>
           </div>
         </section>
 
